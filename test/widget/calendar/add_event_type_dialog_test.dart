@@ -11,6 +11,7 @@ void main() {
     bool isDayOnlyRedundant = false,
     bool showWorkForOthers = false,
     bool showSwapRestDay = false,
+    bool showFloat = false,
     Future<void> Function(bool marked)? onToggleDayOnlyRedundant,
     VoidCallback? onNormalEvent,
     VoidCallback? onWorkShift,
@@ -20,6 +21,7 @@ void main() {
     VoidCallback? onHolidayDay,
     VoidCallback? onUnpaidLeave,
     VoidCallback? onDayInLieu,
+    VoidCallback? onFloat,
   }) async {
     await tester.binding.setSurfaceSize(surfaceSize);
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -33,8 +35,8 @@ void main() {
             isDayOnlyRedundant: isDayOnlyRedundant,
             showWorkForOthers: showWorkForOthers,
             showSwapRestDay: showSwapRestDay,
-            onToggleDayOnlyRedundant:
-                onToggleDayOnlyRedundant ?? (_) async {},
+            showFloat: showFloat,
+            onToggleDayOnlyRedundant: onToggleDayOnlyRedundant ?? (_) async {},
             onNormalEvent: onNormalEvent ?? () {},
             onWorkShift: onWorkShift ?? () {},
             onOvertime: onOvertime ?? () {},
@@ -43,6 +45,7 @@ void main() {
             onHolidayDay: onHolidayDay ?? () {},
             onUnpaidLeave: onUnpaidLeave ?? () {},
             onDayInLieu: onDayInLieu ?? () {},
+            onFloat: onFloat ?? () {},
           ),
         ),
       ),
@@ -60,12 +63,26 @@ void main() {
     expect(find.text('Normal Event'), findsOneWidget);
     expect(find.text('Work Shift'), findsOneWidget);
     expect(find.text('Overtime'), findsOneWidget);
-    expect(find.text('Holiday for this day'), findsOneWidget);
+    expect(find.text('Float'), findsNothing);
+    expect(find.text('Holiday for this day'), findsNothing);
     expect(find.text('Holiday'), findsOneWidget);
-    expect(find.text('Unpaid Leave'), findsOneWidget);
-    expect(find.text('Day In Lieu'), findsOneWidget);
+    expect(find.text('Unpaid Leave'), findsNothing);
+    expect(find.text('Day In Lieu'), findsNothing);
     expect(find.text('Work For Others'), findsNothing);
     expect(find.text('Swap Rest Day'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('stays the same width with and without work for others', (
+    tester,
+  ) async {
+    await pumpDialog(tester, showWorkForOthers: false);
+    final without = tester.getSize(find.byType(AlertDialog)).width;
+
+    await pumpDialog(tester, showWorkForOthers: true, showSwapRestDay: true);
+    final withExtra = tester.getSize(find.byType(AlertDialog)).width;
+
+    expect(withExtra, without);
     expect(tester.takeException(), isNull);
   });
 
@@ -78,12 +95,14 @@ void main() {
     var holidayCalls = 0;
     var unpaidCalls = 0;
     var lieuCalls = 0;
+    var floatCalls = 0;
 
     await pumpDialog(
       tester,
       surfaceSize: const Size(400, 800),
       showWorkForOthers: true,
       showSwapRestDay: true,
+      showFloat: true,
       onNormalEvent: () => normalCalls++,
       onWorkShift: () => workShiftCalls++,
       onOvertime: () => overtimeCalls++,
@@ -92,22 +111,34 @@ void main() {
       onHolidayDay: () => holidayCalls++,
       onUnpaidLeave: () => unpaidCalls++,
       onDayInLieu: () => lieuCalls++,
+      onFloat: () => floatCalls++,
     );
 
     await tester.tap(find.text('Normal Event'));
     await tester.tap(find.text('Work Shift'));
     await tester.tap(find.text('Overtime'));
+    await tester.tap(find.text('Float'));
     await tester.tap(find.text('Work For Others'));
     await tester.tap(find.text('Swap Rest Day'));
     await tester.ensureVisible(find.text('Holiday'));
     await tester.tap(find.text('Holiday'));
+    await tester.pumpAndSettle();
+    expect(find.text('What holiday?'), findsOneWidget);
+    await tester.tap(find.text('Annual Leave'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Holiday'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Unpaid Leave'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Holiday'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Day In Lieu'));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(normalCalls, 1);
     expect(workShiftCalls, 1);
     expect(overtimeCalls, 1);
+    expect(floatCalls, 1);
     expect(workForOthersCalls, 1);
     expect(swapCalls, 1);
     expect(holidayCalls, 1);

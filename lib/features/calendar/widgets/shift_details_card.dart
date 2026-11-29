@@ -16,6 +16,8 @@ class ShiftDetailsCard extends StatelessWidget {
   final bool showBankHolidayRedundant;
   /// Per-day colour override; when set, the summary uses it instead of the roster colour.
   final Color? colorOverride;
+  /// "Float Early" and similar, when this day is marked as a float.
+  final String? floatLabel;
 
   const ShiftDetailsCard({
     super.key,
@@ -27,6 +29,7 @@ class ShiftDetailsCard extends StatelessWidget {
     required this.onShowDayNotes,
     this.showBankHolidayRedundant = false,
     this.colorOverride,
+    this.floatLabel,
   });
 
   @override
@@ -44,7 +47,8 @@ class ShiftDetailsCard extends StatelessWidget {
         ? 'Relief' 
         : shiftInfo?.name ?? 'Unknown';
     final bool isSwapped = RestDaySwapService.isSwappedRestDay(date) || RestDaySwapService.isSwappedWorkDay(date);
-    final String shiftDisplayName = isSwapped ? '$shiftName Shift Swapped' : '$shiftName Shift';
+    final String shiftDisplayName = floatLabel ??
+        (isSwapped ? '$shiftName Shift Swapped' : '$shiftName Shift');
     
     // Calculate responsive badge sizes
     final screenWidth = MediaQuery.of(context).size.width;
@@ -111,6 +115,13 @@ class ShiftDetailsCard extends StatelessWidget {
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
+            if (floatLabel != null)
+              Text(
+                'Any zone. The duty is not known yet.',
+                style: Theme.of(context).textTheme.bodySmall,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
             if (isSaturdayService) ...[
               SizedBox(height: badgeSizes['spacing']! * 0.5),
               Container(

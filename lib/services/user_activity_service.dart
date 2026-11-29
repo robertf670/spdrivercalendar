@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:spdrivercalendar/features/settings/utils/daily_usage_weeks.dart';
 import 'package:uuid/uuid.dart';
 import '../core/services/storage_service.dart';
 
@@ -139,6 +140,31 @@ class UserActivityService {
       return data['count'] ?? 0;
     }
     return 0;
+  }
+
+  /// Sunday–Saturday totals for this week and last week.
+  static Future<List<DailyUsageWeek>> getDailyUsageWeeks({DateTime? now}) async {
+    final today = now ?? DateTime.now();
+    final day = DateTime(today.year, today.month, today.day);
+    final thisSunday = day.subtract(Duration(days: day.weekday % 7));
+    final lastSunday = thisSunday.subtract(const Duration(days: 7));
+    final dates = List.generate(14, (index) => lastSunday.add(Duration(days: index)));
+    final counts = await Future.wait(dates.map((date) async {
+      if (date.isAfter(day)) return null;
+      final key = _dateString(date);
+      return MapEntry(key, await _getDailyCount(key));
+    }));
+    return buildDailyUsageWeeks(
+      today: day,
+      countsByDate: {
+        for (final entry in counts)
+          if (entry != null) entry.key: entry.value,
+      },
+    );
+  }
+
+  static String _dateString(DateTime date) {
+    return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   }
 
   /// Get weekly count (sum of last 7 days). Pass null for legacy total count.

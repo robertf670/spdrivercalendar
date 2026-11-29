@@ -206,7 +206,7 @@ class EventSearchService {
     // Overtime only filter
     if (overtimeOnly == true) {
       filtered = filtered.where((event) {
-        return event.title.contains('(OT)') || event.overtimeDuration != null;
+        return event.isOvertimeShift;
       }).toList();
     }
     

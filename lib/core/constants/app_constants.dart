@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 class AppConstants {
   static const String appName = 'Spare Driver Shift Calendar';
-  static const String appVersion = '4.4.14';
+  static const String appVersion = '4.4.15';
   
   // Storage Keys
   static const String eventsStorageKey = 'events';
   static const String dayNotesStorageKey = 'day_notes';
   static const String dayColorsStorageKey = 'day_colors';
+  static const String floatDaysStorageKey = 'float_days';
   static const String startDateKey = 'startDate';
   static const String startWeekKey = 'startWeek';
   static const String endDateKey = 'endDate';
@@ -43,6 +44,10 @@ class AppConstants {
   static const String markedInEnabledKey = 'markedInEnabled';
   static const String markedInStatusKey = 'markedInStatus';
   static const String markedInZoneKey = 'markedInZone'; // Zone selection when Shift or M-F is selected
+  /// True after rest days are saved on first run, until marked-in is chosen.
+  static const String markedInSetupPendingKey = 'markedInSetupPending';
+  /// True once a new user has chosen marked in or spare.
+  static const String markedInSetupDoneKey = 'markedInSetupDone';
   static const String nightsWeekIndexKey = 'nightsWeekIndex';
   static const String nightsAnchorSundayKey = 'nightsAnchorSunday';
 

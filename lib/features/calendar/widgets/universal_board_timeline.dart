@@ -1,16 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
 import 'package:spdrivercalendar/theme/app_theme.dart';
 
 /// Shared running-board timeline used by the calendar dialog and Bills browser.
-class UniversalBoardTimeline extends StatelessWidget {
+class UniversalBoardTimeline extends StatefulWidget {
   const UniversalBoardTimeline({
     super.key,
     required this.board,
     this.padding,
     this.scrollable = true,
+    this.focusSection,
   });
 
   final UniversalBoard board;
@@ -18,6 +20,55 @@ class UniversalBoardTimeline extends StatelessWidget {
 
   /// False lays the whole board out at its full height, for a one-shot capture.
   final bool scrollable;
+
+  /// `firstHalf` or `secondHalf`. An overtime half opens on that section.
+  final String? focusSection;
+
+  @override
+  State<UniversalBoardTimeline> createState() => _UniversalBoardTimelineState();
+}
+
+class _UniversalBoardTimelineState extends State<UniversalBoardTimeline> {
+  final _scrollController = ScrollController();
+  late final List<GlobalKey> _sectionKeys = List.generate(
+    widget.board.sections.length,
+    (_) => GlobalKey(),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealFocus());
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _revealFocus({bool retry = true}) {
+    final section = widget.focusSection;
+    if (section == null || !widget.scrollable || !mounted) return;
+    final index = widget.board.sections.indexWhere((item) => item.type == section);
+    if (index <= 0 || index >= _sectionKeys.length) return;
+    final target = _sectionKeys[index].currentContext;
+    final box = target?.findRenderObject();
+    if (box is! RenderBox ||
+        !box.hasSize ||
+        !_scrollController.hasClients ||
+        !_scrollController.position.hasContentDimensions) {
+      if (retry) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _revealFocus(retry: false),
+        );
+      }
+      return;
+    }
+    final revealed = RenderAbstractViewport.of(box).getOffsetToReveal(box, 0);
+    final max = _scrollController.position.maxScrollExtent;
+    _scrollController.jumpTo(revealed.offset.clamp(0, max));
+  }
 
   Map<String, double> _sizes(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -61,15 +112,21 @@ class UniversalBoardTimeline extends StatelessWidget {
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      children: board.sections
-          .map((section) => _BoardSectionView(section: section, sizes: sizes))
-          .toList(),
+      children: [
+        for (var i = 0; i < widget.board.sections.length; i++)
+          _BoardSectionView(
+            key: _sectionKeys[i],
+            section: widget.board.sections[i],
+            sizes: sizes,
+          ),
+      ],
     );
-    final resolvedPadding = padding ?? EdgeInsets.all(sizes['padding']!);
-    if (!scrollable) {
+    final resolvedPadding = widget.padding ?? EdgeInsets.all(sizes['padding']!);
+    if (!widget.scrollable) {
       return Padding(padding: resolvedPadding, child: content);
     }
     return SingleChildScrollView(
+      controller: _scrollController,
       padding: resolvedPadding,
       child: content,
     );
@@ -78,6 +135,7 @@ class UniversalBoardTimeline extends StatelessWidget {
 
 class _BoardSectionView extends StatelessWidget {
   const _BoardSectionView({
+    super.key,
     required this.section,
     required this.sizes,
   });

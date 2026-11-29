@@ -155,39 +155,35 @@ class _DaysInLieuSetupDialogState extends State<DaysInLieuSetupDialog> {
               ),
             ),
             const SizedBox(height: 24),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Flexible(
-                  child: TextButton(
-                    onPressed: _isLoading ? null : () {
-                      // Set to 0 if user cancels without entering
-                      DaysInLieuService.setBalance(0);
-                      DaysInLieuService.markAsSet();
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text('Skip (Set to 0)'),
-                  ),
+            _setupActions(
+              skip: TextButton(
+                onPressed: _isLoading
+                    ? null
+                    : () {
+                        DaysInLieuService.setBalance(0);
+                        DaysInLieuService.markAsSet();
+                        Navigator.of(context).pop();
+                      },
+                child: const Text('Skip (Set to 0)'),
+              ),
+              save: ElevatedButton(
+                onPressed: _isLoading ? null : _saveBalance,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: dayInLieuColor,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(48, 48),
                 ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: _isLoading ? null : _saveBalance,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: dayInLieuColor,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: _isLoading
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                        )
-                      : const Text('Save'),
-                ),
-              ],
+                child: _isLoading
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
+                      )
+                    : const Text('Save'),
+              ),
             ),
           ],
             ),
@@ -196,4 +192,27 @@ class _DaysInLieuSetupDialogState extends State<DaysInLieuSetupDialog> {
       ),
     );
   }
+}
+
+/// Skip and Save stay on one line when they fit, and wrap on a narrow phone.
+Widget _setupActions({required Widget skip, required Widget save}) {
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      return Wrap(
+        alignment: WrapAlignment.end,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+            child: skip,
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+            child: save,
+          ),
+        ],
+      );
+    },
+  );
 }

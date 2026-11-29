@@ -795,7 +795,7 @@ class SearchScreenState extends State<SearchScreen> {
                           final event = _searchResults[index];
                           final isSickDay = event.sickDayType != null;
                           final isHoliday = event.isHoliday;
-                          final isOvertime = event.title.contains('(OT)') || event.overtimeDuration != null;
+                          final isOvertime = event.isOvertimeShift;
                           
                           return Card(
                             elevation: 2,

@@ -13,6 +13,8 @@ import 'package:spdrivercalendar/features/calendar/utils/nights_roster.dart';
 import 'package:spdrivercalendar/features/calendar/utils/marked_in_status.dart';
 import 'package:spdrivercalendar/features/calendar/utils/roster_shift_lookup.dart';
 import 'package:spdrivercalendar/services/day_color_service.dart';
+import 'package:spdrivercalendar/services/float_day_service.dart';
+import 'package:spdrivercalendar/features/calendar/utils/float_day.dart';
 import 'package:spdrivercalendar/services/rest_day_swap_service.dart';
 
 class WeekViewScreen extends StatefulWidget {
@@ -50,6 +52,9 @@ class WeekViewScreenState extends State<WeekViewScreen> {
     _generateWeekDays();
     _loadMarkedInSettings();
     DayColorService.load().then((_) {
+      if (mounted) setState(() {});
+    });
+    FloatDayService.load().then((_) {
       if (mounted) setState(() {});
     });
   }
@@ -414,6 +419,17 @@ class WeekViewScreenState extends State<WeekViewScreen> {
                     ],
                   ],
                 ),
+                if (FloatShift.label(FloatDayService.typeForDate(day)) != null)
+                  Text(
+                    FloatShift.label(FloatDayService.typeForDate(day))!,
+                    style: TextStyle(
+                      fontSize: sizes['date']!,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 Text(
                   DateFormat('MMM d').format(day),
                   style: TextStyle(

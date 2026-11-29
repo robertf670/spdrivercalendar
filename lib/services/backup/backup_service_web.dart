@@ -19,6 +19,7 @@ class BackupService {
     AppConstants.eventsStorageKey,
     AppConstants.dayNotesStorageKey,
     AppConstants.dayColorsStorageKey,
+    AppConstants.floatDaysStorageKey,
     'holidays',
     AppConstants.startDateKey,
     AppConstants.startWeekKey,
@@ -128,6 +129,7 @@ class BackupService {
             if (key == AppConstants.eventsStorageKey ||
                 key == AppConstants.dayNotesStorageKey ||
                 key == AppConstants.dayColorsStorageKey ||
+                key == AppConstants.floatDaysStorageKey ||
                 key == 'holidays') {
               await prefs.setString(key, jsonEncode(value));
               restoredCount++;

@@ -106,4 +106,58 @@ void main() {
     expect(find.text('C1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('overtime second half opens on that section', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final board = UniversalBoard(
+      shift: '13/7X',
+      duty: '257',
+      sections: [
+        BoardSection(
+          type: 'firstHalf',
+          entries: [
+            for (var i = 0; i < 16; i++)
+              BoardEntry(
+                action: 'Route',
+                time: '08:${i.toString().padLeft(2, '0')}',
+                location: 'Mountjoy Square',
+                route: '13',
+              ),
+          ],
+        ),
+        BoardSection(
+          type: 'secondHalf',
+          entries: [
+            BoardEntry(
+              action: 'Takes up',
+              time: '14:06',
+              location: 'Mountjoy Square',
+            ),
+          ],
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: UniversalBoardDialog(
+            board: board,
+            focusSection: 'secondHalf',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final viewport = tester.getRect(find.byType(SingleChildScrollView));
+    final secondHalf = tester.getRect(find.text('Second Half'));
+    final position = tester.state<ScrollableState>(find.byType(Scrollable)).position;
+    expect(position.pixels, greaterThan(0));
+    expect(secondHalf.top, greaterThanOrEqualTo(viewport.top));
+    expect(secondHalf.bottom, lessThanOrEqualTo(viewport.bottom));
+    expect(tester.takeException(), isNull);
+  });
 }

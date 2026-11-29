@@ -39,6 +39,7 @@ import 'package:spdrivercalendar/features/calendar/widgets/dialog_action_layout.
 import 'package:spdrivercalendar/features/calendar/widgets/spare_meal_controls.dart';
 import 'package:spdrivercalendar/features/bills/utils/duty_compare_launch.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 import 'package:spdrivercalendar/features/calendar/utils/assigned_duty_board_lookup.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/assigned_duty_board_button.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
@@ -2186,7 +2187,7 @@ class _EventCardState extends State<EventCard> {
                   Zone2Duties.isRoute13Code(widget.event.title) ||
                   JamestownRoad.isShiftCode(widget.event.title) ||
                   widget.event.title.startsWith(DonnybrookFeatureService.shiftPrefix) ||
-                  (widget.event.title.contains('(OT)') && Zone2Duties.isUniEuroCode(widget.event.title.replaceAll(RegExp(r'[AB]? \(OT\)$'), '')))))
+                  (widget.event.title.contains('(OT)') && Zone2Duties.isUniEuroCode(widget.event.title.replaceAll(RegExp(r'[AB]? \(OT\)$'), ''))))) ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: 2.0), // Reduced space - time info goes together
                   child: Row(
@@ -2241,7 +2242,7 @@ class _EventCardState extends State<EventCard> {
                               const TextSpan(text: ' - '),
                               TextSpan(
                                 text: widget.event.title.contains('(OT)')
-                                    ? widget.event.formattedEndTime
+                                    ? _overtimeRunningFinish()
                                     : (_billSignOffStr ?? widget.event.formattedEndTime),
                                 style: const TextStyle(fontWeight: FontWeight.w600),
                               ),
@@ -2272,6 +2273,32 @@ class _EventCardState extends State<EventCard> {
                     ],
                   ),
                 ),
+                if (_overtimeSignOffOnNextLine)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2.0, bottom: 2.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.schedule,
+                          size: 16,
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : Colors.black,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '$_billSignOffStr Sign Off',
+                            style: _detailIconRowTextStyle(context).copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
               
               // Add work time display for overtime shifts
               if (widget.event.title.contains('(OT)')) ...[
@@ -2290,21 +2317,16 @@ class _EventCardState extends State<EventCard> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: RichText(
+                          textScaler: MediaQuery.textScalerOf(context),
+                          strutStyle: _detailIconRowStrut,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           text: TextSpan(
-                            style: TextStyle(
-                              color: Theme.of(context).textTheme.bodyMedium?.color,
-                              fontSize: 13,
+                            style: _detailIconRowTextStyle(context).copyWith(
+                              fontWeight: FontWeight.w500,
                             ),
-                            children: <TextSpan>[
-                              const TextSpan(text: 'Work Time: '),
-                              TextSpan(
-                                text: _calculateOvertimeWorkTime() ?? '',
-                                style: TextStyle(
-                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.9),
-                                ),
-                              ),
-                            ],
+                            text:
+                                'Work Time: ${_calculateOvertimeWorkTime() ?? ''}',
                           ),
                         ),
                       ),
@@ -2522,18 +2544,24 @@ class _EventCardState extends State<EventCard> {
                                   'Assigned Bus: ${firstBus ?? secondBus}',
                                   (firstBus ?? secondBus)!,
                                 )
-                              else ...[
-                                if (firstBus != null)
-                                  _assignedBusLine(
-                                    'First Half: $firstBus',
-                                    firstBus,
-                                  ),
-                                if (secondBus != null)
-                                  _assignedBusLine(
-                                    'Second Half: $secondBus',
-                                    secondBus,
-                                  ),
-                              ],
+                              else
+                                Wrap(
+                                  spacing: 4,
+                                  runSpacing: 4,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    if (firstBus != null)
+                                      _inlineBusLabel('First Half: ', firstBus),
+                                    if (firstBus != null && secondBus != null)
+                                      Text(
+                                        '|',
+                                        style: _detailIconRowTextStyle(context),
+                                        strutStyle: _detailIconRowStrut,
+                                      ),
+                                    if (secondBus != null)
+                                      _inlineBusLabel('Second Half: ', secondBus),
+                                  ],
+                                ),
                             ],
                           );
                         },
@@ -2666,7 +2694,10 @@ class _EventCardState extends State<EventCard> {
           if (board != null) {
             showDialog<void>(
               context: context,
-              builder: (_) => UniversalBoardDialog(board: board),
+              builder: (_) => UniversalBoardDialog(
+                board: board,
+                focusSection: overtimeBoardSection(widget.event.title),
+              ),
             );
           }
         } else {
@@ -4500,6 +4531,27 @@ class _EventCardState extends State<EventCard> {
     return formattedTitle.isEmpty ? 'Untitled Event' : formattedTitle;
   }
 
+  /// Running finish for an overtime card. A second half ends at the bill
+  /// finish, not the later sign-off.
+  String _overtimeRunningFinish() {
+    if (widget.event.title.contains('A (OT)')) {
+      return widget.event.formattedEndTime;
+    }
+    final finish = _finishTimeStr;
+    if (finish != null && finish.isNotEmpty) return finish;
+    return widget.event.formattedEndTime;
+  }
+
+  bool get _overtimeSignOffOnNextLine {
+    if (!widget.event.title.contains('(OT)')) return false;
+    if (widget.event.title.contains('A (OT)')) return false;
+    final finish = _finishTimeStr;
+    final signOff = _billSignOffStr;
+    if (finish == null || finish.isEmpty) return false;
+    if (signOff == null || signOff.isEmpty) return false;
+    return finish != signOff;
+  }
+
   String _formatTimeString(String? timeStr) {
     if (timeStr == null || timeStr == 'nan') return '--:--';
     
@@ -4512,6 +4564,46 @@ class _EventCardState extends State<EventCard> {
       // Ignore parsing errors
     }
     return timeStr;
+  }
+
+  Widget _inlineBusLabel(String prefix, String busNumber) {
+    final loading = _busTrackingLoading['tracking_$busNumber'] == true;
+    final style = _detailIconRowTextStyle(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          prefix,
+          style: style,
+          strutStyle: _detailIconRowStrut,
+        ),
+        Tooltip(
+          message: 'Track $busNumber',
+          child: InkWell(
+            onTap: loading ? null : () => _trackBus(busNumber),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  busNumber,
+                  style: style.copyWith(color: Colors.blue),
+                  strutStyle: _detailIconRowStrut,
+                ),
+                const SizedBox(width: 2),
+                if (loading)
+                  const SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                else
+                  const Icon(Icons.location_on, size: 16, color: Colors.blue),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _assignedBusLine(String label, String busNumber) {
@@ -4548,6 +4640,7 @@ class _EventCardState extends State<EventCard> {
         child: IconButton(
           tooltip: 'Track $busNumber',
           onPressed: loading ? null : () => _trackBus(busNumber),
+          alignment: Alignment.centerLeft,
           iconSize: 16,
           style: IconButton.styleFrom(
             foregroundColor: Colors.blue,

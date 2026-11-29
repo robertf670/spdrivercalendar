@@ -1,4 +1,64 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.4.15': [
+    {
+      'title': 'Overtime Order',
+      'description':
+          'An overtime shift always shows directly under the main shift.',
+    },
+    {
+      'title': 'Search Overtime',
+      'description':
+          'A late break or late finish no longer shows as overtime in search.',
+    },
+    {
+      'title': 'Bus Numbers',
+      'description':
+          'First half and second half bus numbers show on one line where fitting.',
+    },
+    {
+      'title': 'Add Event Dialog',
+      'description':
+          'Fixed the Add Event dialog changing shape when Work For Others is not available.',
+    },
+    {
+      'title': 'Edit Event Order',
+      'description': 'Swap duty now comes after Break & Finish.',
+    },
+    {
+      'title': 'Overtime Board',
+      'description': 'An overtime half opens on its part of the board.',
+    },
+    {
+      'title': 'Overtime Finish',
+      'description':
+          'An overtime shift shows the finish time, then sign off on the next line when they differ.',
+    },
+    {
+      'title': 'Holiday Link',
+      'description':
+          'Add Event shows Holiday as a link under Overtime.',
+    },
+    {
+      'title': 'Overtime Work Time',
+      'description':
+          'The overtime work time uses the same text style as the other duty lines.',
+    },
+    {
+      'title': 'Google Calendar & Web App',
+      'description':
+          'Google Calendar sign-in fix for Web App users.',
+    },
+    {
+      'title': 'Float Day',
+      'description':
+          'A marked-in day around Christmas can be marked as a float when that day is not on normal service.',
+    },
+    {
+      'title': 'New User Setup',
+      'description':
+          'A new user chooses marked in or spare, then rest days, then holidays and days in lieu.',
+    },
+  ],
   '4.4.14': [
     {
       'title': 'Bus change bug',

@@ -42,6 +42,7 @@ class DayDetailSection extends StatelessWidget {
     this.hasDayNote = false,
     this.showBankHolidayRedundant = false,
     this.colorOverride,
+    this.floatLabel,
   });
 
   final DateTime selectedDate;
@@ -59,6 +60,7 @@ class DayDetailSection extends StatelessWidget {
   final bool showBankHolidayRedundant;
   final VoidCallback onShowDayNotes;
   final Color? colorOverride;
+  final String? floatLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +90,7 @@ class DayDetailSection extends StatelessWidget {
               onShowDayNotes: onShowDayNotes,
               showBankHolidayRedundant: showBankHolidayRedundant,
               colorOverride: colorOverride,
+              floatLabel: floatLabel,
             ),
           ),
         Padding(

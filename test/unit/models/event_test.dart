@@ -197,4 +197,19 @@ void main() {
     expect(event.firstHalfAdditionalBuses, ['PA90']);
     expect(event.hasLateBreak, isTrue);
   });
+
+  test('late break and late finish are not overtime shifts', () {
+    final lateBreak = minimalEvent()
+      ..hasLateBreak = true
+      ..tookFullBreak = false
+      ..overtimeDuration = 20;
+    final lateFinish = minimalEvent()
+      ..hasLateFinish = true
+      ..lateFinishDuration = 15;
+    final overtime = minimalEvent()..title = 'PZ1/09A (OT)';
+
+    expect(lateBreak.isOvertimeShift, isFalse);
+    expect(lateFinish.isOvertimeShift, isFalse);
+    expect(overtime.isOvertimeShift, isTrue);
+  });
 }

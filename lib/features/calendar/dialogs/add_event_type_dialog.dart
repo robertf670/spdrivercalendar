@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:spdrivercalendar/core/widgets/dialog_insets.dart';
 
@@ -12,6 +14,7 @@ class AddEventTypeDialog extends StatelessWidget {
     required this.isDayOnlyRedundant,
     required this.showWorkForOthers,
     required this.showSwapRestDay,
+    required this.showFloat,
     required this.onToggleDayOnlyRedundant,
     required this.onNormalEvent,
     required this.onWorkShift,
@@ -21,6 +24,7 @@ class AddEventTypeDialog extends StatelessWidget {
     required this.onHolidayDay,
     required this.onUnpaidLeave,
     required this.onDayInLieu,
+    required this.onFloat,
   });
 
   final bool showBankHolidaySection;
@@ -28,6 +32,7 @@ class AddEventTypeDialog extends StatelessWidget {
   final bool isDayOnlyRedundant;
   final bool showWorkForOthers;
   final bool showSwapRestDay;
+  final bool showFloat;
   final Future<void> Function(bool marked) onToggleDayOnlyRedundant;
   final VoidCallback onNormalEvent;
   final VoidCallback onWorkShift;
@@ -37,6 +42,7 @@ class AddEventTypeDialog extends StatelessWidget {
   final VoidCallback onHolidayDay;
   final VoidCallback onUnpaidLeave;
   final VoidCallback onDayInLieu;
+  final VoidCallback onFloat;
 
   Map<String, double> _getResponsiveSizes(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -68,130 +74,149 @@ class AddEventTypeDialog extends StatelessWidget {
     final sizes = _getResponsiveSizes(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final theme = Theme.of(context);
+    const contentHorizontal = 16.0;
+    final inset = dialogHorizontalInset(context);
+    // Same width whether or not Work For Others is shown. The old action
+    // row grew sideways until those buttons wrapped.
+    final contentWidth = math.min(
+      screenWidth - (inset * 2) - (contentHorizontal * 2),
+      500.0,
+    );
 
     return AlertDialog(
       insetPadding: EdgeInsets.symmetric(
-        horizontal: dialogHorizontalInset(context),
+        horizontal: inset,
         vertical: screenWidth < 350 ? 16.0 : 24.0,
       ),
+      contentPadding: const EdgeInsets.fromLTRB(
+        contentHorizontal,
+        8,
+        contentHorizontal,
+        8,
+      ),
       title: const Text('Add Event'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: EdgeInsets.all(sizes['disclaimerPadding']!),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest
-                    .withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(6.0),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    color: theme.colorScheme.primary,
-                    size: sizes['iconSize'],
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      'The duty information in this app is taken from the bills provided in the depot. There may be mistakes at times.',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                        fontSize: sizes['fontSize'],
+      content: SizedBox(
+        width: contentWidth,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                padding: EdgeInsets.all(sizes['disclaimerPadding']!),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest
+                      .withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(6.0),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      color: theme.colorScheme.primary,
+                      size: sizes['iconSize'],
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        'The duty information in this app is taken from the bills provided in the depot. There may be mistakes at times.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: sizes['fontSize'],
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: sizes['spacing']),
-            const Text('What type of event would you like to add?'),
-            if (showBankHolidaySection) ...[
-              const SizedBox(height: 12),
-              const Divider(height: 1),
-              const SizedBox(height: 8),
-              _BankHolidayRedundantSection(
-                hasWorkShiftOnDay: hasWorkShiftOnDay,
-                isDayOnlyRedundant: isDayOnlyRedundant,
-                onToggleDayOnlyRedundant: onToggleDayOnlyRedundant,
-              ),
-            ],
-            const SizedBox(height: 12),
-            const Divider(height: 1),
-            const SizedBox(height: 8),
-            const Text('Holiday for this day'),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _HolidayDayButton(label: 'Holiday', onPressed: onHolidayDay),
-                _HolidayDayButton(
-                  label: 'Unpaid Leave',
-                  onPressed: onUnpaidLeave,
+                  ],
                 ),
-                _HolidayDayButton(
-                  label: 'Day In Lieu',
-                  onPressed: onDayInLieu,
+              ),
+              SizedBox(height: sizes['spacing']),
+              const Text('What type of event would you like to add?'),
+              if (showBankHolidaySection) ...[
+                const SizedBox(height: 12),
+                const Divider(height: 1),
+                const SizedBox(height: 8),
+                _BankHolidayRedundantSection(
+                  hasWorkShiftOnDay: hasWorkShiftOnDay,
+                  isDayOnlyRedundant: isDayOnlyRedundant,
+                  onToggleDayOnlyRedundant: onToggleDayOnlyRedundant,
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: 8),
+              _typeButton('Normal Event', onNormalEvent),
+              _typeButton('Work Shift', onWorkShift),
+              _typeButton('Overtime', onOvertime),
+              if (showFloat) _typeButton('Float', onFloat),
+              _typeButton('Holiday', () => _askHolidayType(context)),
+              if (showWorkForOthers)
+                _typeButton('Work For Others', onWorkForOthers),
+              if (showSwapRestDay) _typeButton('Swap Rest Day', onSwapRestDay),
+            ],
+          ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: onNormalEvent,
-          child: const Text('Normal Event'),
-        ),
-        TextButton(
-          onPressed: onWorkShift,
-          child: const Text('Work Shift'),
-        ),
-        TextButton(
-          onPressed: onOvertime,
-          child: const Text('Overtime'),
-        ),
-        if (showWorkForOthers)
-          TextButton(
-            onPressed: onWorkForOthers,
-            child: const Text('Work For Others'),
+    );
+  }
+
+  void _askHolidayType(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final inset = dialogHorizontalInset(context);
+    final contentWidth = math.min(
+      screenWidth - (inset * 2) - 32,
+      500.0,
+    );
+
+    showDialog<void>(
+      context: context,
+      builder: (choiceContext) {
+        return AlertDialog(
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: inset,
+            vertical: screenWidth < 350 ? 16 : 24,
           ),
-        if (showSwapRestDay)
-          TextButton(
-            onPressed: onSwapRestDay,
-            child: const Text('Swap Rest Day'),
+          contentPadding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          title: const Text('What holiday?'),
+          content: SizedBox(
+            width: contentWidth,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _typeButton('Annual Leave', () {
+                  Navigator.of(choiceContext).pop();
+                  onHolidayDay();
+                }),
+                _typeButton('Day In Lieu', () {
+                  Navigator.of(choiceContext).pop();
+                  onDayInLieu();
+                }),
+                _typeButton('Unpaid Leave', () {
+                  Navigator.of(choiceContext).pop();
+                  onUnpaidLeave();
+                }),
+              ],
+            ),
           ),
-      ],
+        );
+      },
     );
   }
 }
 
-class _HolidayDayButton extends StatelessWidget {
-  const _HolidayDayButton({
-    required this.label,
-    required this.onPressed,
-  });
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        tapTargetSize: MaterialTapTargetSize.padded,
-        visualDensity: VisualDensity.compact,
-      ),
-      child: Text(label),
-    );
-  }
+Widget _typeButton(String label, VoidCallback onPressed) {
+  return TextButton(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+    ),
+    child: Text(
+      label,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    ),
+  );
 }
 
 class _BankHolidayRedundantSection extends StatefulWidget {

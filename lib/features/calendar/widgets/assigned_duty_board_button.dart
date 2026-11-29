@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 import 'package:spdrivercalendar/features/calendar/utils/assigned_duty_board_lookup.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
 
@@ -32,7 +33,10 @@ class AssignedDutyBoardButton extends StatelessWidget {
         void openBoard() {
           showDialog<void>(
             context: context,
-            builder: (_) => UniversalBoardDialog(board: board),
+            builder: (_) => UniversalBoardDialog(
+              board: board,
+              focusSection: overtimeBoardSection(dutyCode),
+            ),
           );
         }
 

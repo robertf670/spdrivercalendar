@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../main.dart';
 import '../../../services/user_activity_service.dart';
+import '../utils/daily_usage_weeks.dart';
 
 class UserAnalyticsScreen extends StatefulWidget {
   const UserAnalyticsScreen({super.key});
@@ -12,6 +14,7 @@ class UserAnalyticsScreen extends StatefulWidget {
 
 class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
   Map<String, int>? _analyticsStats;
+  List<DailyUsageWeek> _usageWeeks = const [];
   bool _isLoading = true;
 
   @override
@@ -30,9 +33,11 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
   Future<void> _loadAnalyticsStats() async {
     try {
       final stats = await UserActivityService.getAnalyticsStats();
+      final weeks = await UserActivityService.getDailyUsageWeeks();
       if (mounted) {
         setState(() {
           _analyticsStats = stats;
+          _usageWeeks = weeks;
           _isLoading = false;
         });
       }
@@ -47,6 +52,7 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
             'activeTodayTotal': 0,
             'activeThisWeekTotal': 0,
           };
+          _usageWeeks = const [];
           _isLoading = false;
         });
       }
@@ -83,6 +89,8 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
               children: [
                 // Quick stats with real data
                 _buildQuickStatsCard(),
+                const SizedBox(height: 16),
+                _buildDailyUsageCard(),
                 const SizedBox(height: 16),
                 
                 // Actions
@@ -238,6 +246,141 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildDailyUsageCard() {
+    final theme = Theme.of(context);
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Daily usage',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Sunday to Saturday. The busiest day in each week is marked.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_isLoading)
+              const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(12),
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              )
+            else
+              for (final week in _usageWeeks) ...[
+                _buildUsageWeek(week),
+                if (week != _usageWeeks.last) const SizedBox(height: 16),
+              ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUsageWeek(DailyUsageWeek week) {
+    final theme = Theme.of(context);
+    final highest = week.days.where((day) => day.isHighest).fold<int>(
+          0,
+          (max, day) => day.count != null && day.count! > max ? day.count! : max,
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                week.label,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Text(
+              '${week.total}',
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final day in week.days) _buildUsageDay(day, highest),
+      ],
+    );
+  }
+
+  Widget _buildUsageDay(DailyUsageDay day, int weekHighest) {
+    final theme = Theme.of(context);
+    final names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    final count = day.count;
+    final fraction = count == null || weekHighest == 0
+        ? 0.0
+        : count / weekHighest;
+    final color = day.isHighest
+        ? theme.colorScheme.primary
+        : theme.colorScheme.primary.withValues(alpha: 0.45);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 36,
+            child: Text(
+              names[day.date.weekday % 7],
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: day.isHighest ? FontWeight.bold : FontWeight.w500,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              DateFormat('d MMM').format(day.date),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: fraction,
+                minHeight: 8,
+                backgroundColor:
+                    theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+                color: color,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            count == null ? '–' : '$count',
+            maxLines: 1,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: day.isHighest ? FontWeight.bold : FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }

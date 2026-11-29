@@ -32,6 +32,10 @@ class MarkedInStatus {
   static bool needsZone(String status) =>
       status == shift || status == mf;
 
+  /// Spare, and a status that was never chosen, are not marked in.
+  static bool isMarkedIn(String status) =>
+      status.isNotEmpty && status != spare;
+
   /// Friday, Saturday, Sunday, Monday.
   static bool isFourDayWorkDay(DateTime date) {
     final weekday = date.weekday;

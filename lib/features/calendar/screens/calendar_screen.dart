@@ -26,8 +26,12 @@ import 'package:spdrivercalendar/services/annual_leave_service.dart';
 import 'package:spdrivercalendar/services/bus_tracking_service.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/event_duty_notes_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/day_notes_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/day_color_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/dialogs/float_day_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/utils/float_day.dart';
+import 'package:spdrivercalendar/services/float_day_service.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/sick_day_status_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/self_certified_limit_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/overtime_selection_dialog.dart';
@@ -81,6 +85,8 @@ import 'package:spdrivercalendar/features/calendar/navigation/calendar_feature_n
 import 'package:spdrivercalendar/features/bus_reports/bus_report_assign_warning.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/calendar_scaffold.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/rest_day_setup_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/dialogs/marked_in_setup_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/services/marked_in_setup_save.dart';
 import 'package:spdrivercalendar/features/calendar/services/work_for_others_shift_loader.dart';
 import 'package:spdrivercalendar/features/calendar/utils/work_for_others_title.dart';
 import 'package:spdrivercalendar/features/calendar/utils/rest_day_swap_planning.dart';
@@ -269,6 +275,9 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     DayColorService.load().then((_) {
       if (mounted) setState(() {});
     });
+    FloatDayService.load().then((_) {
+      if (mounted) setState(() {});
+    });
     BankHolidayRedundantDayService.load().then((_) {
       if (mounted) setState(() {});
     });
@@ -280,6 +289,22 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         await calendarReady;
       } catch (_) {}
       if (!mounted) return;
+      final markedInPending = await StorageService.getBool(
+        AppConstants.markedInSetupPendingKey,
+      );
+      if (!mounted) return;
+      // Rest days were saved before marked in was chosen.
+      if (markedInPending) {
+        _scheduleAutomaticUpdateCheck();
+        await _finishInterruptedSetup();
+        return;
+      }
+      // First launch: marked in, rest days, then leave. Nothing else in front.
+      if (_startDate == null) {
+        _scheduleAutomaticUpdateCheck();
+        await _runNewUserSetup();
+        return;
+      }
       await reviewExistingHolidayDuties(
         context,
         isRestDay: _isRosteredRestDay,
@@ -307,22 +332,22 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     final status = await _leaveBalanceSetup.check();
     if (!mounted) return;
 
-    if (status.needsDaysInLieu) {
+    if (status.needsAnnualLeave) {
       await showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => const DaysInLieuSetupDialog(),
+        builder: (context) => const AnnualLeaveSetupDialog(),
       );
     }
 
     await Future.delayed(const Duration(milliseconds: 300));
     if (!mounted) return;
 
-    if (status.needsAnnualLeave) {
+    if (status.needsDaysInLieu) {
       await showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => const AnnualLeaveSetupDialog(),
+        builder: (context) => const DaysInLieuSetupDialog(),
       );
     }
   }
@@ -537,12 +562,6 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
       }
     });
 
-    if (_startDate == null) {
-      // Display first run dialog after the widget is built
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _showFirstRunDialog();
-      });
-    }
   }
   
   Future<void> _saveSettings() async {
@@ -552,7 +571,7 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     }
   }
 
-  Future<void> _showFirstRunDialog({bool allowEffectiveDate = false}) async {
+  Future<bool> _showFirstRunDialog({bool allowEffectiveDate = false}) async {
     final result = await showDialog<RestDaySetupResult>(
       context: context,
       barrierDismissible: false,
@@ -561,7 +580,7 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         allowEffectiveDate: allowEffectiveDate,
       ),
     );
-    if (result == null || !mounted) return;
+    if (result == null || !mounted) return false;
 
     if (result.effectiveDate == null) {
       _startWeek = result.startWeek;
@@ -576,6 +595,45 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     if (mounted) {
       setState(() {});
     }
+    return true;
+  }
+
+  /// Marked in or spare, then rest days, then holidays and days in lieu.
+  Future<void> _runNewUserSetup() async {
+    final markedInDone = await StorageService.getBool(
+      AppConstants.markedInSetupDoneKey,
+    );
+    if (!markedInDone) {
+      final saved = await _askMarkedIn();
+      if (!saved || !mounted) return;
+    }
+    if (!mounted) return;
+    final savedRest = await _showFirstRunDialog();
+    if (!savedRest || !mounted) return;
+    await _checkDaysInLieuSetup();
+  }
+
+  /// Rest days were already saved. Finish marked in, then leave balances.
+  Future<void> _finishInterruptedSetup() async {
+    final saved = await _askMarkedIn();
+    if (!saved || !mounted) return;
+    await _checkDaysInLieuSetup();
+  }
+
+  Future<bool> _askMarkedIn() async {
+    final jamestownEnabled = await JamestownFeatureService.isEnabled();
+    if (!mounted) return false;
+    final result = await showDialog<MarkedInSetupResult>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => MarkedInSetupDialog(jamestownEnabled: jamestownEnabled),
+    );
+    if (result == null || !mounted) return false;
+    await saveMarkedInSetup(result);
+    await StorageService.saveBool(AppConstants.markedInSetupDoneKey, true);
+    await StorageService.saveBool(AppConstants.markedInSetupPendingKey, false);
+    if (mounted) await _loadMarkedInSettings();
+    return mounted;
   }
 
   // Define the missing method
@@ -678,6 +736,8 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         isDayOnlyRedundant: BankHolidayRedundantDayService.isMarked(selectedDay),
         showWorkForOthers: getShiftForDate(selectedDay) == 'R',
         showSwapRestDay: _startDate != null,
+        showFloat: _canMarkFloat(selectedDay) ||
+            FloatDayService.typeForDate(selectedDay) != null,
         onToggleDayOnlyRedundant: (marked) async {
           await BankHolidayRedundantDayService.setMarked(selectedDay, marked);
           if (mounted) setState(() {});
@@ -730,6 +790,10 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
                 ColorCustomizationService.getColorForShift('DAY_IN_LIEU'),
             notifyDayInLieu: true,
           );
+        },
+        onFloat: () {
+          Navigator.of(dialogContext).pop();
+          _showFloatDayDialog(selectedDay);
         },
       ),
     );
@@ -1366,7 +1430,7 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         displayTitle: displayTitle,
         showBankHolidayRedundant:
             event.isWorkShift && getBankHoliday(event.startDate) != null,
-        onViewBoard: _showBoard,
+        onViewBoard: (board) => _showBoard(board, event.title),
         onNotes: () {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
@@ -1462,10 +1526,14 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     );
   }
 
-  void _showBoard(UniversalBoard board) {
+  void _showBoard(UniversalBoard board, [String? dutyTitle]) {
     showDialog<void>(
       context: context,
-      builder: (context) => UniversalBoardDialog(board: board),
+      builder: (context) => UniversalBoardDialog(
+        board: board,
+        focusSection:
+            dutyTitle == null ? null : overtimeBoardSection(dutyTitle),
+      ),
     );
   }
 
@@ -1941,6 +2009,7 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
       showDutyCodesOnCalendar: _showDutyCodesOnCalendar,
       isSwappedRestDay: RestDaySwapService.isSwappedRestDay(date),
       isSwappedWorkDay: RestDaySwapService.isSwappedWorkDay(date),
+      floatCellLabel: FloatShift.cellLabel(FloatDayService.typeForDate(date)),
     );
 
     final appearance = resolveCalendarDayAppearance(
@@ -2027,7 +2096,31 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
       showBankHolidayRedundant: showRedundant,
       onShowDayNotes: () => _showDayNotesDialog(selectedDate),
       colorOverride: DayColorService.colorForDate(selectedDate),
+      floatLabel: FloatShift.label(FloatDayService.typeForDate(selectedDate)),
     );
+  }
+
+  bool _canMarkFloat(DateTime date) {
+    return MarkedInStatus.isMarkedIn(_markedInStatus) &&
+        canOfferFloatDay(
+          date,
+          isBankHoliday: getBankHoliday(date) != null,
+        );
+  }
+
+  Future<void> _showFloatDayDialog(DateTime date) async {
+    final current = FloatDayService.typeForDate(date);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (_) => FloatDayDialog(current: current),
+    );
+    if (result == null || !mounted) return;
+    if (result.isEmpty) {
+      await FloatDayService.clear(date);
+    } else {
+      await FloatDayService.setType(date, result);
+    }
+    if (mounted) setState(() {});
   }
 
   void _showStatisticsPage() {

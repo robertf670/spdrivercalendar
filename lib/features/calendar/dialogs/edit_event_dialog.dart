@@ -89,15 +89,6 @@ class EditEventDialog extends StatelessWidget {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
-            if (onSwapDuty != null)
-              _actionButton(
-                icon: Icons.swap_horiz,
-                label: 'Swap duty',
-                onPressed: () {
-                  _close(context);
-                  onSwapDuty!();
-                },
-              ),
             FutureBuilder<UniversalBoard?>(
               future: boardLoader(),
               builder: (context, snapshot) {
@@ -130,6 +121,15 @@ class EditEventDialog extends StatelessWidget {
                 onPressed: () {
                   _close(context);
                   onBreakFinish();
+                },
+              ),
+            if (onSwapDuty != null)
+              _actionButton(
+                icon: Icons.swap_horiz,
+                label: 'Swap duty',
+                onPressed: () {
+                  _close(context);
+                  onSwapDuty!();
                 },
               ),
             if (event.isWorkShift)

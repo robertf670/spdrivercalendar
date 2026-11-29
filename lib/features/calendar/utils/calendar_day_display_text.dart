@@ -19,8 +19,12 @@ String calendarDayDisplayText({
   required bool showDutyCodesOnCalendar,
   required bool isSwappedRestDay,
   required bool isSwappedWorkDay,
+  String? floatCellLabel,
 }) {
   if (!showDutyCodesOnCalendar) {
+    if (floatCellLabel != null && floatCellLabel.isNotEmpty) {
+      return floatCellLabel;
+    }
     return _rosterShiftLabel(
       rosterShift: rosterShift,
       isSwappedRestDay: isSwappedRestDay,
@@ -60,6 +64,10 @@ String calendarDayDisplayText({
       }
       return formatCalendarDayDisplayText(event.title);
     }
+  }
+
+  if (floatCellLabel != null && floatCellLabel.isNotEmpty) {
+    return floatCellLabel;
   }
 
   return _rosterShiftLabel(

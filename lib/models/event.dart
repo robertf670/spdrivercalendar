@@ -694,6 +694,11 @@ class Event {
   // Is this a work shift?
   bool get isCustomTraining => title == TrainingConstants.customTrainingTitle;
 
+  /// An overtime duty, such as `PZ1/09A (OT)`.
+  ///
+  /// Late break minutes and a late finish are not overtime duties.
+  bool get isOvertimeShift => title.contains('(OT)');
+
   bool get isWorkShift => title.startsWith('Shift:') || 
                          title.startsWith('SP') || 
                          title.startsWith('PZ') || 

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spdrivercalendar/core/constants/app_constants.dart';
 import 'package:spdrivercalendar/features/calendar/services/pz2_to_route13_migrator.dart';
+import 'package:spdrivercalendar/features/calendar/utils/event_day_order.dart';
 import 'package:spdrivercalendar/models/event.dart';
 import 'package:spdrivercalendar/services/notification_service.dart';
 import 'package:intl/intl.dart';
@@ -239,7 +240,7 @@ class EventService {
         }
       }
       
-      return filteredEvents;
+      return orderOvertimeAfterMainShift(filteredEvents);
     }
 
     // Check if month is being loaded or needs to be loaded
@@ -304,7 +305,7 @@ class EventService {
     }
     
     // Return whatever we have (might be empty on first call, but populated on subsequent calls)
-    return finalEvents;
+    return orderOvertimeAfterMainShift(finalEvents);
   }
 
   // Helper method to populate _events from _monthlyCache

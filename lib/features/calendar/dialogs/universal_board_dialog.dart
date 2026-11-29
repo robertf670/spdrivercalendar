@@ -8,9 +8,13 @@ class UniversalBoardDialog extends StatelessWidget {
   const UniversalBoardDialog({
     super.key,
     required this.board,
+    this.focusSection,
   });
 
   final UniversalBoard board;
+
+  /// `firstHalf` or `secondHalf` when an overtime half should open there.
+  final String? focusSection;
 
   Map<String, double> _getResponsiveSizes(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -125,6 +129,7 @@ class UniversalBoardDialog extends StatelessWidget {
               child: UniversalBoardTimeline(
                 board: board,
                 padding: EdgeInsets.all(sizes['padding']!),
+                focusSection: focusSection,
               ),
             ),
           ],
