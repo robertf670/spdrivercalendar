@@ -1,4 +1,16 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.4.16': [
+    {
+      'title': 'Overtime Bus',
+      'description':
+          'The assigned bus on an overtime shift can be tapped to track it.',
+    },
+    {
+      'title': 'Duties 212 And 213',
+      'description':
+          'Monday to Friday 212 now reports at 06:44 and 213 at 06:49.',
+    },
+  ],
   '4.4.15': [
     {
       'title': 'Overtime Order',

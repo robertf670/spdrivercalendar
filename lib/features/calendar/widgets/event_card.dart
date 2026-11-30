@@ -2540,9 +2540,16 @@ class _EventCardState extends State<EventCard> {
                             children: [
                               if (isWorkoutOrOvertime &&
                                   (firstBus != null || secondBus != null))
-                                _assignedBusLine(
-                                  'Assigned Bus: ${firstBus ?? secondBus}',
-                                  (firstBus ?? secondBus)!,
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: _inlineBusLabel(
+                                      'Assigned Bus: ',
+                                      (firstBus ?? secondBus)!,
+                                    ),
+                                  ),
                                 )
                               else
                                 Wrap(
@@ -4603,60 +4610,6 @@ class _EventCardState extends State<EventCard> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _assignedBusLine(String label, String busNumber) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Flexible(
-          child: Text(
-            label,
-            style: _detailIconRowTextStyle(context),
-            strutStyle: _detailIconRowStrut,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        _busTrackButton(busNumber),
-      ],
-    );
-  }
-
-  /// Same 16px size as the other card icons. The hit area is larger, but it
-  /// does not stretch the row.
-  Widget _busTrackButton(String busNumber) {
-    final loading = _busTrackingLoading['tracking_$busNumber'] == true;
-    return SizedBox(
-      width: 24,
-      height: 16,
-      child: OverflowBox(
-        minWidth: 32,
-        maxWidth: 32,
-        minHeight: 32,
-        maxHeight: 32,
-        alignment: Alignment.centerLeft,
-        child: IconButton(
-          tooltip: 'Track $busNumber',
-          onPressed: loading ? null : () => _trackBus(busNumber),
-          alignment: Alignment.centerLeft,
-          iconSize: 16,
-          style: IconButton.styleFrom(
-            foregroundColor: Colors.blue,
-            fixedSize: const Size(32, 32),
-            padding: EdgeInsets.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          icon: loading
-              ? const SizedBox(
-                  width: 14,
-                  height: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.location_on),
-        ),
-      ),
     );
   }
 
