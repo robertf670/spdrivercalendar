@@ -17,6 +17,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spdrivercalendar/services/backup_service.dart';
 import 'package:intl/intl.dart'; // For DateFormat
 import 'package:spdrivercalendar/features/settings/widgets/color_customization_widget.dart';
+import 'package:spdrivercalendar/features/settings/widgets/work_time_year_settings.dart';
+import 'package:spdrivercalendar/features/statistics/utils/hidden_work_time_years.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:spdrivercalendar/features/calendar/services/event_deletion_service.dart';
 import 'package:spdrivercalendar/features/calendar/services/event_service.dart';
@@ -87,6 +89,8 @@ class SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObser
   
   // Pay rate setting
   String _spreadPayRate = 'year1+2'; // Default to Year 1/2
+  Set<int> _workTimeYears = {};
+  Set<int> _hiddenWorkTimeYears = {};
   
   // Marked In settings
   String _markedInStatus = 'Spare'; // Spare, Shift, M-F, 4 Day, Nights, or Jamestown
@@ -238,6 +242,15 @@ class SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObser
     
     // Load pay rate setting - default to Year 1/2
     _spreadPayRate = prefs.getString(AppConstants.spreadPayRateKey) ?? 'year1+2';
+
+    final events = await EventService.getAllEvents();
+    _workTimeYears = HiddenWorkTimeYears.yearsOnOrBefore(
+      events
+          .where((event) => event.isWorkShift && !event.title.contains('(OT)'))
+          .map((event) => event.startDate),
+      DateTime.now(),
+    );
+    _hiddenWorkTimeYears = await HiddenWorkTimeYears.load();
 
     setState(() {
       _isLoading = false;
@@ -610,6 +623,7 @@ class SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObser
                         children: [
                           _buildMarkedInSettings(),
                           _buildPayRateDropdown(),
+                          _buildWorkTimeYearSettings(),
                           if (_markedInStatus != MarkedInStatus.nights)
                             _buildResetRestDaysButton(),
                           _buildRemoveDutiesButton(),
@@ -1438,6 +1452,24 @@ class SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObser
               : 'Removed ${events.length} autofilled duties.',
         ),
       ),
+    );
+  }
+
+  Widget _buildWorkTimeYearSettings() {
+    return WorkTimeYearSettings(
+      years: _workTimeYears,
+      hiddenYears: _hiddenWorkTimeYears,
+      onYearShown: (change) async {
+        final next = Set<int>.of(_hiddenWorkTimeYears);
+        if (change.shown) {
+          next.remove(change.year);
+        } else {
+          next.add(change.year);
+        }
+        await HiddenWorkTimeYears.save(next);
+        if (!mounted) return;
+        setState(() => _hiddenWorkTimeYears = next);
+      },
     );
   }
 

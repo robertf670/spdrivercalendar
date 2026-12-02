@@ -1,4 +1,16 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.4.17': [
+    {
+      'title': 'Work Time Statistics',
+      'description':
+          'Work time can be looked up by week, with the hours shown on each week.',
+    },
+    {
+      'title': 'Hide A Year - Statistics',
+      'description':
+          'A year can be hidden from the work time week list in Settings.',
+    },
+  ],
   '4.4.16': [
     {
       'title': 'Overtime Bus',

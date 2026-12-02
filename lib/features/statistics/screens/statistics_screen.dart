@@ -20,10 +20,12 @@ import 'package:spdrivercalendar/services/donnybrook_feature_service.dart';
 // Import the new widgets
 import '../utils/duty_zone_label.dart';
 import '../utils/spread_pay.dart';
+import '../utils/hidden_work_time_years.dart';
 import '../utils/statistics_date_range.dart';
 import '../widgets/frequency_chart.dart';
 import '../widgets/shift_type_summary_card.dart';
 import '../widgets/work_time_stats_card.dart';
+import '../widgets/work_week_picker.dart';
 import '../widgets/spread_statistics_card.dart';
 import '../widgets/break_statistics_card.dart';
 import '../widgets/sick_days_statistics_card.dart';
@@ -136,6 +138,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
   // State variable to hold the future for work time stats
   Future<Map<String, Duration>>? _workTimeStatsFuture;
+  WorkWeek _selectedWorkWeek = StatisticsDateRange.weekContaining(DateTime.now());
+  Future<Map<WorkWeek, Duration>>? _workTimeByWeekFuture;
+  Set<int> _hiddenWorkTimeYears = {};
+  bool _statisticsReady = false;
   
   // State variable to hold the future for spread stats
   Future<Map<String, Duration>>? _spreadStatsFuture;
@@ -282,6 +288,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     super.didUpdateWidget(oldWidget);
     if (widget.events != oldWidget.events) {
       _workTimeStatsFuture = _calculateWorkTimeStatistics();
+      _workTimeByWeekFuture = _calculateWorkTimeByWeek();
       _spreadStatsFuture = _calculateSpreadStatistics();
       _summaryStatsFuture = _calculateSummaryStatistics();
       _calculateSundayPairStatistics();
@@ -294,6 +301,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     // Refresh balances when screen becomes visible
     _loadDaysInLieuBalance();
     _loadAnnualLeaveBalance();
+    if (_statisticsReady) _refreshHiddenWorkTimeYears();
   }
 
   @override
@@ -326,9 +334,13 @@ class StatisticsScreenState extends State<StatisticsScreen>
     await _loadMarkedInSettings();
     await _loadDaysInLieuBalance();
     await _loadAnnualLeaveBalance();
+    final hiddenYears = await HiddenWorkTimeYears.load();
     if (mounted) {
        setState(() {
+         _hiddenWorkTimeYears = hiddenYears;
+         _statisticsReady = true;
          _workTimeStatsFuture = _calculateWorkTimeStatistics();
+         _workTimeByWeekFuture = _calculateWorkTimeByWeek();
          _spreadStatsFuture = _calculateSpreadStatistics();
          _summaryStatsFuture = _calculateSummaryStatistics();
          _holidayDaysStatsFuture = _calculateHolidayDaysStatistics();
@@ -624,8 +636,21 @@ class StatisticsScreenState extends State<StatisticsScreen>
               const SizedBox(height: 8),
               _workTimeStatsFuture == null
                 ? const Center(child: CircularProgressIndicator())
-                : WorkTimeStatisticsCard(
-                    workTimeStatsFuture: _workTimeStatsFuture!,
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WorkWeekPicker(
+                        selected: _selectedWorkWeek,
+                        totals: _workTimeByWeekFuture,
+                        onChanged: (week) {
+                          setState(() => _selectedWorkWeek = week);
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      WorkTimeStatisticsCard(
+                        workTimeStatsFuture: _workTimeStatsFuture!,
+                      ),
+                    ],
                   ),
             ],
           ),
@@ -2016,6 +2041,48 @@ class StatisticsScreenState extends State<StatisticsScreen>
       'averageWeekly': averageWeekly,
       'total': totalWork,
     };
+  }
+
+  Future<void> _refreshHiddenWorkTimeYears() async {
+    final hidden = await HiddenWorkTimeYears.load();
+    if (!mounted || HiddenWorkTimeYears.same(hidden, _hiddenWorkTimeYears)) {
+      return;
+    }
+    setState(() {
+      _hiddenWorkTimeYears = hidden;
+      _workTimeByWeekFuture = _calculateWorkTimeByWeek();
+    });
+  }
+
+  /// Weeks that have work. Future weeks, empty weeks, and hidden years are left out.
+  /// Rest days and overtime stay out, matching This Week.
+  Future<Map<WorkWeek, Duration>> _calculateWorkTimeByWeek() async {
+    final today = StatisticsDateRange.calendarDay(DateTime.now());
+    final totals = <WorkWeek, Duration>{};
+    final processedIds = <String>{};
+
+    for (final entry in widget.events.entries) {
+      final dayKey = StatisticsDateRange.calendarDay(entry.key);
+      if (await _isRestDay(dayKey)) continue;
+
+      for (final event in entry.value) {
+        if (!event.isWorkShift ||
+            event.title.contains('(OT)') ||
+            processedIds.contains(event.id)) {
+          continue;
+        }
+        final week = StatisticsDateRange.weekContaining(event.startDate);
+        processedIds.add(event.id);
+        if (week.start.isAfter(today) ||
+            _hiddenWorkTimeYears.contains(week.year)) {
+          continue;
+        }
+        totals[week] = (totals[week] ?? Duration.zero) +
+            await _calculateWorkTime(event);
+      }
+    }
+    totals.removeWhere((_, time) => time <= Duration.zero);
+    return totals;
   }
 
   Future<Map<String, Duration>> _calculateSpreadStatistics() async {

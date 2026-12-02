@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppConstants {
   static const String appName = 'Spare Driver Shift Calendar';
-  static const String appVersion = '4.4.16';
+  static const String appVersion = '4.4.17';
   
   // Storage Keys
   static const String eventsStorageKey = 'events';
@@ -60,6 +60,7 @@ class AppConstants {
 
   // Pay Rate
   static const String spreadPayRateKey = 'spreadPayRate';
+  static const String hiddenWorkTimeYearsKey = 'hiddenWorkTimeYears';
 
   // Days In Lieu
   static const String daysInLieuBalanceKey = 'daysInLieuBalance';
