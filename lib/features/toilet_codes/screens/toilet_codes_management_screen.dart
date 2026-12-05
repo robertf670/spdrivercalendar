@@ -12,8 +12,6 @@ class ToiletCodesManagementScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Admin Panel - Toilet Codes'),
         elevation: 0,
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: Column(
         children: [

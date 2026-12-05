@@ -574,7 +574,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
         bottom: TabBar(
           controller: _tabController!, // Use null assertion
           isScrollable: true,
-          tabAlignment: TabAlignment.start,
+          tabAlignment: TabAlignment.center,
           indicatorColor: Theme.of(context).appBarTheme.foregroundColor ?? Theme.of(context).colorScheme.onPrimary,
           labelColor: Theme.of(context).appBarTheme.foregroundColor ?? Theme.of(context).colorScheme.onPrimary,
           unselectedLabelColor: (Theme.of(context).appBarTheme.foregroundColor ?? Theme.of(context).colorScheme.onPrimary).withValues(alpha: 0.8),

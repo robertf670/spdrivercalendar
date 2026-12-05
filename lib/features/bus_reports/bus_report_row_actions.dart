@@ -105,7 +105,11 @@ class _BusReportRowActionsState extends State<BusReportRowActions> {
                     visualDensity: VisualDensity.compact,
                   )
                 : null,
-            child: Text(label),
+            child: Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         );
       },
@@ -113,14 +117,20 @@ class _BusReportRowActionsState extends State<BusReportRowActions> {
   }
 }
 
+String _ownSummary(BusReport report) {
+  final rating = report.ratingLabel;
+  if (rating == null) return report.categoryLabel;
+  return '${report.categoryLabel} · $rating';
+}
+
 String _compactLabel(_BusReportRowData data) {
-  if (data.own != null) return 'Your report: ${data.own!.categoryLabel}';
+  if (data.own != null) return 'Your report: ${_ownSummary(data.own!)}';
   if (data.reportCount == 0) return data.canWrite ? 'Report' : 'Reports';
   return 'Reports (${data.reportCount})';
 }
 
 String _fullLabel(_BusReportRowData data, String bus) {
-  if (data.own != null) return 'Your report: ${data.own!.categoryLabel} · $bus';
+  if (data.own != null) return 'Your report: ${_ownSummary(data.own!)} · $bus';
   if (data.canWrite) {
     return data.reportCount == 0 ? 'Report $bus' : 'Reports (${data.reportCount}) · $bus';
   }

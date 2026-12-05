@@ -28,6 +28,8 @@ class BackupService {
     AppConstants.startWeekKey,
     AppConstants.rosterScheduleChangesKey,
     AppConstants.isDarkModeKey,
+    AppConstants.appBarColorKey,
+    AppConstants.appBarColorDarkKey,
     AppConstants.syncToGoogleCalendarKey,
     AppConstants.includeBusAssignmentsInGoogleCalendarKey,
     AppConstants.includeBustimesLinksInGoogleCalendarKey,

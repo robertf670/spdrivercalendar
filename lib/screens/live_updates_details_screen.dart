@@ -92,8 +92,6 @@ class LiveUpdatesDetailsScreenState extends State<LiveUpdatesDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Live Updates'),
-        backgroundColor: AppTheme.primaryColor,
-        foregroundColor: Colors.white,
         elevation: 0,
         actions: [
           IconButton(

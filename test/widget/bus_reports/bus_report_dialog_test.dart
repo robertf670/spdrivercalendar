@@ -29,6 +29,8 @@ void main() {
 
     expect(find.text('SG123'), findsOneWidget);
     expect(find.text('Close'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('10'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

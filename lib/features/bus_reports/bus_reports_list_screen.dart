@@ -243,6 +243,7 @@ class _BusReportsListScreenState extends State<BusReportsListScreen> {
                               if (report.date.isNotEmpty)
                                 BusReportListQuery.displayDate(report.date),
                               report.categoryLabel,
+                              if (report.ratingLabel != null) report.ratingLabel!,
                               if (report.hasPublicNote) report.note,
                             ].join(' · '),
                           ),

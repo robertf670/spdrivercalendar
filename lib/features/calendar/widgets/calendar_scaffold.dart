@@ -60,8 +60,7 @@ class CalendarScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
     final textScaleFactor = textScaler.scale(1.0);
-    final bool useShortAppBarTitle =
-        textScaleFactor > 1.12 || MediaQuery.sizeOf(context).width < 400;
+    final bool useShortAppBarTitle = textScaleFactor > 1.12;
     final double? appBarToolbarHeight =
         textScaleFactor > 1.2 ? kToolbarHeight + 10.0 : null;
 
@@ -77,7 +76,7 @@ class CalendarScaffold extends StatelessWidget {
           appBar: AppBar(
             toolbarHeight: appBarToolbarHeight,
             title: Text(
-              useShortAppBarTitle ? 'Calendar' : 'Spare Driver Calendar',
+              useShortAppBarTitle ? 'Calendar' : 'Driver Calendar',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

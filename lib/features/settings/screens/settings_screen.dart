@@ -16,6 +16,7 @@ import 'package:spdrivercalendar/calendar_test_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spdrivercalendar/services/backup_service.dart';
 import 'package:intl/intl.dart'; // For DateFormat
+import 'package:spdrivercalendar/features/settings/widgets/app_bar_color_settings.dart';
 import 'package:spdrivercalendar/features/settings/widgets/color_customization_widget.dart';
 import 'package:spdrivercalendar/features/settings/widgets/work_time_year_settings.dart';
 import 'package:spdrivercalendar/features/statistics/utils/hidden_work_time_years.dart';
@@ -592,6 +593,7 @@ class SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObser
                     icon: Icons.palette,
                     children: [
                       _buildDarkModeSwitch(),
+                      const AppBarColorSettings(),
                       ColorCustomizationWidget(
                         onColorsChanged: _onColorsChanged,
                       ),

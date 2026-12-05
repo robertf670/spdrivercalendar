@@ -11,7 +11,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('shows short title on narrow screens and routes menu actions',
+  testWidgets('shows Driver Calendar on a phone and routes menu actions',
       (tester) async {
     final controller = CalendarController(
       initialFocusedDay: DateTime(2026, 8, 1),
@@ -39,7 +39,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Calendar'), findsOneWidget);
+    expect(find.text('Driver Calendar'), findsOneWidget);
     expect(find.text('calendar-body'), findsOneWidget);
     expect(find.text('day-detail'), findsOneWidget);
 
@@ -76,7 +76,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Spare Driver Calendar'), findsOneWidget);
+    expect(find.text('Driver Calendar'), findsOneWidget);
   });
 
   testWidgets('Live Updates menu shows active count', (tester) async {

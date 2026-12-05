@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spdrivercalendar/features/bus_reports/bus_report.dart';
 import 'package:spdrivercalendar/features/bus_reports/bus_report_key.dart';
 
 void main() {
@@ -55,13 +56,24 @@ void main() {
       );
     });
 
-    test('requires a category or a note', () {
+    test('requires a category, a note, or a 0 to 10 rating', () {
       expect(BusReportKey.canSave(category: null, note: ''), isFalse);
       expect(
         BusReportKey.canSave(category: BusReportCategory.seat, note: ''),
         isTrue,
       );
       expect(BusReportKey.canSave(category: null, note: 'Lopsided seat'), isTrue);
+      expect(BusReportKey.canSave(category: null, note: '', rating: 0), isTrue);
+      expect(BusReportKey.canSave(category: null, note: '', rating: 10), isTrue);
+      expect(BusReportKey.canSave(category: null, note: '', rating: 11), isFalse);
+    });
+
+    test('keeps a rating from 0 to 10', () {
+      expect(BusReport.parseRating(0), 0);
+      expect(BusReport.parseRating(10), 10);
+      expect(BusReport.parseRating(null), isNull);
+      expect(BusReport.parseRating(11), isNull);
+      expect(BusReport.parseRating(-1), isNull);
     });
   });
 

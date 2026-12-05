@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppConstants {
   static const String appName = 'Spare Driver Shift Calendar';
-  static const String appVersion = '4.4.17';
+  static const String appVersion = '4.4.18';
   
   // Storage Keys
   static const String eventsStorageKey = 'events';
@@ -17,6 +17,8 @@ class AppConstants {
   static const String rosterScheduleChangesKey = 'rosterScheduleChanges';
   static const String restDaySwapsKey = 'restDaySwaps';
   static const String isDarkModeKey = 'isDarkMode';
+  static const String appBarColorKey = 'appBarColor';
+  static const String appBarColorDarkKey = 'appBarColorDark';
   static const String hasSeenWelcomeKey = 'hasSeenWelcome';
   static const String hasCompletedGoogleLoginKey = 'hasCompletedGoogleLogin';
   static const String googleCalendarIdKey = 'googleCalendarId';

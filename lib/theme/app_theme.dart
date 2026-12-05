@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:spdrivercalendar/theme/app_bar_color.dart';
 
 class AppTheme {
   // Main color palette
@@ -24,8 +25,42 @@ class AppTheme {
   // Border radius
   static const double borderRadius = 12.0;
   
+  static Color _appBarBorder(Color background) {
+    if (background.computeLuminance() < 0.12) {
+      return Color.lerp(background, Colors.white, 0.22)!;
+    }
+    return Color.lerp(background, Colors.black, 0.22)!;
+  }
+
+  static AppBarTheme appBarTheme(Color background, {required bool dark}) {
+    final foreground = AppBarColorChoice.foregroundFor(background);
+    final lightIcons = foreground == Colors.white;
+    return AppBarTheme(
+      backgroundColor: background,
+      foregroundColor: foreground,
+      titleTextStyle: TextStyle(
+        color: foreground,
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+      ),
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      shape: Border(
+        bottom: BorderSide(color: _appBarBorder(background)),
+      ),
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: lightIcons ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: dark ? const Color(0xFF121212) : Colors.white,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark,
+      ),
+    );
+  }
+
   // Create light theme
-  static ThemeData lightTheme() {
+  static ThemeData lightTheme({Color? appBarColor}) {
     return ThemeData(
       useMaterial3: true,
       colorScheme: const ColorScheme.light(
@@ -33,15 +68,9 @@ class AppTheme {
         secondary: secondaryColor,
         error: errorColor,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
-        systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          systemNavigationBarColor: Colors.white,
-          systemNavigationBarIconBrightness: Brightness.dark,
-        ),
+      appBarTheme: appBarTheme(
+        appBarColor ?? AppBarColorChoice.lightDefault,
+        dark: false,
       ),
       cardTheme: CardThemeData(
         shape: RoundedRectangleBorder(
@@ -52,7 +81,7 @@ class AppTheme {
   }
   
   // Create dark theme
-  static ThemeData darkTheme() {
+  static ThemeData darkTheme({Color? appBarColor}) {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
@@ -70,15 +99,9 @@ class AppTheme {
         outline: Color(0xFF555555),
         outlineVariant: Color(0xFF333333),
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF1F1F1F), // Darker AppBar for contrast
-        foregroundColor: Colors.white,
-        systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          systemNavigationBarColor: Color(0xFF121212),
-          systemNavigationBarIconBrightness: Brightness.light,
-        ),
+      appBarTheme: appBarTheme(
+        appBarColor ?? AppBarColorChoice.darkDefault,
+        dark: true,
       ),
       cardTheme: CardThemeData(
         // Ensure card color provides contrast with background in dark mode

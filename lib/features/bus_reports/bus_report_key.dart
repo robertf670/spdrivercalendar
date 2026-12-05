@@ -143,8 +143,13 @@ class BusReportKey {
     return settingsEnabled;
   }
 
-  static bool canSave({BusReportCategory? category, required String note}) {
-    return category != null || note.trim().isNotEmpty;
+  static bool canSave({
+    BusReportCategory? category,
+    required String note,
+    int? rating,
+  }) {
+    final scored = rating != null && rating >= 0 && rating <= 10;
+    return category != null || note.trim().isNotEmpty || scored;
   }
 
   static String formatDate(DateTime date) {

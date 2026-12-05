@@ -69,7 +69,12 @@ Future<bool> warnIfRecentBusReport(
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   dense: true,
-                  title: Text(report.categoryLabel),
+                  title: Text(
+                    [
+                      report.categoryLabel,
+                      if (report.ratingLabel != null) report.ratingLabel!,
+                    ].join(' · '),
+                  ),
                   subtitle: report.hasPublicNote ? Text(report.note) : null,
                 ),
             ],

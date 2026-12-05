@@ -24,6 +24,7 @@ class _BusReportsAdminScreenState extends State<BusReportsAdminScreen> {
       if (report.date.isNotEmpty) BusReportListQuery.displayDate(report.date),
       report.slot.label,
       report.categoryLabel,
+      if (report.ratingLabel != null) report.ratingLabel!,
       if (report.hasPublicNote)
         report.note
       else if (report.noteRemoved)

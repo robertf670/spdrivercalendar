@@ -17,6 +17,7 @@ import 'package:spdrivercalendar/features/settings/screens/version_history_scree
 import 'package:spdrivercalendar/features/whatsnew/screens/whats_new_screen.dart';
 import 'package:spdrivercalendar/services/backup_service.dart';
 import 'package:spdrivercalendar/services/user_activity_service.dart';
+import 'package:spdrivercalendar/theme/app_bar_color.dart';
 import 'package:spdrivercalendar/theme/app_theme.dart';
 
 FirebaseAnalytics get analytics => AppStartup.analytics!;
@@ -36,6 +37,7 @@ Future<void> main() async {
     defaultValue: false,
   );
   cacheService.set(AppConstants.isDarkModeKey, isDarkMode);
+  await AppBarColorChoice.load();
 
   runApp(MyApp(isDarkModeInitial: isDarkMode));
 }
@@ -105,13 +107,26 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     return ValueListenableBuilder<bool>(
       valueListenable: _isDarkModeNotifier,
       builder: (context, bool isDarkMode, child) {
-        return RebuildText(
+        return ValueListenableBuilder<AppBarColorSelection>(
+          valueListenable: AppBarColorChoice.selected,
+          builder: (context, colors, _) {
+            return RebuildText(
           key: _rebuildKey,
           child: MaterialApp(
             navigatorKey: _navigatorKey,
             title: AppConstants.appName,
-            theme: AppTheme.lightTheme(),
-            darkTheme: AppTheme.darkTheme(),
+            theme: AppTheme.lightTheme(
+              appBarColor: AppBarColorChoice.resolve(
+                dark: false,
+                stored: colors.light,
+              ),
+            ),
+            darkTheme: AppTheme.darkTheme(
+              appBarColor: AppBarColorChoice.resolve(
+                dark: true,
+                stored: colors.dark,
+              ),
+            ),
             themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
             navigatorObservers: [
               if (AppStartup.observer != null) AppStartup.observer!,
@@ -148,6 +163,8 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
               AppConstants.versionHistoryRoute: (context) => const VersionHistoryScreen(),
             },
           ),
+        );
+          },
         );
       },
     );

@@ -32,8 +32,6 @@ class AdminPanelScreenState extends State<AdminPanelScreen> {
       appBar: AppBar(
         title: const Text('Admin Panel - Live Updates'),
         elevation: 0,
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -708,8 +706,6 @@ class UpdateDialogState extends State<UpdateDialog> {
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: Text(isEditing ? 'Edit Update' : 'Add New Update'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
         actions: [
           TextButton(
             onPressed: _saving ? null : _saveUpdate,

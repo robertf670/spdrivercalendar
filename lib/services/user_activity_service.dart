@@ -142,43 +142,75 @@ class UserActivityService {
     return 0;
   }
 
-  /// Sunday–Saturday totals for this week and last week.
-  static Future<List<DailyUsageWeek>> getDailyUsageWeeks({DateTime? now}) async {
+  /// Sunday–Saturday usage for this week and last week, including web and Android.
+  static Future<DailyUsageSections> getDailyUsageSections({DateTime? now}) async {
     final today = now ?? DateTime.now();
     final day = DateTime(today.year, today.month, today.day);
-    final thisSunday = day.subtract(Duration(days: day.weekday % 7));
-    final lastSunday = thisSunday.subtract(const Duration(days: 7));
-    final dates = List.generate(14, (index) => lastSunday.add(Duration(days: index)));
-    final counts = await Future.wait(dates.map((date) async {
-      if (date.isAfter(day)) return null;
-      final key = _dateString(date);
-      return MapEntry(key, await _getDailyCount(key));
+    final counts = await Future.wait(thisWeekDateKeys(day).followedBy(
+      _previousWeekDateKeys(day),
+    ).map((key) async {
+      return MapEntry(key, await _getDailyPlatformCounts(key));
     }));
-    return buildDailyUsageWeeks(
+    return buildDailyUsageSections(
       today: day,
-      countsByDate: {
-        for (final entry in counts)
-          if (entry != null) entry.key: entry.value,
-      },
+      countsByDate: {for (final entry in counts) entry.key: entry.value},
     );
+  }
+
+  static List<String> _previousWeekDateKeys(DateTime today) {
+    final day = DateTime(today.year, today.month, today.day);
+    final thisSunday = DateTime(day.year, day.month, day.day - (day.weekday % 7));
+    final lastSunday = DateTime(
+      thisSunday.year,
+      thisSunday.month,
+      thisSunday.day - 7,
+    );
+    final lastSaturday = DateTime(
+      lastSunday.year,
+      lastSunday.month,
+      lastSunday.day + 6,
+    );
+    final keys = <String>[];
+    for (var date = lastSunday;
+        !date.isAfter(lastSaturday);
+        date = DateTime(date.year, date.month, date.day + 1)) {
+      keys.add(_dateString(date));
+    }
+    return keys;
+  }
+
+  static Future<DailyPlatformCounts> _getDailyPlatformCounts(String date) async {
+    final doc = await _firestore.collection(_dailyActivityCollection).doc(date).get();
+    if (!doc.exists) {
+      return platformCounts(total: 0, web: 0, android: 0);
+    }
+    final data = doc.data() ?? {};
+    final hasWeb = data.containsKey('web_count');
+    final hasAndroid = data.containsKey('mobile_count');
+    return platformCounts(
+      total: _asInt(data['count']),
+      web: hasWeb ? _asInt(data['web_count']) : null,
+      android: hasAndroid ? _asInt(data['mobile_count']) : null,
+    );
+  }
+
+  static int _asInt(dynamic value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return 0;
   }
 
   static String _dateString(DateTime date) {
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   }
 
-  /// Get weekly count (sum of last 7 days). Pass null for legacy total count.
+  /// Sunday–Saturday total for the week containing today. Pass null for the
+  /// legacy total count. Days after today are not included.
   static Future<int> _getWeeklyCount({String? platform}) async {
-    final now = DateTime.now();
-    int total = 0;
-
-    for (int i = 0; i < 7; i++) {
-      final date = now.subtract(Duration(days: i));
-      final dateString = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-      final count = await _getDailyCount(dateString, platform: platform);
-      total += count;
+    var total = 0;
+    for (final dateString in thisWeekDateKeys(DateTime.now())) {
+      total += await _getDailyCount(dateString, platform: platform);
     }
-
     return total;
   }
 

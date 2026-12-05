@@ -43,6 +43,7 @@ class BusReportDialog extends StatefulWidget {
 class _BusReportDialogState extends State<BusReportDialog> {
   late Future<_BusReportDialogData> _future;
   BusReportCategory? _category;
+  int? _rating;
   late final TextEditingController _noteController;
   bool _saving = false;
   String? _error;
@@ -65,6 +66,7 @@ class _BusReportDialogState extends State<BusReportDialog> {
     final own = await BusReportService.getOwnReport(widget.target);
     final reports = await BusReportService.fetchReportsForBus(widget.target.busNumber);
     _category = own?.category;
+    _rating = own?.rating;
     _noteController.text = own?.note ?? '';
     return _BusReportDialogData(
       canWrite: enabled && widget.allowWrite,
@@ -74,8 +76,12 @@ class _BusReportDialogState extends State<BusReportDialog> {
   }
 
   Future<void> _save() async {
-    if (!BusReportKey.canSave(category: _category, note: _noteController.text)) {
-      setState(() => _error = 'Choose a category or write a short note.');
+    if (!BusReportKey.canSave(
+      category: _category,
+      note: _noteController.text,
+      rating: _rating,
+    )) {
+      setState(() => _error = 'Choose a category, a rating, or write a short note.');
       return;
     }
     setState(() {
@@ -86,6 +92,7 @@ class _BusReportDialogState extends State<BusReportDialog> {
       await BusReportService.saveReport(
         target: widget.target,
         category: _category,
+        rating: _rating,
         note: _noteController.text,
       );
       if (!mounted) return;
@@ -146,6 +153,10 @@ class _BusReportDialogState extends State<BusReportDialog> {
         final data = snapshot.data;
         final own = data?.own;
         final canWrite = data?.canWrite == true;
+        final recent = data?.reports
+                .where((report) => BusReportKey.isRecent(report.updatedAt))
+                .toList() ??
+            const <BusReport>[];
 
         return AlertDialog(
           insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -160,20 +171,16 @@ class _BusReportDialogState extends State<BusReportDialog> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Reports',
+                          'Last 7 days',
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
-                        if (data.reports.isEmpty)
+                        if (recent.isEmpty)
                           const Padding(
                             padding: EdgeInsets.symmetric(vertical: 8),
-                            child: Text('No reports yet on this bus.'),
+                            child: Text('No reports in the last 7 days.'),
                           )
                         else
-                          for (final report in BusReportListQuery.apply(
-                            reports: data.reports,
-                            search: '',
-                            filter: BusReportDateFilter.all,
-                          ))
+                          for (final report in recent)
                             ListTile(
                               contentPadding: EdgeInsets.zero,
                               dense: true,
@@ -182,6 +189,7 @@ class _BusReportDialogState extends State<BusReportDialog> {
                                 [
                                   if (report.date.isNotEmpty)
                                     BusReportListQuery.displayDate(report.date),
+                                  if (report.ratingLabel != null) report.ratingLabel!,
                                   if (report.hasPublicNote) report.note,
                                 ].join(' · '),
                               ),
@@ -204,6 +212,28 @@ class _BusReportDialogState extends State<BusReportDialog> {
                                   onSelected: _saving
                                       ? null
                                       : (_) => setState(() => _category = category),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Rating',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              for (var score = 0; score <= 10; score++)
+                                ChoiceChip(
+                                  label: Text('$score'),
+                                  selected: _rating == score,
+                                  onSelected: _saving
+                                      ? null
+                                      : (_) => setState(() {
+                                            _rating = _rating == score ? null : score;
+                                          }),
                                 ),
                             ],
                           ),

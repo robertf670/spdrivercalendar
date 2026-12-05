@@ -91,8 +91,6 @@ class LiveUpdatesPreferencesScreenState extends State<LiveUpdatesPreferencesScre
       return Scaffold(
         appBar: AppBar(
           title: const Text('Live Updates Preferences'),
-          backgroundColor: AppTheme.primaryColor,
-          foregroundColor: Colors.white,
         ),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -101,8 +99,6 @@ class LiveUpdatesPreferencesScreenState extends State<LiveUpdatesPreferencesScre
     return Scaffold(
       appBar: AppBar(
         title: const Text('Live Updates Preferences'),
-        backgroundColor: AppTheme.primaryColor,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
             onPressed: _resetToDefaults,

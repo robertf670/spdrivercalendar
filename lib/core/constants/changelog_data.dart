@@ -1,4 +1,24 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.4.18': [
+    {
+      'title': 'Statistics Tabs',
+      'description': 'The statistics tabs sit in the center of the bar.',
+    },
+    {
+      'title': 'Bus Rating',
+      'description': 'A bus report can include a rating from 0 to 10.',
+    },
+    {
+      'title': 'Recent Bus Reports',
+      'description':
+          'Opening a bus report shows only reports from the last 7 days.',
+    },
+    {
+      'title': 'App Bar Colour',
+      'description':
+          'The app bar colour can be changed in Appearance.',
+    },
+  ],
   '4.4.17': [
     {
       'title': 'Work Time Statistics',

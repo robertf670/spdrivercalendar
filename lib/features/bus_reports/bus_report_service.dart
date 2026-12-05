@@ -171,6 +171,7 @@ class BusReportService {
   static Future<BusReport> saveReport({
     required BusReportTarget target,
     BusReportCategory? category,
+    int? rating,
     required String note,
   }) async {
     final trimmed = note.trim();
@@ -179,8 +180,11 @@ class BusReportService {
         'Note must be ${BusReport.maxNoteLength} characters or fewer',
       );
     }
-    if (!BusReportKey.canSave(category: category, note: trimmed)) {
-      throw ArgumentError('Choose a category or write a short note');
+    if (rating != null && (rating < 0 || rating > 10)) {
+      throw ArgumentError('Rating must be from 0 to 10');
+    }
+    if (!BusReportKey.canSave(category: category, note: trimmed, rating: rating)) {
+      throw ArgumentError('Choose a category, a rating, or write a short note');
     }
 
     final id = await userId();
@@ -216,6 +220,7 @@ class BusReportService {
         'date': target.date,
         'slot': target.slot.id,
         'category': categoryName,
+        'rating': rating,
         'note': trimmed,
         'noteRemoved': noteRemoved,
         'hasPublicNote': hasNote && !noteRemoved,
@@ -236,6 +241,7 @@ class BusReportService {
         date: target.date,
         slot: target.slot,
         category: BusReportCategory.tryParse(categoryName),
+        rating: rating,
         note: trimmed,
         noteRemoved: noteRemoved,
         updatedAt: reportedAt,

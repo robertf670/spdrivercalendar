@@ -28,8 +28,6 @@ class PollManagementScreenState extends State<PollManagementScreen> {
       appBar: AppBar(
         title: const Text('Admin Panel - Polls'),
         elevation: 0,
-        backgroundColor: Colors.deepPurple.shade600,
-        foregroundColor: Colors.white,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())

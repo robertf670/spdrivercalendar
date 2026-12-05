@@ -14,7 +14,7 @@ class UserAnalyticsScreen extends StatefulWidget {
 
 class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
   Map<String, int>? _analyticsStats;
-  List<DailyUsageWeek> _usageWeeks = const [];
+  DailyUsageSections _usage = DailyUsageSections.empty;
   bool _isLoading = true;
 
   @override
@@ -33,11 +33,11 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
   Future<void> _loadAnalyticsStats() async {
     try {
       final stats = await UserActivityService.getAnalyticsStats();
-      final weeks = await UserActivityService.getDailyUsageWeeks();
+      final usage = await UserActivityService.getDailyUsageSections();
       if (mounted) {
         setState(() {
           _analyticsStats = stats;
-          _usageWeeks = weeks;
+          _usage = usage;
           _isLoading = false;
         });
       }
@@ -52,7 +52,7 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
             'activeTodayTotal': 0,
             'activeThisWeekTotal': 0,
           };
-          _usageWeeks = const [];
+          _usage = DailyUsageSections.empty;
           _isLoading = false;
         });
       }
@@ -67,8 +67,6 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
       appBar: AppBar(
         title: const Text('User Analytics'),
         elevation: 0,
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -281,18 +279,48 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               )
-            else
-              for (final week in _usageWeeks) ...[
-                _buildUsageWeek(week),
-                if (week != _usageWeeks.last) const SizedBox(height: 16),
+            else ...[
+              _buildUsageWeeks(_usage.total),
+              if (_usage.web.isNotEmpty) ...[
+                _buildUsageHeading('Web app'),
+                _buildUsageWeeks(_usage.web, color: Colors.teal),
               ],
+              if (_usage.android.isNotEmpty) ...[
+                _buildUsageHeading('Android'),
+                _buildUsageWeeks(_usage.android, color: Colors.blue),
+              ],
+            ],
           ],
         ),
       ),
     );
   }
 
-  Widget _buildUsageWeek(DailyUsageWeek week) {
+  Widget _buildUsageHeading(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 20, bottom: 12),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUsageWeeks(List<DailyUsageWeek> weeks, {Color? color}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < weeks.length; i++) ...[
+          _buildUsageWeek(weeks[i], color: color),
+          if (i != weeks.length - 1) const SizedBox(height: 16),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildUsageWeek(DailyUsageWeek week, {Color? color}) {
     final theme = Theme.of(context);
     final highest = week.days.where((day) => day.isHighest).fold<int>(
           0,
@@ -320,21 +348,20 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        for (final day in week.days) _buildUsageDay(day, highest),
+        for (final day in week.days) _buildUsageDay(day, highest, color: color),
       ],
     );
   }
 
-  Widget _buildUsageDay(DailyUsageDay day, int weekHighest) {
+  Widget _buildUsageDay(DailyUsageDay day, int weekHighest, {Color? color}) {
     final theme = Theme.of(context);
     final names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     final count = day.count;
     final fraction = count == null || weekHighest == 0
         ? 0.0
         : count / weekHighest;
-    final color = day.isHighest
-        ? theme.colorScheme.primary
-        : theme.colorScheme.primary.withValues(alpha: 0.45);
+    final bar = color ?? theme.colorScheme.primary;
+    final barColor = day.isHighest ? bar : bar.withValues(alpha: 0.45);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
@@ -368,7 +395,7 @@ class UserAnalyticsScreenState extends State<UserAnalyticsScreen> {
                 minHeight: 8,
                 backgroundColor:
                     theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
-                color: color,
+                color: barColor,
               ),
             ),
           ),

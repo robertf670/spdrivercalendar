@@ -137,8 +137,6 @@ class _ContactsManagementScreenState extends State<ContactsManagementScreen> {
       appBar: AppBar(
         title: const Text('Admin Panel - Contacts'),
         elevation: 0,
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: Column(
         children: [
