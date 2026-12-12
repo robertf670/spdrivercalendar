@@ -2703,6 +2703,7 @@ class _EventCardState extends State<EventCard> {
               context: context,
               builder: (_) => UniversalBoardDialog(
                 board: board,
+                serviceDate: widget.event.startDate,
                 focusSection: overtimeBoardSection(widget.event.title),
               ),
             );

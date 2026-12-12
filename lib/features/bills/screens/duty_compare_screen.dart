@@ -4,6 +4,7 @@ import 'package:spdrivercalendar/features/bills/services/board_lookup.dart';
 import 'package:spdrivercalendar/features/bills/utils/duty_compare.dart';
 import 'package:spdrivercalendar/features/bills/widgets/duty_compare_picker.dart';
 import 'package:spdrivercalendar/features/bills/widgets/duty_compare_timeline.dart';
+import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/universal_board_timeline.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
 import 'package:spdrivercalendar/theme/app_theme.dart';
@@ -255,6 +256,7 @@ class _DutyCompareScreenState extends State<DutyCompareScreen> {
                             shift: compare.yours.shift,
                             color: _yoursColor,
                             board: _yours.board,
+                            serviceDate: widget.date,
                           ),
                           const SizedBox(height: 16),
                           _BoardBlock(
@@ -262,6 +264,7 @@ class _DutyCompareScreenState extends State<DutyCompareScreen> {
                             shift: compare.theirs.shift,
                             color: _theirsColor,
                             board: _theirs.board,
+                            serviceDate: widget.date,
                           ),
                         ],
                       ],
@@ -468,12 +471,14 @@ class _BoardBlock extends StatelessWidget {
     required this.shift,
     required this.color,
     required this.board,
+    required this.serviceDate,
   });
 
   final String caption;
   final String shift;
   final Color color;
   final UniversalBoard? board;
+  final DateTime serviceDate;
 
   @override
   Widget build(BuildContext context) {
@@ -491,7 +496,18 @@ class _BoardBlock extends StatelessWidget {
         if (board == null)
           Text('No running board for $shift on this day.')
         else
-          UniversalBoardTimeline(board: board!, scrollable: false),
+          UniversalBoardTimeline(
+            board: board!,
+            scrollable: false,
+            serviceDate: serviceDate,
+            onOpenLinkedDuty: (shift) {
+              openDutyBoardDialog(
+                context: context,
+                shift: shift,
+                date: serviceDate,
+              );
+            },
+          ),
       ],
     );
   }

@@ -2,6 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/board_share_button.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/universal_board_timeline.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
+import 'package:spdrivercalendar/services/zone_board_service.dart';
+
+/// Opens [shift]'s board for [date], on top of the board that linked to it.
+Future<void> openDutyBoardDialog({
+  required BuildContext context,
+  required String shift,
+  DateTime? date,
+}) async {
+  final when = date ?? DateTime.now();
+  final linked = await ZoneBoardService.getBoardForDuty(
+    dutyTitle: shift,
+    date: when,
+  );
+  if (!context.mounted) return;
+  if (linked == null || linked.sections.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('No board for $shift')),
+    );
+    return;
+  }
+  await showDialog<void>(
+    context: context,
+    builder: (_) => UniversalBoardDialog(
+      board: linked,
+      serviceDate: when,
+    ),
+  );
+}
 
 /// Presentation dialog for a [UniversalBoard] timeline.
 class UniversalBoardDialog extends StatelessWidget {
@@ -9,12 +37,16 @@ class UniversalBoardDialog extends StatelessWidget {
     super.key,
     required this.board,
     this.focusSection,
+    this.serviceDate,
   });
 
   final UniversalBoard board;
 
   /// `firstHalf` or `secondHalf` when an overtime half should open there.
   final String? focusSection;
+
+  /// The day this board is for, so a departure opens that day's timetable.
+  final DateTime? serviceDate;
 
   Map<String, double> _getResponsiveSizes(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -130,6 +162,14 @@ class UniversalBoardDialog extends StatelessWidget {
                 board: board,
                 padding: EdgeInsets.all(sizes['padding']!),
                 focusSection: focusSection,
+                serviceDate: serviceDate,
+                onOpenLinkedDuty: (shift) {
+                  openDutyBoardDialog(
+                    context: context,
+                    shift: shift,
+                    date: serviceDate,
+                  );
+                },
               ),
             ),
           ],

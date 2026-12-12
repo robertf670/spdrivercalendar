@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
@@ -63,6 +64,62 @@ void main() {
     expect(find.text('Sign On'), findsOneWidget);
     expect(find.text('From City'), findsOneWidget);
     expect(find.text('via Quay'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('handover lines fit a phone with large text', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final board = UniversalBoard(
+      shift: '13/14',
+      duty: '214',
+      sections: [
+        BoardSection(
+          type: 'firstHalf',
+          entries: [
+            BoardEntry(action: 'Break', time: '10:07', location: 'Mountjoy Square'),
+            BoardEntry(action: 'Hands over to 258'),
+          ],
+        ),
+        BoardSection(
+          type: 'secondHalf',
+          entries: [
+            BoardEntry(action: 'Takes up from 251'),
+            BoardEntry(
+              action: 'Route',
+              time: '11:06',
+              location: 'Mountjoy Square',
+              route: '13',
+            ),
+          ],
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(320, 800),
+          textScaler: TextScaler.linear(2),
+        ),
+        child: MaterialApp(
+          home: Scaffold(
+            body: UniversalBoardDialog(board: board),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final dialogRect = tester.getRect(find.byType(Dialog));
+    expect(dialogRect.left, greaterThanOrEqualTo(0));
+    expect(dialogRect.right, lessThanOrEqualTo(320));
+    for (final label in ['Hands over to 258', 'Takes up from 251', '11:06']) {
+      expect(find.text(label), findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(label));
+      expect(paragraph.didExceedMaxLines, isFalse, reason: label);
+    }
     expect(tester.takeException(), isNull);
   });
 

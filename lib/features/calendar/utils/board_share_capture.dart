@@ -163,6 +163,7 @@ class BoardShareSheet extends StatelessWidget {
             UniversalBoardTimeline(
               board: board,
               scrollable: false,
+              linkDepartures: false,
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
             ),
           ],

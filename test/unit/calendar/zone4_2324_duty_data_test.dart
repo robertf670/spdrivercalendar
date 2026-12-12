@@ -22,16 +22,33 @@ void main() {
     final lines = (day['board'] as List<dynamic>)
         .map((row) => (row as List<dynamic>).join(' '))
         .join('\n');
-    expect(lines, contains('Takes Route 24 at 15:35 Constitution Hill'));
+    expect(lines, contains('Takes up from 416'));
     expect(lines, contains('Dublin Airport  16:50'));
     expect(lines, contains('Merrion Square  18:30'));
     expect(lines, contains('Charlestown SC  19:40'));
     expect(lines, contains('Broadstone 20:15'));
-    expect(lines, contains('Hands over to Duty 438 at 20:15 Broadstone'));
+    expect(lines, contains('Hands over to 438'));
     expect(lines, contains('Departs Garage  21:25'));
     expect(lines, contains('Merrion Square  21:50'));
     expect(lines, contains('SPL   Charlestown SC  22:55'));
     expect(lines, contains('Phibsboro Garage 23:25'));
+  });
+
+  test('PZ4/07 Mon-Fri names the duty on each bus', () {
+    final boards = jsonDecode(
+      File('assets/Zone4_Boards_20260823.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final lines = (boards['PZ4/07']['MON-FRI']['board'] as List<dynamic>)
+        .map((row) => (row as List<dynamic>)[3].toString())
+        .toList();
+    expect(lines, contains('Hands over to 451'));
+    expect(lines, contains('Takes up from 404'));
+    expect(lines, contains('Hands over to 417'));
+    expect(lines, isNot(contains('Takes Bus')));
+    expect(
+      lines.indexOf('Hands over to 451'),
+      lessThan(lines.indexOf('Takes up from 404')),
+    );
   });
 
   test('PZ4/01 Mon-Fri from 23 Aug finishes at Constitution Hill', () {
@@ -85,7 +102,7 @@ void main() {
     final lines = board
         .map((row) => (row as List<dynamic>).join(' '))
         .join('\n');
-    expect(lines, contains('Takes Route 24 at 11:30 Broadstone'));
+    expect(lines, contains('Takes up from 453'));
     expect(lines, contains('Broadstone'));
     expect(lines, contains('Merrion Square'));
     expect(lines, contains('12:00'));
@@ -105,7 +122,7 @@ void main() {
         .map((row) => (row as List<dynamic>).join(' '))
         .join('\n');
     expect(lines, isNot(contains('Takes Bus 17 at 17:15')));
-    expect(lines, contains('Takes Route 23 at 18:05 Constitution Hill'));
+    expect(lines, contains('Takes up from 456'));
   });
 
   test('PZ4/05 boards keep the garage report before the take-up half', () {
@@ -119,7 +136,7 @@ void main() {
           .map((row) => (row as List<dynamic>)[3].toString())
           .toList();
       final reportsAt = lines.indexWhere((line) => line.contains('Reports at'));
-      final takesUp = lines.indexWhere((line) => line.contains('Takes Route'));
+      final takesUp = lines.indexWhere((line) => line.contains('Takes up from'));
       expect(reportsAt, greaterThanOrEqualTo(0), reason: 'PZ4/05 $day');
       expect(takesUp, greaterThan(reportsAt), reason: 'PZ4/05 $day');
     }
@@ -134,7 +151,7 @@ void main() {
         .map((row) => (row as List<dynamic>)[3].toString())
         .toList();
     expect(
-      lines.indexWhere((line) => line.contains('Takes Route 24 at 12:45')),
+      lines.indexWhere((line) => line.contains('Takes up from 403')),
       lessThan(lines.indexWhere((line) => line.contains('Reports at 16:17'))),
     );
   });
@@ -153,6 +170,19 @@ void main() {
     );
   });
 
+  test('PZ4/06 Sunday takes up from 452 on the second half', () {
+    final boards = jsonDecode(
+      File('assets/Zone4_Boards_20260823.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final lines = (boards['PZ4/06']['SUN']['board'] as List<dynamic>)
+        .map((row) => (row as List<dynamic>)[3].toString())
+        .toList();
+    expect(lines, isNot(contains('Takes Bus 1 at 12:15 at Constitution Hill')));
+    final takeUp = lines.indexOf('Takes up from 452');
+    expect(lines.indexOf('Hands over to 403'), lessThan(takeUp));
+    expect(lines[takeUp + 1], 'Constitution Hill');
+  });
+
   test('PZ4/34 Mon-Fri second half continues after 20:30 to the garage at 00:35', () {
     final boards = jsonDecode(
       File('assets/Zone4_Boards_20260823.json').readAsStringSync(),
@@ -161,7 +191,8 @@ void main() {
     final lines = board
         .map((row) => (row as List<dynamic>).join(' '))
         .join('\n');
-    expect(lines, contains('Take up at 19:55 Broadstone'));
+    expect(lines, contains('Takes up from 430'));
+    expect(lines, isNot(contains('Takes Bus')));
     expect(lines, contains('21:40'));
     expect(lines, contains('22:40'));
     expect(lines, contains('00:00'));

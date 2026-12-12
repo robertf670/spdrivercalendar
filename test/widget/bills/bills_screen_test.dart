@@ -154,6 +154,74 @@ void main() {
     expect(find.text('First Half'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('closing a board returns to the same place in the list',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BillsScreen(
+          now: DateTime(2026, 9, 11),
+          initialZone: 'Zone 1',
+          initialDayType: 'M-F',
+        ),
+      ),
+    );
+
+    await _pumpUntil(
+      tester,
+      () =>
+          find.text('Loading duties…').evaluate().isEmpty &&
+          find.text('01–20').evaluate().isNotEmpty,
+    );
+    await tester.tap(find.text('Boards'));
+    await tester.pump();
+    await _pumpUntil(
+      tester,
+      () => find.text('45').evaluate().isNotEmpty,
+    );
+
+    final list = find.byWidgetPredicate(
+      (widget) => widget is Scrollable && widget.axis == Axis.vertical,
+    );
+    await tester.ensureVisible(find.text('45'));
+    await tester.pump();
+    final before = tester.state<ScrollableState>(list).position.pixels;
+    expect(before, greaterThan(0));
+
+    await tester.tap(find.text('45'));
+    await _pumpUntil(
+      tester,
+      () => find.text('First Half').evaluate().isNotEmpty,
+    );
+
+    await tester.tap(find.byTooltip('All boards'));
+    await tester.pump();
+
+    final afterAllBoards =
+        tester.state<ScrollableState>(list).position.pixels;
+    expect(afterAllBoards, closeTo(before, 1));
+    expect(tester.getRect(find.text('45')).top, greaterThan(0));
+    expect(tester.getRect(find.text('45')).top, lessThan(800));
+
+    await tester.tap(find.text('45'));
+    await _pumpUntil(
+      tester,
+      () => find.text('First Half').evaluate().isNotEmpty,
+    );
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pump();
+
+    final afterBack = tester.state<ScrollableState>(list).position.pixels;
+    expect(afterBack, closeTo(before, 1));
+    expect(tester.getRect(find.text('45')).top, greaterThan(0));
+    expect(tester.getRect(find.text('45')).top, lessThan(800));
+    expect(tester.takeException(), isNull);
+  });
 }
 
 Future<void> _pumpUntil(WidgetTester tester, bool Function() condition) async {

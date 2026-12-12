@@ -7,7 +7,9 @@ import 'package:spdrivercalendar/features/bills/services/board_lookup.dart';
 import 'package:spdrivercalendar/features/bills/utils/bills_default_zone.dart';
 import 'package:spdrivercalendar/features/bills/widgets/bill_duty_index_list.dart';
 import 'package:spdrivercalendar/features/calendar/services/roster_service.dart';
+import 'package:spdrivercalendar/features/calendar/utils/timetable_trip.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/board_share_button.dart';
+import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/universal_board_timeline.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
 import 'package:spdrivercalendar/theme/app_theme.dart';
@@ -50,6 +52,8 @@ class BillsScreenState extends State<BillsScreen> {
   String? _focusedShift;
   String? _expandedShift;
   final GlobalKey<BillDutyIndexListState> _indexKey = GlobalKey();
+  double _boardsListOffset = 0;
+  bool _keepBoardsListOffset = true;
   BillDuty? _selectedBoardDuty;
   UniversalBoard? _selectedBoard;
   bool _loadingBoard = false;
@@ -90,6 +94,8 @@ class BillsScreenState extends State<BillsScreen> {
       _isLoading = true;
       _errorMessage = null;
       _isComingSoon = false;
+      _boardsListOffset = 0;
+      _keepBoardsListOffset = false;
     });
 
     final result = await BillsCsvService.load(
@@ -122,6 +128,7 @@ class BillsScreenState extends State<BillsScreen> {
       _isComingSoon = result.isComingSoon;
       _errorMessage = result.error;
       _isLoading = false;
+      _keepBoardsListOffset = true;
       if (selectedShift != null && selectedMatch == null) {
         _selectedBoardDuty = null;
         _selectedBoard = null;
@@ -203,6 +210,11 @@ class BillsScreenState extends State<BillsScreen> {
         ),
       ),
     );
+  }
+
+  void _rememberBoardsOffset(double offset) {
+    if (!_keepBoardsListOffset) return;
+    _boardsListOffset = offset;
   }
 
   void _clearBoardSelection() {
@@ -607,7 +619,10 @@ class BillsScreenState extends State<BillsScreen> {
     if (_selectedBoardDuty != null) {
       return _buildBoardViewer();
     }
+    return _buildBoardPicker();
+  }
 
+  Widget _buildBoardPicker() {
     final duties = _filteredDuties
         .where((duty) => _boardCodes.contains(duty.shift))
         .toList();
@@ -647,6 +662,8 @@ class BillsScreenState extends State<BillsScreen> {
             focusedShift: _focusedShift,
             expandOnTap: false,
             onDutyTap: _onIndexDutyTap,
+            initialScrollOffset: _boardsListOffset,
+            onScrollOffset: _rememberBoardsOffset,
           ),
         ),
       ],
@@ -725,9 +742,18 @@ class BillsScreenState extends State<BillsScreen> {
         title: _boardError ?? 'No running board for this duty',
       );
     }
+    final serviceDate = timetableDateForDayType(_selectedDayType, _now);
     return UniversalBoardTimeline(
       board: _selectedBoard!,
+      serviceDate: serviceDate,
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 16),
+      onOpenLinkedDuty: (shift) {
+        openDutyBoardDialog(
+          context: context,
+          shift: shift,
+          date: serviceDate,
+        );
+      },
     );
   }
 

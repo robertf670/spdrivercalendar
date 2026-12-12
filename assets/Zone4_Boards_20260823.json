@@ -68,6 +68,14 @@
         ],
         [
           "",
+          "Duty",
+          "401",
+          "Hands over to 410",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -220,6 +228,14 @@
         ],
         [
           "",
+          "Duty",
+          "401",
+          "Hands over to 452",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -297,14 +313,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "402",
-          "Takes Bus 7 at 10:45 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -316,12 +324,12 @@
           "",
           "Duty",
           "402",
-          "Takes Route 23 at 10:45 Constitution Hill",
+          "Takes up from 451",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -342,6 +350,14 @@
           "",
           "Broadstone",
           "12:00",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "402",
+          "Hands over to 451",
+          "",
           ""
         ],
         [
@@ -416,7 +432,7 @@
           "",
           "Duty",
           "402",
-          "Takes Bus 6 at 09:10 at Broadstone",
+          "Hands over to 411",
           "",
           ""
         ],
@@ -432,12 +448,12 @@
           "",
           "Duty",
           "402",
-          "Takes Route 24 at 09:10 Broadstone",
+          "Takes up from 406",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -466,6 +482,14 @@
           "",
           "Broadstone",
           "12:20",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "402",
+          "Hands over to 408",
+          "",
           ""
         ],
         [
@@ -624,6 +648,14 @@
         ],
         [
           "",
+          "Duty",
+          "403",
+          "Hands over to 404",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -694,7 +726,7 @@
           "",
           "Duty",
           "403",
-          "Takes Bus 17 at 09:52 at Phibsboro Garage",
+          "Hands over to 414",
           "",
           ""
         ],
@@ -744,6 +776,14 @@
           "",
           "Constitution Hill",
           "12:15",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "403",
+          "Hands over to 418",
+          "",
           ""
         ],
         [
@@ -823,14 +863,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "403",
-          "Takes Bus 6 at 11:00 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -842,12 +874,12 @@
           "",
           "Duty",
           "403",
-          "Takes Route 24 at 11:00 Constitution Hill",
+          "Takes up from 406",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -868,6 +900,14 @@
           "",
           "Broadstone",
           "12:45",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "403",
+          "Hands over to 412",
+          "",
           ""
         ],
         [
@@ -944,7 +984,7 @@
           "",
           "Duty",
           "404",
-          "Take Bus 3 10:15 Constitution Hill",
+          "Hands over to 407",
           "",
           ""
         ],
@@ -960,12 +1000,12 @@
           "",
           "Duty",
           "404",
-          "Takes Route 24 at 10:15 Constitution Hill",
+          "Takes up from 403",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -986,6 +1026,14 @@
           "",
           "Broadstone",
           "12:10",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "404",
+          "Hands over to 422",
+          "",
           ""
         ],
         [
@@ -1060,7 +1108,7 @@
           "",
           "Duty",
           "404",
-          "Takes Bus 9 at 09:50 at Constitution Hill",
+          "Hands over to 452",
           "",
           ""
         ],
@@ -1076,12 +1124,12 @@
           "",
           "Duty",
           "404",
-          "Takes Route 24 at 09:50 Constitution Hill",
+          "Takes up from 409",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -1110,6 +1158,14 @@
           "",
           "Constitution Hill",
           "12:45",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "404",
+          "Hands over to 454",
+          "",
           ""
         ],
         [
@@ -1181,14 +1237,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "404",
-          "Takes Bus 5 at 10:10 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -1200,12 +1248,12 @@
           "",
           "Duty",
           "404",
-          "Takes Route 23 at 10:10 Constitution Hill",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -1234,6 +1282,14 @@
           "",
           "Constitution Hill",
           "12:30",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "404",
+          "Hands over to 454",
+          "",
           ""
         ],
         [
@@ -1310,7 +1366,7 @@
           "",
           "Duty",
           "405",
-          "Takes Bus 15 at 10:30 at Broadstone",
+          "Hands over to 408",
           "",
           ""
         ],
@@ -1326,12 +1382,12 @@
           "",
           "Duty",
           "405",
-          "Takes Route 24 at 10:30 Broadstone",
+          "Takes up from 415",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -1352,6 +1408,14 @@
           "",
           "Constitution Hill",
           "11:35",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "405",
+          "Hands over to 415",
+          "",
           ""
         ],
         [
@@ -1434,7 +1498,7 @@
           "",
           "Duty",
           "405",
-          "Takes Bus 10 at 11:20 at Constitution Hill",
+          "Hands over to 457",
           "",
           ""
         ],
@@ -1450,12 +1514,12 @@
           "",
           "Duty",
           "405",
-          "Takes Route 23 at 11:20 Constitution Hill",
+          "Takes up from 410",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -1476,6 +1540,14 @@
           "",
           "Broadstone",
           "12:50",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "405",
+          "Hands over to 413",
+          "",
           ""
         ],
         [
@@ -1558,7 +1630,7 @@
           "",
           "Duty",
           "405",
-          "Takes Bus 12 at 11:30 at Constitution Hill",
+          "Hands over to 404",
           "",
           ""
         ],
@@ -1574,12 +1646,12 @@
           "",
           "Duty",
           "405",
-          "Takes Route 24 at 11:30 Constitution Hill",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -1600,6 +1672,14 @@
           "",
           "Broadstone",
           "13:15",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "405",
+          "Hands over to 414",
+          "",
           ""
         ],
         [
@@ -1684,7 +1764,7 @@
           "",
           "Duty",
           "406",
-          "Takes Bus 14 at 11:05 at Constitution Hill",
+          "Hands over to 457",
           "",
           ""
         ],
@@ -1700,12 +1780,12 @@
           "",
           "Duty",
           "406",
-          "Takes Route 23 at 11:05 Constitution Hill",
+          "Takes up from 414",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -1726,6 +1806,14 @@
           "",
           "Broadstone",
           "12:20",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "406",
+          "Hands over to 423",
+          "",
           ""
         ],
         [
@@ -1800,7 +1888,7 @@
           "",
           "Duty",
           "406",
-          "Takes Bus 18 at 10:12 at Phibsboro Garage",
+          "Hands over to 402",
           "",
           ""
         ],
@@ -1850,6 +1938,14 @@
           "",
           "Constitution Hill",
           "13:05",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "406",
+          "Hands over to 422",
+          "",
           ""
         ],
         [
@@ -1932,7 +2028,7 @@
           "",
           "Duty",
           "406",
-          "Takes Bus 1 at 12:15 at Constitution Hill",
+          "Hands over to 403",
           "",
           ""
         ],
@@ -1948,12 +2044,12 @@
           "",
           "Duty",
           "406",
-          "Takes Route 23 at 12:15 Constitution Hill",
+          "Takes up from 452",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -2050,7 +2146,7 @@
           "",
           "Duty",
           "407",
-          "Takes Bus 4 at 09:15 at Constitution Hill",
+          "Hands over to 451",
           "",
           ""
         ],
@@ -2066,12 +2162,12 @@
           "",
           "Duty",
           "407",
-          "Takes up 09:15 Constitution Hill",
+          "Takes up from 404",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -2100,6 +2196,14 @@
           "",
           "Constitution Hill",
           "12:15",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "407",
+          "Hands over to 417",
+          "",
           ""
         ],
         [
@@ -2174,7 +2278,7 @@
           "",
           "Duty",
           "407",
-          "Takes Bus 11 at 10:30 at Constitution Hill",
+          "Hands over to 455",
           "",
           ""
         ],
@@ -2190,12 +2294,12 @@
           "",
           "Duty",
           "407",
-          "Takes Route 24 at 10:30 Constitution Hill",
+          "Takes up from 412",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -2216,6 +2320,14 @@
           "",
           "Broadstone",
           "12:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "407",
+          "Hands over to 410",
+          "",
           ""
         ],
         [
@@ -2296,6 +2408,14 @@
         ],
         [
           "",
+          "Duty",
+          "407",
+          "Hands over to 411",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -2360,7 +2480,7 @@
           "",
           "Duty",
           "408",
-          "Takes Bus 5 at 09:30 at Broadstone",
+          "Hands over to 453",
           "",
           ""
         ],
@@ -2376,12 +2496,12 @@
           "",
           "Duty",
           "408",
-          "Takes Route 24 at 09:30 Broadstone",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -2410,6 +2530,14 @@
           "",
           "Broadstone",
           "12:30",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "408",
+          "Hands over to 424",
+          "",
           ""
         ],
         [
@@ -2492,7 +2620,7 @@
           "",
           "Duty",
           "408",
-          "Takes Bus 6 at 12:20 at Broadstone",
+          "Hands over to 409",
           "",
           ""
         ],
@@ -2508,12 +2636,12 @@
           "",
           "Duty",
           "408",
-          "Takes Route 24 at 12:20 Broadstone",
+          "Takes up from 402",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -2534,6 +2662,14 @@
           "",
           "Constitution Hill",
           "13:25",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "408",
+          "Hands over to 414",
+          "",
           ""
         ],
         [
@@ -2614,6 +2750,14 @@
         ],
         [
           "",
+          "Duty",
+          "408",
+          "Hands over to 410",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -2686,7 +2830,7 @@
           "",
           "Duty",
           "409",
-          "Takes Bus 13 at 10:10 at Broadstone",
+          "Hands over to 456",
           "",
           ""
         ],
@@ -2702,12 +2846,12 @@
           "",
           "Duty",
           "409",
-          "Takes Route 24 at 10:10 Broadstone",
+          "Takes up from 413",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -2736,6 +2880,14 @@
           "",
           "Broadstone",
           "13:10",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "409",
+          "Hands over to 454",
+          "",
           ""
         ],
         [
@@ -2810,7 +2962,7 @@
           "",
           "Duty",
           "409",
-          "Takes Bus 8 at 11:00 at Constitution Hill",
+          "Hands over to 404",
           "",
           ""
         ],
@@ -2826,12 +2978,12 @@
           "",
           "Duty",
           "409",
-          "Takes Route 23 at 11:00 Constitution Hill",
+          "Takes up from 408",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -2868,6 +3020,14 @@
           "",
           "Broadstone",
           "15:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "409",
+          "Hands over to 428",
+          "",
           ""
         ],
         [
@@ -2948,6 +3108,14 @@
         ],
         [
           "",
+          "Duty",
+          "409",
+          "Hands over to 452",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -3020,7 +3188,7 @@
           "",
           "Duty",
           "410",
-          "Takes Bus 1 at 09:50 at Constitution Hill",
+          "Hands over to 455",
           "",
           ""
         ],
@@ -3036,9 +3204,17 @@
           "",
           "Duty",
           "410",
-          "Takes Route 24 at 09:50 Constitution Hill",
+          "Takes up from 401",
           "",
           ""
+        ],
+        [
+          "24",
+          "",
+          "",
+          "Constitution Hill",
+          "",
+          "09:50"
         ],
         [
           "24",
@@ -3144,7 +3320,7 @@
           "",
           "Duty",
           "410",
-          "Takes Bus 11 at 12:40 at Broadstone",
+          "Hands over to 405",
           "",
           ""
         ],
@@ -3160,12 +3336,12 @@
           "",
           "Duty",
           "410",
-          "Takes Route 24 at 12:40 Broadstone",
+          "Takes up from 407",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -3198,6 +3374,14 @@
         ],
         [
           "",
+          "Duty",
+          "410",
+          "Hands over to 425",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -3220,12 +3404,12 @@
           "",
           "Duty",
           "410",
-          "Takes Route 24 at 12:00 Constitution Hill",
+          "Takes up from 408",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -3276,7 +3460,7 @@
           "",
           "Duty",
           "410",
-          "Takes Bus 13 at 18:00 at Constitution Hill",
+          "Hands over to 413",
           "",
           ""
         ],
@@ -3292,12 +3476,12 @@
           "",
           "Duty",
           "410",
-          "Takes Route 24 at 18:00 Constitution Hill",
+          "Takes up from 416",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -3326,6 +3510,14 @@
           "",
           "Constitution Hill",
           "20:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "410",
+          "Hands over to 471",
+          "",
           ""
         ],
         [
@@ -3430,12 +3622,12 @@
           "",
           "Duty",
           "411",
-          "Takes Route 23 at 08:00 Broadstone",
+          "Takes up from 402",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -3478,7 +3670,7 @@
           "",
           "Duty",
           "411",
-          "Takes Bus 16 at 13:15 at Broadstone",
+          "Hands over to 417",
           "",
           ""
         ],
@@ -3494,12 +3686,12 @@
           "",
           "Duty",
           "411",
-          "Takes Route 24 at 13:15 Constitution Hill",
+          "Takes up from 456",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -3520,6 +3712,14 @@
           "",
           "Broadstone",
           "15:20",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "411",
+          "Hands over to 426",
+          "",
           ""
         ],
         [
@@ -3546,12 +3746,12 @@
           "",
           "Duty",
           "411",
-          "Takes Route 23 at 12:15 Broadstone",
+          "Takes up from 407",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -3602,7 +3802,7 @@
           "",
           "Duty",
           "411",
-          "Takes Bus 2 at 18:52 at Phibsboro Garage",
+          "Hands over to 451",
           "",
           ""
         ],
@@ -3652,6 +3852,14 @@
           "",
           "Constitution Hill",
           "20:55",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "411",
+          "Hands over to 472",
+          "",
           ""
         ],
         [
@@ -3720,7 +3928,7 @@
           "",
           "Duty",
           "412",
-          "Takes Bus 20 at 09:42 at Phibsboro Garage",
+          "Hands over to 454",
           "",
           ""
         ],
@@ -3770,6 +3978,14 @@
           "",
           "Broadstone",
           "12:50",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "412",
+          "Hands over to 418",
+          "",
           ""
         ],
         [
@@ -3836,7 +4052,7 @@
           "",
           "Duty",
           "412",
-          "Takes Bus 12 at 11:30 at Broadstone",
+          "Hands over to 407",
           "",
           ""
         ],
@@ -3852,12 +4068,12 @@
           "",
           "Duty",
           "412",
-          "Takes Route 24 at 11:30 Constitution Hill",
+          "Takes up from 413",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -3898,6 +4114,14 @@
         ],
         [
           "",
+          "Duty",
+          "412",
+          "Hands over to 456",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -3920,12 +4144,12 @@
           "",
           "Duty",
           "412",
-          "Takes Route 24 at 12:45 Broadstone",
+          "Takes up from 403",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -3960,7 +4184,7 @@
           "",
           "Duty",
           "412",
-          "Takes Bus 1 at 16:22 at Phibsboro Garage",
+          "Hands over to 417",
           "",
           ""
         ],
@@ -4102,7 +4326,7 @@
           "",
           "Duty",
           "413",
-          "Takes Bus 18 at 11:25 at Constitution Hill",
+          "Hands over to 409",
           "",
           ""
         ],
@@ -4118,12 +4342,12 @@
           "",
           "Duty",
           "413",
-          "Takes up 11:25",
+          "Takes up from 418",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -4144,6 +4368,14 @@
           "",
           "Broadstone",
           "12:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "413",
+          "Hands over to 425",
+          "",
           ""
         ],
         [
@@ -4218,7 +4450,7 @@
           "",
           "Duty",
           "413",
-          "Takes Bus 10 at 12:50 at Broadstone",
+          "Hands over to 412",
           "",
           ""
         ],
@@ -4234,12 +4466,12 @@
           "",
           "Duty",
           "413",
-          "Takes Route 23 at 12:50 Broadstone",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -4272,6 +4504,14 @@
         ],
         [
           "",
+          "Duty",
+          "413",
+          "Hands over to 429",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -4294,12 +4534,12 @@
           "",
           "Duty",
           "413",
-          "Takes Route 23 at 13:00 Broadstone",
+          "Takes up from 453",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -4334,7 +4574,7 @@
           "",
           "Duty",
           "413",
-          "Takes Bus 8 at 17:00 at Constitution Hill",
+          "Hands over to 433",
           "",
           ""
         ],
@@ -4350,12 +4590,12 @@
           "",
           "Duty",
           "413",
-          "Takes Route 24 at 17:00 Constitution Hill",
+          "Takes up from 410",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -4400,6 +4640,14 @@
           "",
           "Constitution Hill",
           "21:55",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "413",
+          "Hands over to 431",
+          "",
           ""
         ],
         [
@@ -4482,6 +4730,14 @@
         ],
         [
           "",
+          "Duty",
+          "414",
+          "Hands over to 406",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -4504,12 +4760,12 @@
           "",
           "Duty",
           "414",
-          "Takes Route 23 at 08:30 Broadstone",
+          "Takes up from 403",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -4552,7 +4808,7 @@
           "",
           "Duty",
           "414",
-          "Takes Bus 6 at 13:25 at Constitution Hill",
+          "Hands over to 419",
           "",
           ""
         ],
@@ -4568,12 +4824,12 @@
           "",
           "Duty",
           "414",
-          "Takes Route 23 at 13:25 Constitution Hill",
+          "Takes up from 408",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -4606,6 +4862,14 @@
         ],
         [
           "",
+          "Duty",
+          "414",
+          "Hands over to 419",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -4628,12 +4892,12 @@
           "",
           "Duty",
           "414",
-          "Takes Route 24 at 13:15 Broadstone",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -4676,7 +4940,7 @@
           "",
           "Duty",
           "414",
-          "Takes Bus 3 at 17:37 at Phibsboro Garage",
+          "Hands over to 421",
           "",
           ""
         ],
@@ -4734,6 +4998,14 @@
           "",
           "Constitution Hill",
           "21:10",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "414",
+          "Hands over to 473",
+          "",
           ""
         ],
         [
@@ -4810,7 +5082,7 @@
           "",
           "Duty",
           "415",
-          "Takes Bus 15 at 11:35 at Constitution Hill",
+          "Hands over to 405",
           "",
           ""
         ],
@@ -4826,12 +5098,12 @@
           "",
           "Duty",
           "415",
-          "Takes Route 24 at 11:35 Constitution Hill",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -4852,6 +5124,14 @@
           "",
           "Broadstone",
           "13:30",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "415",
+          "Hands over to 426",
+          "",
           ""
         ],
         [
@@ -4878,12 +5158,12 @@
           "",
           "Duty",
           "415",
-          "Takes Route 23 at 11:40 Constitution Hill",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -4926,7 +5206,7 @@
           "",
           "Duty",
           "415",
-          "Takes Bus 9 at 17:20 at Broadstone",
+          "Hands over to 431",
           "",
           ""
         ],
@@ -4942,12 +5222,12 @@
           "",
           "Duty",
           "415",
-          "Takes Route 24 at 17:20 Broadstone",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -5055,14 +5335,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "415",
-          "Takes Bus 4 at 18:07 at Phibsboro Garage",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -5116,6 +5388,14 @@
           "",
           "Constitution Hill",
           "21:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "415",
+          "Hands over to 474",
+          "",
           ""
         ],
         [
@@ -5189,14 +5469,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "416",
-          "Takes Bus 8 at 11:30 at Broadstone",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -5208,12 +5480,12 @@
           "",
           "Duty",
           "416",
-          "Takes Route 24 at 11:30 Broadstone",
+          "Takes up from 453",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -5254,6 +5526,14 @@
         ],
         [
           "",
+          "Duty",
+          "416",
+          "Hands over to 433",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -5276,12 +5556,12 @@
           "",
           "Duty",
           "416",
-          "Takes Route 24 at 11:50 Constitution Hill",
+          "Takes up from 453",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -5316,7 +5596,7 @@
           "",
           "Duty",
           "416",
-          "Takes Bus 7 at 16:05 at Constitution Hill",
+          "Hands over to 424",
           "",
           ""
         ],
@@ -5332,12 +5612,12 @@
           "",
           "Duty",
           "416",
-          "Takes Route 23 at 16:05 Constitution Hill",
+          "Takes up from 430",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -5408,12 +5688,12 @@
           "",
           "Duty",
           "416",
-          "Takes Route 24 at 14:45 Broadstone",
+          "Takes up from 430",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -5456,7 +5736,7 @@
           "",
           "Duty",
           "416",
-          "Takes Bus 5 at 19:15 at Broadstone",
+          "Hands over to 410",
           "",
           ""
         ],
@@ -5472,12 +5752,12 @@
           "",
           "Duty",
           "416",
-          "Takes Route 24 at 19:15 Broadstone",
+          "Takes up from 420",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -5595,14 +5875,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "417",
-          "Takes Bus 4 at 12:15 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -5614,12 +5886,12 @@
           "",
           "Duty",
           "417",
-          "Takes up 12:15 Constitution Hill",
+          "Takes up from 407",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -5652,6 +5924,14 @@
         ],
         [
           "",
+          "Duty",
+          "417",
+          "Hands over to 430",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -5674,12 +5954,12 @@
           "",
           "Duty",
           "417",
-          "Takes Route 23 at 12:05 Constitution Hill",
+          "Takes up from 411",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -5722,7 +6002,7 @@
           "",
           "Duty",
           "417",
-          "Takes Bus 18 at 17:40 at Broadstone",
+          "Hands over to 418",
           "",
           ""
         ],
@@ -5738,12 +6018,12 @@
           "",
           "Duty",
           "417",
-          "Takes Route 24 at 17:40 Broadstone",
+          "Takes up from 422",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -5776,6 +6056,14 @@
         ],
         [
           "",
+          "Duty",
+          "417",
+          "Hands over to 424",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -5798,12 +6086,12 @@
           "",
           "Duty",
           "417",
-          "Takes Route 23 at 15:00 Broadstone",
+          "Takes up from 412",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -5838,7 +6126,7 @@
           "",
           "Duty",
           "417",
-          "Takes Bus 10 at 19:00 at Broadstone",
+          "Hands over to 455",
           "",
           ""
         ],
@@ -5854,12 +6142,12 @@
           "",
           "Duty",
           "417",
-          "Takes Route 23 at 19:00 Broadstone",
+          "Takes up from 453",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -5980,7 +6268,7 @@
           "",
           "Duty",
           "418",
-          "Takes Bus 20 at 12:50 Broadstone",
+          "Hands over to 413",
           "",
           ""
         ],
@@ -5996,12 +6284,12 @@
           "",
           "Duty",
           "418",
-          "Takes Route 24 at 12:50 Broadstone",
+          "Takes up from 412",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -6034,6 +6322,14 @@
         ],
         [
           "",
+          "Duty",
+          "418",
+          "Hands over to 420",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -6056,12 +6352,12 @@
           "",
           "Duty",
           "418",
-          "Takes Route 24 at 12:15 Constitution Hill",
+          "Takes up from 403",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -6096,7 +6392,7 @@
           "",
           "Duty",
           "418",
-          "Takes Bus 2 at 16:40 at Broadstone",
+          "Hands over to 427",
           "",
           ""
         ],
@@ -6112,12 +6408,12 @@
           "",
           "Duty",
           "418",
-          "Takes Route 24 at 16:40 Broadstone",
+          "Takes up from 417",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -6146,6 +6442,14 @@
           "",
           "Merrion Square",
           "20:15",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "418",
+          "Hands over to 431",
+          "",
           ""
         ],
         [
@@ -6180,12 +6484,12 @@
           "",
           "Duty",
           "418",
-          "Takes Route 24 at 15:45 Broadstone",
+          "Takes up from 433",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -6222,14 +6526,6 @@
           "",
           "Phibsboro Garage",
           "18:50",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "418",
-          "Takes Bus 11 at 19:52 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -6322,12 +6618,12 @@
           "",
           "Duty",
           "419",
-          "Takes up 11:45",
+          "Takes up from 452",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -6370,7 +6666,7 @@
           "",
           "Duty",
           "419",
-          "Take bus 7 17:00 Broadstone",
+          "Hands over to 431",
           "",
           ""
         ],
@@ -6386,12 +6682,12 @@
           "",
           "Duty",
           "419",
-          "Takes Route 23 at 17:00 Broadstone",
+          "Takes up from 451",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -6454,12 +6750,12 @@
           "",
           "Duty",
           "419",
-          "Takes Route 23 at 12:25 Constitution Hill",
+          "Takes up from 414",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -6494,7 +6790,7 @@
           "",
           "Duty",
           "419",
-          "Takes Bus 6 at 15:55 at Constitution Hill",
+          "Hands over to 455",
           "",
           ""
         ],
@@ -6510,12 +6806,12 @@
           "",
           "Duty",
           "419",
-          "Takes Route 24 at 15:55 Constitution Hill",
+          "Takes up from 414",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -6578,12 +6874,12 @@
           "",
           "Duty",
           "419",
-          "Takes Route 23 at 16:20 Constitution Hill",
+          "Takes up from 452",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -6615,14 +6911,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "419",
-          "Takes Bus 7 at 19:30 at Broadstone",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -6634,12 +6922,12 @@
           "",
           "Duty",
           "419",
-          "Takes Route 23 at 19:30 Broadstone",
+          "Takes up from 451",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -6749,14 +7037,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "420",
-          "Takes Bus 20 at 15:50 at Broadstone",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -6768,12 +7048,12 @@
           "",
           "Duty",
           "420",
-          "Takes Route 24 at 15:50 Broadstone",
+          "Takes up from 418",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -6822,6 +7102,14 @@
         ],
         [
           "",
+          "Duty",
+          "420",
+          "Hands over to 472",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -6841,15 +7129,7 @@
       "relief": "01:00",
       "board": [
         [
-          "",
-          "Duty",
-          "420",
-          "Takes Route 24 at 12:55 Constitution Hill",
-          "",
-          ""
-        ],
-        [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -6881,14 +7161,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "420",
-          "Takes Bus 4 at 17:05 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -6900,12 +7172,12 @@
           "",
           "Duty",
           "420",
-          "Takes Route 23 at 17:05 Constitution Hill",
+          "Takes up from 433",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -6976,12 +7248,12 @@
           "",
           "Duty",
           "420",
-          "Takes Route 23 at 16:30 Broadstone",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -7016,7 +7288,7 @@
           "",
           "Duty",
           "420",
-          "Takes Bus 12 at 20:30 at Broadstone",
+          "Hands over to 416",
           "",
           ""
         ],
@@ -7032,12 +7304,12 @@
           "",
           "Duty",
           "420",
-          "Takes Route 23 at 20:30 Broadstone",
+          "Takes up from 426",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -7102,12 +7374,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 23 at 12:05 Constitution Hill",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -7158,7 +7430,7 @@
           "",
           "Duty",
           "421",
-          "Takes Bus 1 at 18:10 at Broadstone",
+          "Hands over to 423",
           "",
           ""
         ],
@@ -7174,12 +7446,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 24 at 18:10 Broadstone",
+          "Takes up from 435",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -7212,6 +7484,14 @@
         ],
         [
           "",
+          "Duty",
+          "421",
+          "Hands over to 430",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -7234,12 +7514,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 24 at 13:00 Broadstone",
+          "Takes up from 451",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -7282,7 +7562,7 @@
           "",
           "Duty",
           "421",
-          "Takes Bus 11 at 18:15 at Broadstone",
+          "Hands over to 457",
           "",
           ""
         ],
@@ -7298,12 +7578,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 24 at 18:15 Broadstone",
+          "Takes up from 425",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -7344,6 +7624,14 @@
         ],
         [
           "",
+          "Duty",
+          "421",
+          "Hands over to 473",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -7366,12 +7654,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 24 at 16:35 Constitution Hill",
+          "Takes up from 414",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -7414,7 +7702,7 @@
           "",
           "Duty",
           "421",
-          "Takes Bus 8 at 21:55 at Constitution Hill",
+          "Hands over to 426",
           "",
           ""
         ],
@@ -7430,12 +7718,12 @@
           "",
           "Duty",
           "421",
-          "Takes Route 24 at 21:55 Constitution Hill",
+          "Takes up from 431",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -7492,12 +7780,12 @@
           "",
           "Duty",
           "422",
-          "Takes Route 24 at 12:10 Broadstone",
+          "Takes up from 404",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -7540,7 +7828,7 @@
           "",
           "Duty",
           "422",
-          "Takes Bus 11 at 17:40 Constitution Hill",
+          "Hands over to 457",
           "",
           ""
         ],
@@ -7556,9 +7844,17 @@
           "",
           "Duty",
           "422",
-          "Takes up 17:40 Broadstone",
+          "Takes up from 428",
           "",
           ""
+        ],
+        [
+          "24",
+          "",
+          "",
+          "Constitution Hill",
+          "",
+          "17:40"
         ],
         [
           "24",
@@ -7586,6 +7882,14 @@
         ],
         [
           "",
+          "Duty",
+          "422",
+          "Hands over to 439",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -7608,12 +7912,12 @@
           "",
           "Duty",
           "422",
-          "Takes Route 23 at 13:05 Constitution Hill",
+          "Takes up from 406",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -7656,7 +7960,7 @@
           "",
           "Duty",
           "422",
-          "Takes Bus 12 at 18:45 at Broadstone",
+          "Hands over to 417",
           "",
           ""
         ],
@@ -7672,12 +7976,12 @@
           "",
           "Duty",
           "422",
-          "Takes Route 23 at 18:45 Broadstone",
+          "Takes up from 456",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -7718,6 +8022,14 @@
         ],
         [
           "",
+          "Duty",
+          "422",
+          "Hands over to 474",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -7742,12 +8054,12 @@
           "",
           "Duty",
           "423",
-          "Takes Route 23 at 12:20 Broadstone",
+          "Takes up from 406",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -7790,7 +8102,7 @@
           "",
           "Duty",
           "423",
-          "Taake bus 12 16:50 Constitution Hill",
+          "Hands over to 434",
           "",
           ""
         ],
@@ -7806,12 +8118,12 @@
           "",
           "Duty",
           "423",
-          "Takes Route 23 at 16:55 Constitution Hill",
+          "Takes up from 421",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -7860,6 +8172,14 @@
         ],
         [
           "",
+          "Duty",
+          "423",
+          "Hands over to 473",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -7882,12 +8202,12 @@
           "",
           "Duty",
           "423",
-          "Takes Route 24 at 13:20 Broadstone",
+          "Takes up from 452",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -7930,7 +8250,7 @@
           "",
           "Duty",
           "423",
-          "Takes Bus 17 at 18:05 at Constitution Hill",
+          "Hands over to 433",
           "",
           ""
         ],
@@ -7946,12 +8266,12 @@
           "",
           "Duty",
           "423",
-          "Takes Route 23 at 18:05 Constitution Hill",
+          "Takes up from 427",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -7992,6 +8312,14 @@
         ],
         [
           "",
+          "Duty",
+          "423",
+          "Hands over to 428",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -8016,12 +8344,12 @@
           "",
           "Duty",
           "424",
-          "Takes Route 24 at 12:30 Broadstone",
+          "Takes up from 408",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -8064,7 +8392,7 @@
           "",
           "Duty",
           "424",
-          "Takes Bus 19 at 18:00 at Broadstone",
+          "Hands over to 440",
           "",
           ""
         ],
@@ -8080,12 +8408,12 @@
           "",
           "Duty",
           "424",
-          "Takes Route 23 at 18:00 Broadstone",
+          "Takes up from 431",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -8148,12 +8476,12 @@
           "",
           "Duty",
           "424",
-          "Takes Route 23 at 15:05 Constitution Hill",
+          "Takes up from 416",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -8196,7 +8524,7 @@
           "",
           "Duty",
           "424",
-          "Takes Bus 18 at 20:45 at Broadstone",
+          "Hands over to 427",
           "",
           ""
         ],
@@ -8212,12 +8540,12 @@
           "",
           "Duty",
           "424",
-          "Takes Route 24 at 20:45 Broadstone",
+          "Takes up from 417",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -8246,6 +8574,14 @@
           "",
           "Merrion Square",
           "23:30",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "424",
+          "Hands over to 433",
+          "",
           ""
         ],
         [
@@ -8282,12 +8618,12 @@
           "",
           "Duty",
           "425",
-          "Takes up 12:40",
+          "Takes up from 413",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -8392,6 +8728,14 @@
         ],
         [
           "",
+          "Duty",
+          "425",
+          "Hands over to 440",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -8414,12 +8758,12 @@
           "",
           "Duty",
           "425",
-          "Takes Route 24 at 15:10 Broadstone",
+          "Takes up from 410",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -8454,7 +8798,7 @@
           "",
           "Duty",
           "425",
-          "Takes Bus 10 at 19:15 at Broadstone",
+          "Hands over to 421",
           "",
           ""
         ],
@@ -8470,12 +8814,12 @@
           "",
           "Duty",
           "425",
-          "Takes Route 24 at 19:15 Broadstone",
+          "Takes up from 429",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -8548,12 +8892,12 @@
           "",
           "Duty",
           "426",
-          "Takes Route 24 at 13:30 Broadstone",
+          "Takes up from 415",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -8588,7 +8932,7 @@
           "",
           "Duty",
           "426",
-          "Takes Bus 10 at 18:05 at Constitution Hill",
+          "Hands over to 438",
           "",
           ""
         ],
@@ -8604,12 +8948,12 @@
           "",
           "Duty",
           "426",
-          "Takes Route 23 at 18:05 Constitution Hill",
+          "Takes up from 456",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -8680,12 +9024,12 @@
           "",
           "Duty",
           "426",
-          "Takes Route 24 at 15:20 Broadstone",
+          "Takes up from 411",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -8722,14 +9066,6 @@
           "",
           "Phibsboro Garage",
           "18:40",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "426",
-          "Takes Bus 13 at 19:52 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -8862,7 +9198,7 @@
           "",
           "Duty",
           "427",
-          "Take bus 17   17:15 Broadstone",
+          "Hands over to 455",
           "",
           ""
         ],
@@ -8878,12 +9214,12 @@
           "",
           "Duty",
           "427",
-          "Takes Route 24 at 17:15 Broadstone",
+          "Takes up from 429",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -8932,6 +9268,14 @@
         ],
         [
           "",
+          "Duty",
+          "427",
+          "Hands over to 437",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -8954,12 +9298,12 @@
           "",
           "Duty",
           "427",
-          "Takes Route 23 at 15:25 Constitution Hill",
+          "Takes up from 418",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -8994,7 +9338,7 @@
           "",
           "Duty",
           "427",
-          "Takes Bus 14 at 19:05 at Broadstone",
+          "Hands over to 423",
           "",
           ""
         ],
@@ -9010,12 +9354,12 @@
           "",
           "Duty",
           "427",
-          "Takes Route 23 at 19:05 Broadstone",
+          "Takes up from 424",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -9128,7 +9472,7 @@
           "",
           "Duty",
           "428",
-          "Take Bus 6 18:45 Broadstone",
+          "Hands over to 422",
           "",
           ""
         ],
@@ -9152,12 +9496,12 @@
           "",
           "Duty",
           "428",
-          "Takes Route 24 at 18:45 Broadstone",
+          "Takes up from 432",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -9228,12 +9572,12 @@
           "",
           "Duty",
           "428",
-          "Takes Route 24 at 15:40 Broadstone",
+          "Takes up from 409",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -9274,18 +9618,18 @@
         ],
         [
           "",
+          "Duty",
+          "428",
+          "Hands over to 427",
           "",
-          "",
-          "Phibsboro Garage",
-          "20:35",
           ""
         ],
         [
           "",
-          "Duty",
-          "428",
-          "Takes Bus 17 at 22:15 at Broadstone",
           "",
+          "",
+          "Phibsboro Garage",
+          "20:35",
           ""
         ],
         [
@@ -9300,12 +9644,12 @@
           "",
           "Duty",
           "428",
-          "Takes Route 24 at 22:15 Broadstone",
+          "Takes up from 423",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -9394,7 +9738,7 @@
           "",
           "Duty",
           "429",
-          "Takes Bus 14 at 18:35 at Constitution Hill",
+          "Hands over to 427",
           "",
           ""
         ],
@@ -9410,12 +9754,12 @@
           "",
           "Duty",
           "429",
-          "Takes Route 24 at 18:35 Constitution Hill",
+          "Takes up from 434",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -9478,12 +9822,12 @@
           "",
           "Duty",
           "429",
-          "Takes Route 24 at 16:00 Broadstone",
+          "Takes up from 413",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -9518,7 +9862,7 @@
           "",
           "Duty",
           "429",
-          "Takes Bus 16 at 20:17 at Phibsboro Garage",
+          "Hands over to 425",
           "",
           ""
         ],
@@ -9612,12 +9956,12 @@
           "",
           "Duty",
           "430",
-          "Takes up 15:15 Constitution Hill",
+          "Takes up from 417",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -9660,7 +10004,7 @@
           "",
           "Duty",
           "430",
-          "Take bus 1 21:20 Broadstone",
+          "Hands over to 434",
           "",
           ""
         ],
@@ -9676,12 +10020,12 @@
           "",
           "Duty",
           "430",
-          "Takes Route 24 at 21:20 Broadstone",
+          "Takes up from 421",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -9738,12 +10082,12 @@
           "",
           "Duty",
           "431",
-          "Takes up 15:20",
+          "Takes up from 419",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -9778,7 +10122,7 @@
           "",
           "Duty",
           "431",
-          "Takes Bus 15 at 19:07 at Phibsboro Garage",
+          "Hands over to 424",
           "",
           ""
         ],
@@ -9904,7 +10248,7 @@
           "",
           "Duty",
           "432",
-          "Takes Bus 9 at 20:12 at Phibsboro Garage",
+          "Hands over to 428",
           "",
           ""
         ],
@@ -9990,12 +10334,12 @@
           "",
           "Duty",
           "433",
-          "Takes Route 24 at 15:35 Constitution Hill",
+          "Takes up from 416",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -10038,7 +10382,7 @@
           "",
           "Duty",
           "433",
-          "Hands over to Duty 438 at 20:15 Broadstone",
+          "Hands over to 438",
           "",
           ""
         ],
@@ -10116,12 +10460,12 @@
           "",
           "Duty",
           "434",
-          "Takes Route 23 at 15:50 Constitution Hill",
+          "Takes up from 423",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -10156,7 +10500,7 @@
           "",
           "Duty",
           "434",
-          "Takes Bus 4 at 19:55 at Broadstone",
+          "Hands over to 429",
           "",
           ""
         ],
@@ -10172,12 +10516,12 @@
           "",
           "Duty",
           "434",
-          "Take up at 19:55 Broadstone",
+          "Takes up from 430",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -10250,12 +10594,12 @@
           "",
           "Duty",
           "435",
-          "Takes Route 24 at 16:00 Constitution Hill",
+          "Takes up from 452",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -10282,7 +10626,7 @@
           "",
           "Duty",
           "435",
-          "Takes Bus 2 at 19:25 at Broadstone",
+          "Hands over to 421",
           "",
           ""
         ],
@@ -10298,12 +10642,12 @@
           "",
           "Duty",
           "435",
-          "Takes Route 24 at 19:25 Broadstone",
+          "Takes up from 455",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -10376,12 +10720,12 @@
           "",
           "Duty",
           "436",
-          "Takes Route 24 at 16:10 Broadstone",
+          "Takes up from 454",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -10418,14 +10762,6 @@
           "",
           "Phibsboro Garage",
           "20:00",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "436",
-          "Takes Bus 13 at 21:12 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -10550,7 +10886,7 @@
           "",
           "Duty",
           "437",
-          "Takes bus 17 21:50 Broadstone",
+          "Hands over to 471",
           "",
           ""
         ],
@@ -10566,12 +10902,12 @@
           "",
           "Duty",
           "437",
-          "Takes Route 23 at 21:50 Broadstone",
+          "Takes up from 427",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -10628,12 +10964,12 @@
           "",
           "Duty",
           "438",
-          "Takes Route 24 at 16:30 Broadstone",
+          "Takes up from 426",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -10665,14 +11001,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "438",
-          "Takes Bus 8 at 20:15 at Broadstone",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -10684,12 +11012,12 @@
           "",
           "Duty",
           "438",
-          "Takes Route 23 at 20:15 Broadstone",
+          "Takes up from 433",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -10762,12 +11090,12 @@
           "",
           "Duty",
           "439",
-          "Takes Route 23 at 16:40 Broadstone",
+          "Takes up from 453",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -10799,14 +11127,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "439",
-          "Takes Bus 11 at 20:50 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -10818,12 +11138,12 @@
           "",
           "Duty",
           "439",
-          "Takes up 20:50 Constitution Hill",
+          "Takes up from 422",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -10888,12 +11208,12 @@
           "",
           "Duty",
           "440",
-          "Takes Route 24 at 17:00 Constitution Hill",
+          "Takes up from 424",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -10925,14 +11245,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "440",
-          "Take bus 18 21:10 Broadstone",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -10944,12 +11256,12 @@
           "",
           "Duty",
           "440",
-          "Takes up 21:10",
+          "Takes up from 425",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -11014,12 +11326,12 @@
           "",
           "Duty",
           "451",
-          "Takes Route 23 at 08:05 Constitution Hill",
+          "Takes up from 407",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -11054,7 +11366,7 @@
           "",
           "Duty",
           "451",
-          "Takes Bus 7 at 12:00 at Broadstone",
+          "Hands over to 402",
           "",
           ""
         ],
@@ -11070,12 +11382,12 @@
           "",
           "Duty",
           "451",
-          "Takes Route 23 at 12:00 Broadstone",
+          "Takes up from 402",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -11120,6 +11432,14 @@
           "",
           "Broadstone",
           "17:00",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "451",
+          "Hands over to 419",
+          "",
           ""
         ],
         [
@@ -11194,7 +11514,7 @@
           "",
           "Duty",
           "451",
-          "Takes Bus 1 at 15:52 at Phibsboro Garage",
+          "Hands over to 421",
           "",
           ""
         ],
@@ -11334,7 +11654,7 @@
           "",
           "Duty",
           "451",
-          "Takes Bus 7 at 17:15 at Broadstone",
+          "Hands over to 453",
           "",
           ""
         ],
@@ -11350,12 +11670,12 @@
           "",
           "Duty",
           "451",
-          "Takes Route 24 at 17:15 Broadstone",
+          "Takes up from 411",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -11384,6 +11704,14 @@
           "",
           "Broadstone",
           "19:30",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "451",
+          "Hands over to 419",
+          "",
           ""
         ],
         [
@@ -11460,6 +11788,14 @@
           "",
           "Duty",
           "452",
+          "Hands over to 419",
+          "",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "452",
           "Take bus 1 13:02 Garage",
           "",
           ""
@@ -11514,6 +11850,14 @@
         ],
         [
           "",
+          "Duty",
+          "452",
+          "Hands over to 435",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -11536,12 +11880,12 @@
           "",
           "Duty",
           "452",
-          "Takes Route 23 at 08:40 Constitution Hill",
+          "Takes up from 404",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -11584,7 +11928,7 @@
           "",
           "Duty",
           "452",
-          "Takes Bus 15 at 16:20 at Broadstone",
+          "Hands over to 423",
           "",
           ""
         ],
@@ -11597,15 +11941,7 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "452",
-          "Takes Route 24 at 16:20 Broadstone",
-          "",
-          ""
-        ],
-        [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -11660,12 +11996,12 @@
           "",
           "Duty",
           "452",
-          "Takes Route 24 at 09:05 Constitution Hill",
+          "Takes up from 401",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -11700,7 +12036,7 @@
           "",
           "Duty",
           "452",
-          "Takes Bus 9 at 13:30 at Constitution Hill",
+          "Hands over to 406",
           "",
           ""
         ],
@@ -11716,12 +12052,12 @@
           "",
           "Duty",
           "452",
-          "Takes Route 24 at 13:30 Constitution Hill",
+          "Takes up from 409",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -11754,6 +12090,14 @@
         ],
         [
           "",
+          "Duty",
+          "452",
+          "Hands over to 419",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -11778,12 +12122,12 @@
           "",
           "Duty",
           "453",
-          "Takes Route 24 at 08:20 Broadstone",
+          "Takes up from 408",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -11818,7 +12162,7 @@
           "",
           "Duty",
           "453",
-          "Takes Bus 9 at 12:45 at Constitution Hill",
+          "Hands over to 416",
           "",
           ""
         ],
@@ -11834,12 +12178,12 @@
           "",
           "Duty",
           "453",
-          "Takes Route 23 at 12:45 Constitution Hill",
+          "Takes up from 456",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -11876,6 +12220,14 @@
           "",
           "Broadstone",
           "16:40",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "453",
+          "Hands over to 439",
+          "",
           ""
         ],
         [
@@ -11950,7 +12302,7 @@
           "",
           "Duty",
           "453",
-          "Takes Bus 5 at 14:40 at Broadstone",
+          "Hands over to 416",
           "",
           ""
         ],
@@ -11966,12 +12318,12 @@
           "",
           "Duty",
           "453",
-          "Takes Route 24 at 14:40 Broadstone",
+          "Takes up from 457",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -12090,7 +12442,7 @@
           "",
           "Duty",
           "453",
-          "Takes Bus 10 at 14:00 at Broadstone",
+          "Hands over to 413",
           "",
           ""
         ],
@@ -12106,12 +12458,12 @@
           "",
           "Duty",
           "453",
-          "Takes Route 23 at 14:00 Broadstone",
+          "Takes up from 451",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -12160,6 +12512,14 @@
         ],
         [
           "",
+          "Duty",
+          "453",
+          "Hands over to 417",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -12184,12 +12544,12 @@
           "",
           "Duty",
           "454",
-          "Takes Route 24 at 08:40 Broadstone",
+          "Takes up from 412",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -12232,7 +12592,7 @@
           "",
           "Duty",
           "454",
-          "Takes Bus 13 at 13:10 at Broadstone",
+          "Hands over to 421",
           "",
           ""
         ],
@@ -12248,12 +12608,12 @@
           "",
           "Duty",
           "454",
-          "Takes Route 24 at 13:10 Broadstone",
+          "Takes up from 409",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -12282,6 +12642,14 @@
           "",
           "Broadstone",
           "16:10",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "454",
+          "Hands over to 436",
+          "",
           ""
         ],
         [
@@ -12348,7 +12716,7 @@
           "",
           "Duty",
           "454",
-          "Takes Bus 9 at 12:45 at Constitution Hill",
+          "Hands over to 415",
           "",
           ""
         ],
@@ -12364,12 +12732,12 @@
           "",
           "Duty",
           "454",
-          "Takes Route 23 at 12:45 Constitution Hill",
+          "Takes up from 404",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -12406,6 +12774,14 @@
           "",
           "Broadstone",
           "17:20",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "454",
+          "Hands over to 415",
+          "",
           ""
         ],
         [
@@ -12472,7 +12848,7 @@
           "",
           "Duty",
           "454",
-          "Takes Bus 5 at 12:30 at Constitution Hill",
+          "Hands over to 405",
           "",
           ""
         ],
@@ -12488,12 +12864,12 @@
           "",
           "Duty",
           "454",
-          "Takes Route 24 at 12:30 Constitution Hill",
+          "Takes up from 404",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -12534,6 +12910,14 @@
         ],
         [
           "",
+          "Duty",
+          "454",
+          "Hands over to 420",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -12558,12 +12942,12 @@
           "",
           "Duty",
           "455",
-          "Takes Route 24 at 08:50 Constitution Hill",
+          "Takes up from 410",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -12606,7 +12990,7 @@
           "",
           "Duty",
           "455",
-          "Takes Bus 2 at 16:00 at Broadstone",
+          "Hands over to 456",
           "",
           ""
         ],
@@ -12622,12 +13006,12 @@
           "",
           "Duty",
           "455",
-          "Takes Route 23 at 16:00 Broadstone",
+          "Takes up from 427",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -12660,6 +13044,14 @@
         ],
         [
           "",
+          "Duty",
+          "455",
+          "Hands over to 435",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -12682,12 +13074,12 @@
           "",
           "Duty",
           "455",
-          "Takes Route 23 at 09:25 Broadstone",
+          "Takes up from 407",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -12730,7 +13122,7 @@
           "",
           "Duty",
           "455",
-          "Takes Bus 3 at 14:55 at Constitution Hill",
+          "Hands over to 430",
           "",
           ""
         ],
@@ -12746,12 +13138,12 @@
           "",
           "Duty",
           "455",
-          "Takes Route 24 at 14:55 Constitution Hill",
+          "Takes up from 419",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -12870,7 +13262,7 @@
           "",
           "Duty",
           "455",
-          "Takes Bus 6 at 17:45 at Broadstone",
+          "Hands over to 430",
           "",
           ""
         ],
@@ -12886,12 +13278,12 @@
           "",
           "Duty",
           "455",
-          "Takes Route 24 at 17:45 Broadstone",
+          "Takes up from 417",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -12948,12 +13340,12 @@
           "",
           "Duty",
           "456",
-          "Takes Route 23 at 09:00 Broadstone",
+          "Takes up from 409",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -12996,7 +13388,7 @@
           "",
           "Duty",
           "456",
-          "Takes Bus 10 at 13:50 at Broadstone",
+          "Hands over to 453",
           "",
           ""
         ],
@@ -13012,12 +13404,12 @@
           "",
           "Duty",
           "456",
-          "Takes Route 24 at 13:50 Broadstone",
+          "Takes up from 455",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone",
@@ -13054,6 +13446,14 @@
           "",
           "Constitution Hill",
           "18:05",
+          ""
+        ],
+        [
+          "",
+          "Duty",
+          "456",
+          "Hands over to 426",
+          "",
           ""
         ],
         [
@@ -13128,7 +13528,7 @@
           "",
           "Duty",
           "456",
-          "Takes Bus 12 at 16:10 at Broadstone",
+          "Hands over to 411",
           "",
           ""
         ],
@@ -13144,12 +13544,12 @@
           "",
           "Duty",
           "456",
-          "Takes Route 23 at 16:10 Broadstone",
+          "Takes up from 412",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -13182,6 +13582,14 @@
         ],
         [
           "",
+          "Duty",
+          "456",
+          "Hands over to 422",
+          "",
+          ""
+        ],
+        [
+          "",
           "Finish",
           "Duty",
           "",
@@ -13206,12 +13614,12 @@
           "",
           "Duty",
           "457",
-          "Takes Route 23 at 10:05 Constitution Hill",
+          "Takes up from 406",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -13259,14 +13667,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "457",
-          "Takes Bus 3 at 16:25 at Constitution Hill",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -13278,12 +13678,12 @@
           "",
           "Duty",
           "457",
-          "Takes Route 24 at 16:25 Constitution Hill",
+          "Takes up from 422",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -13338,12 +13738,12 @@
           "",
           "Duty",
           "457",
-          "Takes Route 23 at 10:00 Constitution Hill",
+          "Takes up from 405",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -13386,7 +13786,7 @@
           "",
           "Duty",
           "457",
-          "Takes Bus 13 at 16:35 at Constitution Hill",
+          "Hands over to 453",
           "",
           ""
         ],
@@ -13402,12 +13802,12 @@
           "",
           "Duty",
           "457",
-          "Takes Route 24 at 16:35 Constitution Hill",
+          "Takes up from 421",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -13464,12 +13864,12 @@
           "",
           "Duty",
           "471",
-          "Takes up 20:40",
+          "Takes up from 437",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Broadstone (#190)",
@@ -13649,14 +14049,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "471",
-          "Takes Bus 9 at 02:27 at Phibsboro Garage",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -13736,12 +14128,12 @@
           "",
           "Duty",
           "471",
-          "Takes Route 23 at 20:40 Constitution Hill",
+          "Takes up from 410",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -13778,14 +14170,6 @@
           "",
           "Phibsboro Garage",
           "00:25",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "471",
-          "Takes Bus 5 at 02:27 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -13870,12 +14254,12 @@
           "",
           "Duty",
           "472",
-          "Takes Route 23 at 20:50 Broadstone",
+          "Takes up from 420",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Broadstone",
@@ -13920,14 +14304,6 @@
           "",
           "Phibsboro Garage",
           "01:15",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "472",
-          "Takes Bus 22 at 03:02 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14055,14 +14431,6 @@
           ""
         ],
         [
-          "",
-          "Duty",
-          "472",
-          "Takes Bus 10 at 02:57 at Phibsboro Garage",
-          "",
-          ""
-        ],
-        [
           "---",
           "",
           "",
@@ -14142,12 +14510,12 @@
           "",
           "Duty",
           "472",
-          "Takes Route 24 at 20:55 Constitution Hill",
+          "Takes up from 411",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -14184,14 +14552,6 @@
           "",
           "Phibsboro Garage",
           "00:45",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "472",
-          "Takes Bus 8 at 03:07 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14276,12 +14636,12 @@
           "",
           "Duty",
           "473",
-          "Takes Route 23 at 21:35 Constitution Hill",
+          "Takes up from 423",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -14318,14 +14678,6 @@
           "",
           "Phibsboro Garage",
           "01:25",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "473",
-          "Takes Bus 21 at 02:52 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14408,12 +14760,12 @@
           "",
           "Duty",
           "473",
-          "Takes Route 24 at 21:30 Constitution Hill",
+          "Takes up from 421",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -14450,14 +14802,6 @@
           "",
           "Phibsboro Garage",
           "01:30",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "473",
-          "Takes Bus 7 at 03:07 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14540,12 +14884,12 @@
           "",
           "Duty",
           "473",
-          "Takes Route 23 at 21:10 Constitution Hill",
+          "Takes up from 414",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -14582,14 +14926,6 @@
           "",
           "Phibsboro Garage",
           "00:50",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "473",
-          "Takes Bus 7 at 02:57 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14798,12 +15134,12 @@
           "",
           "Duty",
           "474",
-          "Takes Route 23 at 22:00 Constitution Hill",
+          "Takes up from 422",
           "",
           ""
         ],
         [
-          "",
+          "24",
           "",
           "",
           "Constitution Hill",
@@ -14832,14 +15168,6 @@
           "",
           "Phibsboro Garage",
           "00:40",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "474",
-          "Takes Bus 11 at 03:27 at Phibsboro Garage",
-          "",
           ""
         ],
         [
@@ -14922,12 +15250,12 @@
           "",
           "Duty",
           "474",
-          "Takes Route 23 at 21:40 Constitution Hill",
+          "Takes up from 415",
           "",
           ""
         ],
         [
-          "",
+          "23",
           "",
           "",
           "Constitution Hill",
@@ -14964,14 +15292,6 @@
           "",
           "Phibsboro Garage",
           "01:30",
-          ""
-        ],
-        [
-          "",
-          "Duty",
-          "474",
-          "Takes Bus 10 at 03:27 at Phibsboro Garage",
-          "",
           ""
         ],
         [

@@ -1,4 +1,26 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.5.1': [
+    {
+      'title': 'Board Timetable',
+      'description':
+          'Clicking a departure time on a board opens that trip\'s timetable on bustimes.org.',
+    },
+    {
+      'title': 'Handover And Take Up',
+      'description':
+          'Boards name the duty a driver hands over to, and the duty and route they take up from.',
+    },
+    {
+      'title': 'Linked Duty Board',
+      'description':
+          'Tapping the duty number on a handover or take-up opens that duty\'s board.',
+    },
+    {
+      'title': 'Bills List Position',
+      'description':
+          'Closing a board on Bills & Boards returns to the duty that was opened.',
+    },
+  ],
   '4.4.18': [
     {
       'title': 'Statistics Tabs',

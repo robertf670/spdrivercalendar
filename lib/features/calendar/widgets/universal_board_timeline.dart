@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:spdrivercalendar/features/calendar/utils/board_duty_link.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
+import 'package:spdrivercalendar/services/timetable_lookup.dart';
 import 'package:spdrivercalendar/theme/app_theme.dart';
 
 /// Shared running-board timeline used by the calendar dialog and Bills browser.
@@ -13,6 +15,10 @@ class UniversalBoardTimeline extends StatefulWidget {
     this.padding,
     this.scrollable = true,
     this.focusSection,
+    this.serviceDate,
+    this.linkDepartures = true,
+    this.onOpenTimetable,
+    this.onOpenLinkedDuty,
   });
 
   final UniversalBoard board;
@@ -23,6 +29,23 @@ class UniversalBoardTimeline extends StatefulWidget {
 
   /// `firstHalf` or `secondHalf`. An overtime half opens on that section.
   final String? focusSection;
+
+  /// The day whose public timetable matches this board.
+  final DateTime? serviceDate;
+
+  /// False on the share image, where a time cannot be tapped.
+  final bool linkDepartures;
+
+  /// Test hook. The app looks the trip up on bustimes.org.
+  final Future<TimetableOpenResult> Function({
+    required String route,
+    required String leaveTime,
+    required DateTime date,
+    String? fromPlace,
+  })? onOpenTimetable;
+
+  /// Opens the board named by a "Takes up from" or "Hands over to" number.
+  final ValueChanged<String>? onOpenLinkedDuty;
 
   @override
   State<UniversalBoardTimeline> createState() => _UniversalBoardTimelineState();
@@ -118,6 +141,12 @@ class _UniversalBoardTimelineState extends State<UniversalBoardTimeline> {
             key: _sectionKeys[i],
             section: widget.board.sections[i],
             sizes: sizes,
+            serviceDate: widget.serviceDate,
+            linkDepartures: widget.linkDepartures,
+            onOpenTimetable: widget.onOpenTimetable,
+            currentShift: widget.board.shift,
+            onOpenLinkedDuty:
+                widget.linkDepartures ? widget.onOpenLinkedDuty : null,
           ),
       ],
     );
@@ -138,10 +167,25 @@ class _BoardSectionView extends StatelessWidget {
     super.key,
     required this.section,
     required this.sizes,
+    required this.serviceDate,
+    required this.linkDepartures,
+    required this.onOpenTimetable,
+    required this.currentShift,
+    required this.onOpenLinkedDuty,
   });
 
   final BoardSection section;
   final Map<String, double> sizes;
+  final DateTime? serviceDate;
+  final bool linkDepartures;
+  final Future<TimetableOpenResult> Function({
+    required String route,
+    required String leaveTime,
+    required DateTime date,
+    String? fromPlace,
+  })? onOpenTimetable;
+  final String currentShift;
+  final ValueChanged<String>? onOpenLinkedDuty;
 
   bool get _isFirstHalf =>
       section.type == 'firstHalf' || section.type == 'morning';
@@ -198,6 +242,9 @@ class _BoardSectionView extends StatelessWidget {
           const SizedBox(height: 16),
           ...section.entries.asMap().entries.map((entry) {
             final isLast = entry.key == section.entries.length - 1;
+            final route = linkDepartures
+                ? timetableRouteFor(section.entries, entry.key)
+                : null;
             return _BoardEntryRow(
               entry: entry.value,
               isLast: isLast,
@@ -207,6 +254,11 @@ class _BoardSectionView extends StatelessWidget {
               onSurface: scheme.onSurface,
               primaryContainer: scheme.primaryContainer,
               onPrimaryContainer: scheme.onPrimaryContainer,
+              timetableRoute: route,
+              serviceDate: serviceDate,
+              onOpenTimetable: onOpenTimetable,
+              currentShift: currentShift,
+              onOpenLinkedDuty: onOpenLinkedDuty,
             );
           }),
         ],
@@ -225,6 +277,11 @@ class _BoardEntryRow extends StatelessWidget {
     required this.onSurface,
     required this.primaryContainer,
     required this.onPrimaryContainer,
+    required this.timetableRoute,
+    required this.serviceDate,
+    required this.onOpenTimetable,
+    required this.currentShift,
+    required this.onOpenLinkedDuty,
   });
 
   final BoardEntry entry;
@@ -235,6 +292,16 @@ class _BoardEntryRow extends StatelessWidget {
   final Color onSurface;
   final Color primaryContainer;
   final Color onPrimaryContainer;
+  final String? timetableRoute;
+  final DateTime? serviceDate;
+  final Future<TimetableOpenResult> Function({
+    required String route,
+    required String leaveTime,
+    required DateTime date,
+    String? fromPlace,
+  })? onOpenTimetable;
+  final String currentShift;
+  final ValueChanged<String>? onOpenLinkedDuty;
 
   @override
   Widget build(BuildContext context) {
@@ -258,35 +325,25 @@ class _BoardEntryRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (entry.time != null)
-                  Container(
-                    width: timeWidth,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: isDark ? 0.22 : 0.12),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: accent.withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        entry.time!,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: accentText,
-                          height: 1.2,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  )
+                  timetableRoute == null
+                      ? _timePill(
+                          time: entry.time!,
+                          timeWidth: timeWidth,
+                          accent: accent,
+                          accentText: accentText,
+                          isDark: isDark,
+                        )
+                      : _DepartureTime(
+                          time: entry.time!,
+                          route: timetableRoute!,
+                          fromPlace: entry.location,
+                          serviceDate: serviceDate,
+                          timeWidth: timeWidth,
+                          accent: accent,
+                          accentText: accentText,
+                          isDark: isDark,
+                          onOpen: onOpenTimetable,
+                        )
                 else
                   SizedBox(width: timeWidth, height: 30),
                 if (!isLast) ...[
@@ -344,16 +401,7 @@ class _BoardEntryRow extends StatelessWidget {
                           ),
                         ],
                       )
-                    : Text(
-                        entry.action,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: sizes['action'],
-                          color: onSurface,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                    : _dutyAction(),
                 if (hasDetails) const SizedBox(height: 6),
                 if (isRouteAction && entry.location != null) ...[
                   _metaRow(
@@ -430,6 +478,47 @@ class _BoardEntryRow extends StatelessWidget {
     );
   }
 
+  Widget _dutyAction() {
+    final style = TextStyle(
+      fontWeight: FontWeight.w600,
+      fontSize: sizes['action'],
+      color: onSurface,
+    );
+    final number = handoverDutyNumber(entry.action);
+    final shift = number == null
+        ? null
+        : shiftForDutyNumber(currentShift, number);
+    if (shift == null || onOpenLinkedDuty == null) {
+      return Text(entry.action, style: style);
+    }
+    final digits = '$number';
+    final prefix = entry.action.substring(0, entry.action.length - digits.length);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => onOpenLinkedDuty!(shift),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text.rich(
+          TextSpan(
+            style: style,
+            children: [
+              TextSpan(text: prefix),
+              TextSpan(
+                text: digits,
+                style: TextStyle(
+                  color: accent,
+                  decoration: TextDecoration.underline,
+                  decorationColor: accent,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _metaRow({
     required IconData icon,
     required String text,
@@ -452,6 +541,185 @@ class _BoardEntryRow extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget _timePill({
+  required String time,
+  required double timeWidth,
+  required Color accent,
+  required Color accentText,
+  required bool isDark,
+  bool linked = false,
+}) {
+  return Container(
+    width: timeWidth,
+    constraints: linked ? const BoxConstraints(minHeight: 48) : null,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+    decoration: BoxDecoration(
+      color: accent.withValues(alpha: isDark ? 0.22 : 0.12),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(
+        color: accent.withValues(alpha: 0.35),
+      ),
+    ),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        time,
+        textAlign: TextAlign.center,
+        maxLines: 1,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 13,
+          color: accentText,
+          height: 1.2,
+          decoration: linked ? TextDecoration.underline : null,
+          decorationColor: accentText,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+    ),
+  );
+}
+
+class _DepartureTime extends StatefulWidget {
+  const _DepartureTime({
+    required this.time,
+    required this.route,
+    required this.fromPlace,
+    required this.serviceDate,
+    required this.timeWidth,
+    required this.accent,
+    required this.accentText,
+    required this.isDark,
+    required this.onOpen,
+  });
+
+  final String time;
+  final String route;
+  final String? fromPlace;
+  final DateTime? serviceDate;
+  final double timeWidth;
+  final Color accent;
+  final Color accentText;
+  final bool isDark;
+  final Future<TimetableOpenResult> Function({
+    required String route,
+    required String leaveTime,
+    required DateTime date,
+    String? fromPlace,
+  })? onOpen;
+
+  @override
+  State<_DepartureTime> createState() => _DepartureTimeState();
+}
+
+class _DepartureTimeState extends State<_DepartureTime> {
+  bool _busy = false;
+
+  Future<void> _open() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final date = widget.serviceDate ?? DateTime.now();
+    final open = widget.onOpen;
+    final result = await (open == null
+        ? TimetableLookup.instance.open(
+            route: widget.route,
+            leaveTime: widget.time,
+            date: date,
+            fromPlace: widget.fromPlace,
+          )
+        : open(
+            route: widget.route,
+            leaveTime: widget.time,
+            date: date,
+            fromPlace: widget.fromPlace,
+          ));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (result == TimetableOpenResult.opened) return;
+    final message = result == TimetableOpenResult.notFound
+        ? 'No timetable for this departure.'
+        : "Couldn't open the timetable.";
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final place = widget.fromPlace;
+    final label = place == null || place.isEmpty
+        ? 'Timetable for route ${widget.route} at ${widget.time}'
+        : 'Timetable for route ${widget.route} from $place at ${widget.time}';
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: _busy ? null : _open,
+        borderRadius: BorderRadius.circular(8),
+        child: _busy
+            ? Container(
+                width: widget.timeWidth,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: widget.accent.withValues(
+                    alpha: widget.isDark ? 0.22 : 0.12,
+                  ),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: widget.accent.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: widget.accentText,
+                  ),
+                ),
+              )
+            : _timePill(
+                time: widget.time,
+                timeWidth: widget.timeWidth,
+                accent: widget.accent,
+                accentText: widget.accentText,
+                isDark: widget.isDark,
+                linked: true,
+              ),
+      ),
+    );
+  }
+}
+
+/// A passenger departure from a terminus. SPL, garage, arrival, break, and
+/// a relief pickup are not trips.
+String? timetableRouteFor(List<BoardEntry> entries, int index) {
+  if (index < 0 || index >= entries.length) return null;
+  final entry = entries[index];
+  final time = entry.time?.trim() ?? '';
+  if (time.isEmpty || entry.action.toLowerCase() != 'route') return null;
+  if (_isReliefPickup(entry.location)) return null;
+  final route = entry.route?.trim() ?? '';
+  return route.isEmpty ? null : route;
+}
+
+/// These stops are where a driver joins a bus already on a trip.
+/// 39 and 39A start at Ongar or Belfield. 23 and 24 start at Charlestown,
+/// Merrion, the Airport, or Broadstone.
+bool _isReliefPickup(String? location) {
+  final place = (location ?? '')
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+      .trim();
+  return place == 'constitution hill' ||
+      place == 'aston quay' ||
+      place == 'a quay' ||
+      place == 'bachelors walk' ||
+      place == 'b walk';
 }
 
 /// Street SPL rows name the place the special leaves. Garage SPL rows name

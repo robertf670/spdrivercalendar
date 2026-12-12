@@ -35,6 +35,7 @@ class AssignedDutyBoardButton extends StatelessWidget {
             context: context,
             builder: (_) => UniversalBoardDialog(
               board: board,
+              serviceDate: date,
               focusSection: overtimeBoardSection(dutyCode),
             ),
           );

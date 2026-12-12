@@ -14,6 +14,8 @@ class BillDutyIndexList extends StatefulWidget {
     this.expandOnTap = true,
     this.onDutyTap,
     this.onViewBoard,
+    this.initialScrollOffset = 0,
+    this.onScrollOffset,
   });
 
   final List<BillDuty> duties;
@@ -24,14 +26,34 @@ class BillDutyIndexList extends StatefulWidget {
   final ValueChanged<BillDuty>? onDutyTap;
   final ValueChanged<BillDuty>? onViewBoard;
 
+  /// Where the list starts when this widget is first built.
+  final double initialScrollOffset;
+
+  /// Called with the current offset when the list is removed.
+  final ValueChanged<double>? onScrollOffset;
+
   @override
   BillDutyIndexListState createState() => BillDutyIndexListState();
 }
 
 class BillDutyIndexListState extends State<BillDutyIndexList> {
-  final ScrollController _scrollController = ScrollController();
+  late final ScrollController _scrollController;
   final Map<String, GlobalKey> _groupKeys = {};
   final Map<String, GlobalKey> _dutyKeys = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController(
+      initialScrollOffset: widget.initialScrollOffset,
+    );
+    _scrollController.addListener(_reportOffset);
+  }
+
+  void _reportOffset() {
+    if (!_scrollController.hasClients) return;
+    widget.onScrollOffset?.call(_scrollController.position.pixels);
+  }
 
   List<BillDutyGroup> get _groups => BillsDutyGrouping.group(widget.duties);
 
@@ -39,6 +61,7 @@ class BillDutyIndexListState extends State<BillDutyIndexList> {
 
   @override
   void dispose() {
+    _scrollController.removeListener(_reportOffset);
     _scrollController.dispose();
     super.dispose();
   }

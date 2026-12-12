@@ -164,7 +164,7 @@ void main() {
     expect(first[4].location, 'Mountjoy Square');
     expect(
       board.sections[1].entries.first.action,
-      'Takes up at 09:00 Mountjoy Square',
+      'Takes up from 202',
     );
     expect(board.sections[1].entries[1].action, 'Route');
     expect(board.sections[1].entries[1].route, '13');
@@ -246,13 +246,17 @@ void main() {
       dutyTitle: '13/07',
       date: sunday,
     );
-    expect(duty07!.sections.first.entries[1].action, 'Route');
-    expect(duty07.sections.first.entries[1].location, 'Mountjoy Square');
-    expect(duty07.sections.first.entries[1].time, '10:00');
-    expect(duty07.sections.first.entries[2].location, 'Grange Castle');
-    expect(duty07.sections.first.entries[2].time, '11:30');
-    expect(duty07.sections.first.entries[3].action, 'Arrive');
-    expect(duty07.sections.first.entries[3].time, '13:15');
+    expect(
+      duty07!.sections.first.entries[1].action,
+      'Takes up from 203',
+    );
+    expect(duty07.sections.first.entries[2].action, 'Route');
+    expect(duty07.sections.first.entries[2].location, 'Mountjoy Square');
+    expect(duty07.sections.first.entries[2].time, '10:00');
+    expect(duty07.sections.first.entries[3].location, 'Grange Castle');
+    expect(duty07.sections.first.entries[3].time, '11:30');
+    expect(duty07.sections.first.entries[4].action, 'Arrive');
+    expect(duty07.sections.first.entries[4].time, '13:15');
   });
 
   test('loads Sunday late workout boards for 13/25, 13/26, and 13/27',
@@ -321,12 +325,13 @@ void main() {
     expect(first[4].location, 'Mountjoy Square');
     expect(first[4].time, '09:55');
     expect(first[4].route, isNull);
-    expect(first.last.action, 'Break');
-    expect(first.last.time, '10:00');
-    expect(first.last.location, 'Mountjoy Square');
+    expect(first[5].action, 'Break');
+    expect(first[5].time, '10:00');
+    expect(first[5].location, 'Mountjoy Square');
+    expect(first.last.action, 'Hands over to 207');
 
     final second = board.sections[1].entries;
-    expect(second.first.action, 'Takes up at 11:00 Mountjoy Square');
+    expect(second.first.action, 'Takes up from 206');
     expect(second[1].action, 'Route');
     expect(second[1].location, 'Mountjoy Square');
     expect(second[1].time, '11:00');
@@ -361,7 +366,7 @@ void main() {
     expect(first[4].route, isNull);
 
     final second = board.sections[1].entries;
-    expect(second.first.action, 'Takes up at 11:30 Mountjoy Square');
+    expect(second.first.action, 'Takes up from 201');
     expect(second[1].location, 'Mountjoy Square');
     expect(second[1].time, '11:30');
     expect(second[2].location, 'Grange Castle');
@@ -385,7 +390,7 @@ void main() {
     expect(duty06.sections[0].entries[4].action, 'Arrive');
     expect(duty06.sections[0].entries[4].time, '10:55');
     expect(duty06.sections[1].entries.first.action,
-        'Takes up at 12:00 Mountjoy Square');
+        'Takes up from 202');
     expect(duty06.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty06.sections[1].entries[1].time, '12:00');
     expect(duty06.sections[1].entries[2].time, '13:30');
@@ -405,7 +410,7 @@ void main() {
     expect(duty08.sections[0].entries[4].action, 'Arrive');
     expect(duty08.sections[0].entries[4].time, '15:30');
     expect(duty08.sections[1].entries.first.action,
-        'Takes up at 17:15 Mountjoy Square');
+        'Takes up from 214');
     expect(duty08.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty08.sections[1].entries[1].time, '17:15');
     expect(duty08.sections[1].entries[2].time, '19:00');
@@ -450,10 +455,10 @@ void main() {
       date: sunday,
     );
     expect(duty11!.sections, hasLength(2));
-    expect(duty11.sections[0].entries[3].action, 'Arrive');
-    expect(duty11.sections[0].entries[3].time, '16:30');
+    expect(duty11.sections[0].entries[4].action, 'Arrive');
+    expect(duty11.sections[0].entries[4].time, '16:30');
     expect(duty11.sections[1].entries.first.action,
-        'Takes up at 18:45 Mountjoy Square');
+        'Takes up from 218');
     expect(duty11.sections[1].entries[1].action, 'Route');
     expect(duty11.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty11.sections[1].entries[1].time, '18:45');
@@ -494,7 +499,7 @@ void main() {
       dutyTitle: '13/17',
       date: sunday,
     );
-    expect(duty17!.sections[0].entries[3].time, '18:28');
+    expect(duty17!.sections[0].entries[4].time, '18:28');
     expect(duty17.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty17.sections[1].entries[1].time, '19:30');
     expect(duty17.sections[1].entries[4].action, 'SPL');
@@ -507,7 +512,7 @@ void main() {
       date: sunday,
     );
     expect(duty1x!.duty, '251');
-    expect(duty1x.sections[0].entries[3].time, '13:40');
+    expect(duty1x.sections[0].entries[4].time, '13:40');
     expect(duty1x.sections[1].entries[1].action, 'Route');
     expect(duty1x.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty1x.sections[1].entries[1].time, '14:45');
@@ -629,7 +634,7 @@ void main() {
     expect(duty11.sections[0].entries[4].action, 'Arrive');
     expect(duty11.sections[0].entries[4].time, '11:58');
     expect(duty11.sections[1].entries.first.action,
-        'Takes up at 13:45 Mountjoy Square');
+        'Takes up from 254');
     expect(duty11.sections[1].entries[1].action, 'Route');
     expect(duty11.sections[1].entries[1].location, 'Mountjoy Square');
     expect(duty11.sections[1].entries[1].time, '13:45');
@@ -721,11 +726,12 @@ void main() {
     );
     expect(duty05!.sections[0].entries[4].action, 'Arrive');
     expect(duty05.sections[0].entries[4].time, '09:38');
-    expect(duty05.sections[0].entries.last.action, 'Break');
-    expect(duty05.sections[0].entries.last.time, '09:43');
-    expect(duty05.sections[0].entries.last.location, 'Mountjoy Square');
+    expect(duty05.sections[0].entries[5].action, 'Break');
+    expect(duty05.sections[0].entries[5].time, '09:43');
+    expect(duty05.sections[0].entries[5].location, 'Mountjoy Square');
+    expect(duty05.sections[0].entries.last.action, 'Hands over to 206');
     expect(duty05.sections[1].entries.first.action,
-        'Takes up at 10:42 Mountjoy Square');
+        'Takes up from 211');
     expect(duty05.sections[1].entries[1].action, 'Route');
     expect(duty05.sections[1].entries[1].route, '13');
     expect(duty05.sections[1].entries[1].location, 'Mountjoy Square');
@@ -739,9 +745,9 @@ void main() {
       dutyTitle: '13/28',
       date: monday,
     );
-    expect(duty28!.sections[0].entries[3].action, 'SPL');
-    expect(duty28.sections[0].entries[3].location, 'Mountjoy Square');
-    expect(duty28.sections[0].entries[3].time, '19:35');
+    expect(duty28!.sections[0].entries[4].action, 'SPL');
+    expect(duty28.sections[0].entries[4].location, 'Mountjoy Square');
+    expect(duty28.sections[0].entries[4].time, '19:35');
     expect(duty28.sections[1].entries.first.action, 'Takes up at 21:00 Garage');
     expect(duty28.sections[1].entries[1].action, 'Depart Garage');
     expect(duty28.sections[1].entries.last.time, '00:15');
@@ -762,10 +768,10 @@ void main() {
       date: monday,
     );
     expect(duty32!.sections, hasLength(1));
-    expect(duty32.sections.first.entries[1].location, 'Mountjoy Square');
-    expect(duty32.sections.first.entries[1].time, '19:15');
-    expect(duty32.sections.first.entries[5].action, 'SPL');
-    expect(duty32.sections.first.entries[5].time, '00:20');
+    expect(duty32.sections.first.entries[2].location, 'Mountjoy Square');
+    expect(duty32.sections.first.entries[2].time, '19:15');
+    expect(duty32.sections.first.entries[6].action, 'SPL');
+    expect(duty32.sections.first.entries[6].time, '00:20');
     expect(duty32.sections.first.entries.last.time, '00:30');
   });
 
@@ -796,12 +802,27 @@ void main() {
           final rows = section.entries;
           for (var i = 0; i < rows.length; i++) {
             final action = rows[i].action;
-            if (!action.startsWith('Takes up at ')) continue;
+            if (!action.startsWith('Takes up at ') &&
+                !action.startsWith('Takes up from ')) {
+              continue;
+            }
             expect(i + 1 < rows.length, isTrue, reason: '$code $dayKey $action');
             final next = rows[i + 1];
             if (action.contains('Garage')) {
               expect(next.action, 'Depart Garage',
                   reason: '$code $dayKey $action');
+              continue;
+            }
+            if (action.startsWith('Takes up from ')) {
+              expect(
+                RegExp(r'^Takes up from \d{3}$').hasMatch(action),
+                isTrue,
+                reason: '$code $dayKey $action',
+              );
+              expect(next.action, 'Route', reason: '$code $dayKey $action');
+              expect(next.route, '13', reason: '$code $dayKey $action');
+              expect(next.time, isNotNull, reason: '$code $dayKey $action');
+              expect(next.location, isNotNull, reason: '$code $dayKey $action');
               continue;
             }
             final match = RegExp(
@@ -819,7 +840,7 @@ void main() {
     }
   });
 
-  test('Zone 2 meal boards end the first half with Break', () async {
+  test('Zone 2 meal boards break, then may hand the bus over', () async {
     final days = {
       'MON-FRI': DateTime(2026, 8, 10),
       'SAT': DateTime(2026, 10, 10),
@@ -841,13 +862,17 @@ void main() {
           dayKey: dayKey,
         );
         if (board == null || board.sections.length < 2) continue;
-        expect(
-          board.sections.first.entries.last.action,
-          'Break',
-          reason: '$code $dayKey',
-        );
-        expect(board.sections.first.entries.last.time, isNotNull,
-            reason: '$code $dayKey');
+        final entries = board.sections.first.entries;
+        final breakAt = entries.lastIndexWhere((entry) => entry.action == 'Break');
+        expect(breakAt, greaterThanOrEqualTo(0), reason: '$code $dayKey');
+        expect(entries[breakAt].time, isNotNull, reason: '$code $dayKey');
+        for (final entry in entries.skip(breakAt + 1)) {
+          expect(
+            entry.action,
+            startsWith('Hands over to '),
+            reason: '$code $dayKey ${entry.action}',
+          );
+        }
       }
     }
   });
@@ -907,7 +932,7 @@ void main() {
 
     expect(board, isNotNull);
     expect(board!.sections, hasLength(2));
-    expect(board.sections[0].entries.first.action, 'Takes up 15:20');
+    expect(board.sections[0].entries.first.action, 'Takes up from 419');
     expect(board.sections[1].entries.first.action, 'Report');
     expect(board.sections[1].entries.first.time, '19:07');
     expect(board.sections[1].entries.last.action, 'Finish');

@@ -1430,7 +1430,7 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         displayTitle: displayTitle,
         showBankHolidayRedundant:
             event.isWorkShift && getBankHoliday(event.startDate) != null,
-        onViewBoard: (board) => _showBoard(board, event.title),
+        onViewBoard: (board) => _showBoard(board, event.startDate, event.title),
         onNotes: () {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
@@ -1526,11 +1526,12 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
     );
   }
 
-  void _showBoard(UniversalBoard board, [String? dutyTitle]) {
+  void _showBoard(UniversalBoard board, DateTime date, [String? dutyTitle]) {
     showDialog<void>(
       context: context,
       builder: (context) => UniversalBoardDialog(
         board: board,
+        serviceDate: date,
         focusSection:
             dutyTitle == null ? null : overtimeBoardSection(dutyTitle),
       ),
