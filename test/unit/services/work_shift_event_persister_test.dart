@@ -22,6 +22,7 @@ void main() {
     bool fillNext35Weeks = false,
     bool fillNextZone1Weeks = false,
     bool fillNextZone4Weeks = false,
+    String? dutyHalf,
   }) {
     return WorkShiftDialogSelection(
       selectedZone: zone,
@@ -36,6 +37,7 @@ void main() {
       fillNext35Weeks: fillNext35Weeks,
       fillNextZone1Weeks: fillNextZone1Weeks,
       fillNextZone4Weeks: fillNextZone4Weeks,
+      dutyHalf: dutyHalf,
     );
   }
 
@@ -143,6 +145,48 @@ void main() {
     );
 
     expect(result.status, WorkShiftPersistStatus.missingCustomTrainingTimes);
+  });
+
+  test('a Christmas half keeps that half and is not overtime', () async {
+    final created = <Event>[];
+    final persister = WorkShiftEventPersister(
+      lookupShiftTimes: (zone, shift, date) async => {
+        'startTime': const TimeOfDay(hour: 6, minute: 0),
+        'endTime': const TimeOfDay(hour: 14, minute: 30),
+        'breakStartTime': const TimeOfDay(hour: 10, minute: 0),
+        'breakEndTime': const TimeOfDay(hour: 10, minute: 40),
+        'isNextDay': false,
+      },
+      addEvent: (event) async {
+        created.add(event);
+      },
+      eventsForDay: (_) => const [],
+      bankHolidayForDate: (_) => null,
+      now: () => DateTime(2026, 12, 25, 12),
+    );
+
+    final result = await persister.persist(
+      shiftDate: DateTime(2026, 12, 25),
+      selection: selection(
+        zone: 'Zone 1',
+        shift: 'PZ1/14',
+        dutyHalf: 'B',
+        repeatDutyThisWeek: true,
+        selectedDays: const {1: true},
+      ),
+      isMFMarkedIn: true,
+      isShiftMarkedIn: false,
+      markedInZone: 'Zone 1',
+      jamestownEnabled: false,
+    );
+
+    expect(result.status, WorkShiftPersistStatus.success);
+    expect(created, hasLength(1));
+    expect(created.single.title, 'PZ1/14B');
+    expect(created.single.title.contains('(OT)'), isFalse);
+    expect(created.single.startTime, const TimeOfDay(hour: 10, minute: 40));
+    expect(created.single.endTime, const TimeOfDay(hour: 14, minute: 30));
+    expect(created.single.workTime, const Duration(hours: 3, minutes: 50));
   });
 
   test('repeats duty across selected weekdays', () async {

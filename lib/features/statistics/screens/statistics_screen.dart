@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:spdrivercalendar/features/calendar/services/roster_service.dart';
 import 'package:spdrivercalendar/features/calendar/services/zone2_duties.dart';
 import 'package:spdrivercalendar/features/calendar/utils/euro_duty_revisions.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 import 'package:spdrivercalendar/features/calendar/services/roster_schedule_service.dart';
 import 'package:spdrivercalendar/core/services/storage_service.dart';
 import 'package:spdrivercalendar/core/constants/app_constants.dart';
@@ -26,6 +27,8 @@ import '../widgets/frequency_chart.dart';
 import '../widgets/shift_type_summary_card.dart';
 import '../widgets/work_time_stats_card.dart';
 import '../widgets/work_week_picker.dart';
+import '../utils/service_distance_stats.dart';
+import '../widgets/service_distance_card.dart';
 import '../widgets/spread_statistics_card.dart';
 import '../widgets/break_statistics_card.dart';
 import '../widgets/sick_days_statistics_card.dart';
@@ -145,6 +148,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
   
   // State variable to hold the future for spread stats
   Future<Map<String, Duration>>? _spreadStatsFuture;
+  Future<Map<String, int>>? _serviceDistanceFuture;
   
   // State variable to hold the future for holiday days stats
   Future<Map<String, dynamic>>? _holidayDaysStatsFuture;
@@ -192,6 +196,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
   // Expandable sections state
   final Map<String, bool> _expandedSections = {
     'Work Time Statistics': false,
+    'Service Distance': false,
     'Spread Statistics': false,
     'Rostered Sunday Pair Hours': false,
     'Shift Type Summary': false,
@@ -217,6 +222,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _expandedSections['Work Time Statistics'] = prefs.getBool('stats_expanded_work_time') ?? false;
+      _expandedSections['Service Distance'] = prefs.getBool('stats_expanded_service_distance') ?? false;
       _expandedSections['Spread Statistics'] = prefs.getBool('stats_expanded_spread') ?? false;
       _expandedSections['Rostered Sunday Pair Hours'] = prefs.getBool('stats_expanded_sunday_pair') ?? false;
       // Migrate Shift Type Distribution to Shift Type Summary if it was expanded
@@ -246,6 +252,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
     switch (section) {
       case 'Work Time Statistics':
         key = 'stats_expanded_work_time';
+        break;
+      case 'Service Distance':
+        key = 'stats_expanded_service_distance';
         break;
       case 'Spread Statistics':
         key = 'stats_expanded_spread';
@@ -290,6 +299,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
       _workTimeStatsFuture = _calculateWorkTimeStatistics();
       _workTimeByWeekFuture = _calculateWorkTimeByWeek();
       _spreadStatsFuture = _calculateSpreadStatistics();
+      _serviceDistanceFuture = ServiceDistanceStats.forCalendar(
+        events: widget.events,
+        now: DateTime.now(),
+      );
       _summaryStatsFuture = _calculateSummaryStatistics();
       _calculateSundayPairStatistics();
     }
@@ -342,6 +355,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
          _workTimeStatsFuture = _calculateWorkTimeStatistics();
          _workTimeByWeekFuture = _calculateWorkTimeByWeek();
          _spreadStatsFuture = _calculateSpreadStatistics();
+         _serviceDistanceFuture = ServiceDistanceStats.forCalendar(
+           events: widget.events,
+           now: DateTime.now(),
+         );
          _summaryStatsFuture = _calculateSummaryStatistics();
          _holidayDaysStatsFuture = _calculateHolidayDaysStatistics();
          _monthlyTrendFuture = _calculateMonthlyTrends();
@@ -654,7 +671,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                   ),
             ],
           ),
-          SizedBox(height: sizes['cardSpacing']!), // Spacing between cards
+          SizedBox(height: sizes['cardSpacing']!),
           _buildExpandableSection(
             title: 'Spread Statistics',
             subtitle: 'Time worked over 10 hours on M-F duties, including rest days',
@@ -849,7 +866,20 @@ class StatisticsScreenState extends State<StatisticsScreen>
           ),
           
           SizedBox(height: sizes['cardSpacing']!),
-          
+          _buildExpandableSection(
+            title: 'Service Distance',
+            subtitle:
+                'An estimate of in-service driving. Specials are not included.',
+            icon: Icons.route,
+            children: [
+              const SizedBox(height: 8),
+              _serviceDistanceFuture == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : ServiceDistanceCard(totals: _serviceDistanceFuture!),
+            ],
+          ),
+          SizedBox(height: sizes['cardSpacing']!),
+
           // Spread Earnings Estimate
           _buildExpandableSection(
             title: 'Spread Earnings Estimate',
@@ -1465,6 +1495,11 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
     if (event.bankHolidayRedundant) {
       return Duration.zero;
+    }
+
+    if (!event.title.contains('(OT)') &&
+        overtimeBoardSection(event.title) != null) {
+      return event.workTime ?? Duration.zero;
     }
 
     // For spare duties (fixed 7h 38m) and 22B/01 (fixed 5h 30m)

@@ -32,6 +32,7 @@ class WorkShiftDialogSelection {
     this.fillNextZone1Weeks = false,
     this.fillNextZone4Weeks = false,
     this.customTrainingData,
+    this.dutyHalf,
   });
 
   final String selectedZone;
@@ -47,6 +48,9 @@ class WorkShiftDialogSelection {
   final bool fillNextZone1Weeks;
   final bool fillNextZone4Weeks;
   final CustomTrainingFormData? customTrainingData;
+
+  /// `A` for the first half, `B` for the second, or null for the full duty.
+  final String? dutyHalf;
 }
 
 /// Presentation dialog for choosing a work shift.
@@ -62,6 +66,7 @@ class WorkShiftDialog extends StatefulWidget {
     required this.jamestownEnabled,
     required this.donnybrook1Enabled,
     required this.loadShiftNumbers,
+    this.loadWorkoutShifts,
     required this.dayHasBlockingEvent,
     required this.onAddShift,
     this.isNightsRoster = false,
@@ -85,6 +90,7 @@ class WorkShiftDialog extends StatefulWidget {
   final bool zone4RosterEnabled;
   final bool Function(DateTime date)? isRosteredRestDay;
   final Future<List<String>> Function(String selectedZone) loadShiftNumbers;
+  final Future<Set<String>> Function(String selectedZone)? loadWorkoutShifts;
   final bool Function(DateTime date) dayHasBlockingEvent;
   final Future<void> Function(WorkShiftDialogSelection selection) onAddShift;
 
@@ -111,6 +117,9 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   bool _fillNextZone4Weeks = false;
 
   bool _repeatDutyThisWeek = false;
+  bool _onlyOneHalf = false;
+  String? _dutyHalf;
+  Set<String> _workoutShifts = const {};
   Map<int, bool> _selectedDays = _emptyWeekMap();
   Map<int, bool> _disabledDays = _emptyWeekMap();
 
@@ -169,15 +178,19 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
 
     try {
       final shifts = await widget.loadShiftNumbers(_selectedZone);
+      final workouts = await widget.loadWorkoutShifts?.call(_selectedZone) ??
+          const <String>{};
       if (!mounted) return;
       setState(() {
         _shiftNumbers = shifts;
+        _workoutShifts = workouts;
         if (_selectedShiftNumber.isEmpty && shifts.isNotEmpty) {
           _selectedShiftNumber = shifts.first;
         } else if (!shifts.contains(_selectedShiftNumber)) {
           _selectedShiftNumber = shifts.isNotEmpty ? shifts.first : '';
         }
         _isLoading = false;
+        _blankHalfOnWorkout();
       });
     } catch (_) {
       if (!mounted) return;
@@ -249,6 +262,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   bool get _canSubmit =>
       !_isLoading &&
       !_isSaving &&
+      (!_onlyOneHalf || _dutyHalf != null) &&
       (_isFixedDutyZone ||
           (_shiftNumbers.isNotEmpty &&
               _selectedShiftNumber.isNotEmpty &&
@@ -281,9 +295,10 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
     );
     final zoneValue =
         zones.contains(_selectedZone) ? _selectedZone : zones.first;
-    final dropdownValue = _selectedShiftNumber.isEmpty && _shiftNumbers.isNotEmpty
-        ? _shiftNumbers.first
-        : _selectedShiftNumber;
+    final dutyChoices = _dutyChoices;
+    final dropdownValue = dutyChoices.contains(_selectedShiftNumber)
+        ? _selectedShiftNumber
+        : (dutyChoices.isNotEmpty ? dutyChoices.first : '');
 
     return AlertDialog(
       insetPadding: EdgeInsets.symmetric(
@@ -328,6 +343,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
                           _selectedZone = value;
                           _selectedShiftNumber = '';
                           _customSpareTime = null;
+                          if (!_zoneCanTakeHalf(value)) _clearHalfChoice();
                         });
                         _loadShiftNumbers();
                       },
@@ -363,18 +379,20 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                 )
-              else if (_shiftNumbers.isEmpty)
+              else if (dutyChoices.isEmpty)
                 Text(
                   Zone2Duties.isZone(_selectedZone) &&
                           !Zone2Duties.canAddShiftsOn(widget.shiftDate)
                       ? Zone2Duties.availableFromMessage
-                      : 'No shifts available for selected zone and date',
+                      : _onlyOneHalf
+                          ? 'Workouts excluded for half duty assignments'
+                          : 'No shifts available for selected zone and date',
                 )
               else
                 DropdownButton<String>(
                   value: dropdownValue,
                   isExpanded: true,
-                  items: _shiftNumbers
+                  items: dutyChoices
                       .map(
                         (shift) => DropdownMenuItem(
                           value: shift,
@@ -420,6 +438,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
                 const SizedBox(height: 16),
                 CustomTrainingForm(key: _customTrainingFormKey),
               ],
+              _buildDutyHalfSection(dropdownValue),
               _buildUniEuroRepeatSection(),
               _buildDutyRepeatSection(),
               _buildZone1MfRosterSection(),
@@ -448,18 +467,23 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
                       WorkShiftDialogSelection(
                         selectedZone: _selectedZone,
                         selectedShiftNumber: _resolvedShiftNumber,
-                        repeatUniEuroThisWeek: _repeatUniEuroThisWeek,
+                        repeatUniEuroThisWeek:
+                            _dutyHalf == null && _repeatUniEuroThisWeek,
                         uniEuroSelectedDays: Map<int, bool>.from(
                           _uniEuroSelectedDays,
                         ),
-                        repeatDutyThisWeek: _repeatDutyThisWeek,
+                        repeatDutyThisWeek:
+                            _dutyHalf == null && _repeatDutyThisWeek,
                         selectedDays: Map<int, bool>.from(_selectedDays),
-                        fillNext12Weeks: _fillNext12Weeks,
+                        fillNext12Weeks: _dutyHalf == null && _fillNext12Weeks,
                         fillNext15Weeks: false,
-                        fillNext10Weeks: _fillNext10Weeks,
-                        fillNext35Weeks: _fillNext35Weeks,
-                        fillNextZone1Weeks: _fillNextZone1Weeks,
-                        fillNextZone4Weeks: _fillNextZone4Weeks,
+                        fillNext10Weeks: _dutyHalf == null && _fillNext10Weeks,
+                        fillNext35Weeks: _dutyHalf == null && _fillNext35Weeks,
+                        fillNextZone1Weeks:
+                            _dutyHalf == null && _fillNextZone1Weeks,
+                        fillNextZone4Weeks:
+                            _dutyHalf == null && _fillNextZone4Weeks,
+                        dutyHalf: _showsDutyHalf && _onlyOneHalf ? _dutyHalf : null,
                         customTrainingData: _selectedZone == 'Training' &&
                                 _selectedShiftNumber ==
                                     TrainingConstants.customTrainingShiftOption
@@ -484,8 +508,91 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   bool get _addingOnRestDay =>
       widget.isRosteredRestDay?.call(widget.shiftDate) ?? false;
 
+  bool _zoneCanTakeHalf(String zone) {
+    return zone == 'Zone 1' ||
+        zone == 'Zone 3' ||
+        zone == 'Zone 4' ||
+        zone == 'Uni/Euro' ||
+        Zone2Duties.isZone(zone);
+  }
+
+  List<String> get _dutyChoices {
+    if (!_onlyOneHalf) return _shiftNumbers;
+    return [
+      for (final shift in _shiftNumbers)
+        if (!_workoutShifts.contains(shift)) shift,
+    ];
+  }
+
+  bool get _showsDutyHalf => _zoneCanTakeHalf(_selectedZone);
+
+  void _blankHalfOnWorkout() {
+    if (!_workoutShifts.contains(_selectedShiftNumber)) return;
+    _onlyOneHalf = false;
+    _dutyHalf = null;
+  }
+
+  void _clearHalfChoice() {
+    _onlyOneHalf = false;
+    _dutyHalf = null;
+  }
+
+  Widget _buildDutyHalfSection(String displayedDuty) {
+    if (!_showsDutyHalf) return const SizedBox.shrink();
+    final workoutBlocksHalf =
+        displayedDuty.isNotEmpty && _workoutShifts.contains(displayedDuty);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: workoutBlocksHalf ? false : _onlyOneHalf,
+          onChanged: _isSaving || workoutBlocksHalf
+              ? null
+              : (value) {
+                  setState(() {
+                    _onlyOneHalf = value ?? false;
+                    if (!_onlyOneHalf) _dutyHalf = null;
+                  });
+                },
+          title: const Text('First/Second Half'),
+        ),
+        if (workoutBlocksHalf)
+          Text(
+            '$displayedDuty is a workout.',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.error,
+              fontSize: 13,
+            ),
+          ),
+        if (_onlyOneHalf)
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ChoiceChip(
+                label: const Text('First half'),
+                selected: _dutyHalf == 'A',
+                onSelected: _isSaving
+                    ? null
+                    : (_) => setState(() => _dutyHalf = 'A'),
+              ),
+              ChoiceChip(
+                label: const Text('Second half'),
+                selected: _dutyHalf == 'B',
+                onSelected: _isSaving
+                    ? null
+                    : (_) => setState(() => _dutyHalf = 'B'),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+
   Widget _buildUniEuroRepeatSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     final dayOfWeek = RosterService.getDayOfWeek(widget.shiftDate);
     final isWeekend = dayOfWeek == 'Saturday' || dayOfWeek == 'Sunday';
     final shouldShow =
@@ -541,6 +648,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildDutyRepeatSection() {
+    if (_dutyHalf != null) return const SizedBox.shrink();
     final includeWeekend = false;
     final shouldShow = WorkShiftDutyRepeat.shouldShow(
       selectedZone: _selectedZone,
@@ -614,7 +722,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildZone1MfRosterSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     final dayOfWeek = RosterService.getDayOfWeek(widget.shiftDate);
     final isWeekend = dayOfWeek == 'Saturday' || dayOfWeek == 'Sunday';
     final dutyInRoster =
@@ -653,7 +761,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildZone1ShiftRosterSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     if (!widget.zone1RosterEnabled ||
         !widget.isShiftMarkedIn ||
         widget.markedInZone != 'Zone 1' ||
@@ -726,7 +834,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildZone3ShiftRosterSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     final dayIndex = widget.shiftDate.weekday % 7;
     final zone3WeekIndex =
         RosterService.getZone3ShiftWeekIndex(dayIndex, _selectedShiftNumber);
@@ -763,7 +871,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildZone2ShiftRosterSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     if (!widget.zone2RosterEnabled ||
         !widget.isShiftMarkedIn ||
         !Zone2Duties.isZone(widget.markedInZone) ||
@@ -813,7 +921,7 @@ class _WorkShiftDialogState extends State<WorkShiftDialog> {
   }
 
   Widget _buildZone4ShiftRosterSection() {
-    if (_addingOnRestDay) return const SizedBox.shrink();
+    if (_dutyHalf != null || _addingOnRestDay) return const SizedBox.shrink();
     if (!widget.zone4RosterEnabled ||
         !widget.isShiftMarkedIn ||
         widget.markedInZone != 'Zone 4' ||

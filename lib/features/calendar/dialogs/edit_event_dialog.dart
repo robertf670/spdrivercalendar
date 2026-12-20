@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:spdrivercalendar/core/widgets/dialog_insets.dart';
 import 'package:intl/intl.dart';
 import 'package:spdrivercalendar/features/calendar/utils/assigned_duty_board_lookup.dart';
+import 'package:spdrivercalendar/features/calendar/utils/drop_second_half.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_shift_duties.dart';
 import 'package:spdrivercalendar/features/ratings/duty_rate_menu_actions.dart';
 import 'package:spdrivercalendar/models/event.dart';
@@ -25,6 +26,7 @@ class EditEventDialog extends StatelessWidget {
     required this.onBankHolidayRedundantChanged,
     required this.onDelete,
     this.onSwapDuty,
+    this.onDropSecondHalf,
     this.busAssignmentSection,
     this.loadBoard,
   });
@@ -40,6 +42,7 @@ class EditEventDialog extends StatelessWidget {
   final Future<void> Function(bool value) onBankHolidayRedundantChanged;
   final Future<void> Function() onDelete;
   final VoidCallback? onSwapDuty;
+  final VoidCallback? onDropSecondHalf;
   final Widget? busAssignmentSection;
   final Future<UniversalBoard?> Function()? loadBoard;
 
@@ -121,6 +124,15 @@ class EditEventDialog extends StatelessWidget {
                 onPressed: () {
                   _close(context);
                   onBreakFinish();
+                },
+              ),
+            if (onDropSecondHalf != null && dropSecondHalf(event) != null)
+              _actionButton(
+                icon: Icons.home,
+                label: 'Drop second half',
+                onPressed: () {
+                  _close(context);
+                  onDropSecondHalf!();
                 },
               ),
             if (onSwapDuty != null)

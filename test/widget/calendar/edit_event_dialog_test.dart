@@ -181,4 +181,48 @@ void main() {
     expect(find.text('Cancel'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a duty with a meal break can drop the second half', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    var dropped = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: EditEventDialog(
+            event: Event(
+              id: '1',
+              title: 'PZ1/14',
+              startDate: DateTime(2026, 12, 21),
+              startTime: const TimeOfDay(hour: 6, minute: 0),
+              endDate: DateTime(2026, 12, 21),
+              endTime: const TimeOfDay(hour: 14, minute: 30),
+              breakStartTime: const TimeOfDay(hour: 10, minute: 0),
+              breakEndTime: const TimeOfDay(hour: 10, minute: 40),
+            ),
+            displayTitle: 'PZ1/14',
+            showBankHolidayRedundant: false,
+            loadBoard: () async => null,
+            onViewBoard: (_) {},
+            onNotes: () {},
+            onEditTraining: () async {},
+            onBreakFinish: () {},
+            onSickDayStatus: () {},
+            onBankHolidayRedundantChanged: (_) async {},
+            onDropSecondHalf: () => dropped = true,
+            onDelete: () async {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Drop second half'));
+    await tester.tap(find.text('Drop second half'));
+    await tester.pumpAndSettle();
+
+    expect(dropped, isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }

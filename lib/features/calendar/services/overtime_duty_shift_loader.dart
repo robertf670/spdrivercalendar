@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:spdrivercalendar/features/calendar/services/roster_service.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_time_options.dart';
+import 'package:spdrivercalendar/features/calendar/utils/workout_break.dart';
 import 'package:spdrivercalendar/features/calendar/services/zone2_duties.dart';
 
 /// Loads available duty codes for the Add Overtime Duty picker.
@@ -153,11 +154,8 @@ class OvertimeDutyShiftLoader {
         if (parts.isEmpty || parts[0].trim().isEmpty) continue;
 
         final shift = parts[0].trim();
-        if (parts.length >= 6) {
-          final startBreak = parts[5].trim().toLowerCase();
-          if (startBreak == 'workout' || startBreak == 'nan') {
-            continue;
-          }
+        if (parts.length >= 6 && isWorkoutBreak(parts[5])) {
+          continue;
         }
 
         if (shift != 'shift' && seenShifts.add(shift)) {

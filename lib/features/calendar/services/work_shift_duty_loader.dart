@@ -3,6 +3,7 @@ import 'package:spdrivercalendar/core/constants/training_constants.dart';
 import 'package:spdrivercalendar/features/calendar/services/roster_service.dart';
 import 'package:spdrivercalendar/features/calendar/utils/jamestown_road.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_time_options.dart';
+import 'package:spdrivercalendar/features/calendar/utils/workout_break.dart';
 import 'package:spdrivercalendar/features/calendar/services/zone2_duties.dart';
 import 'package:spdrivercalendar/services/donnybrook_feature_service.dart';
 import 'package:spdrivercalendar/services/jamestown_feature_service.dart';
@@ -247,6 +248,82 @@ class WorkShiftDutyLoader {
       return shiftNumbers;
     } catch (_) {
       return [];
+    }
+  }
+
+  /// Duties with no meal break. A half cannot be taken from these.
+  Future<Set<String>> loadWorkoutShifts({
+    required String selectedZone,
+    required DateTime shiftDate,
+  }) async {
+    if (selectedZone == 'Uni/Euro') {
+      return _loadUniWorkoutShifts(RosterService.getDayOfWeek(shiftDate));
+    }
+    if (selectedZone != 'Zone 1' &&
+        selectedZone != 'Zone 3' &&
+        selectedZone != 'Zone 4' &&
+        !Zone2Duties.isZone(selectedZone)) {
+      return const {};
+    }
+    if (Zone2Duties.isZone(selectedZone) &&
+        !Zone2Duties.canAddShiftsOn(shiftDate)) {
+      return const {};
+    }
+
+    final dayOfWeek = RosterService.getDayOfWeek(shiftDate);
+    final dayOfWeekForFilename = dayOfWeek == 'Saturday'
+        ? 'SAT'
+        : dayOfWeek == 'Sunday'
+            ? 'SUN'
+            : 'M-F';
+    final filename = RosterService.getShiftFilename(
+      Zone2Duties.fileZoneNumber(selectedZone),
+      dayOfWeekForFilename,
+      shiftDate,
+    );
+    try {
+      final csv = await _bundle.loadString('assets/$filename');
+      final workouts = <String>{};
+      for (final line in csv.split('\n').skip(1)) {
+        final trimmed = line.trim();
+        if (trimmed.isEmpty) continue;
+        final parts = trimmed.split(',');
+        if (parts.isEmpty || parts[0].trim().isEmpty) continue;
+        final startBreak = parts.length > 5 ? parts[5] : '';
+        if (isWorkoutBreak(startBreak)) {
+          workouts.add(parts[0].trim());
+        }
+      }
+      return workouts;
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<Set<String>> _loadUniWorkoutShifts(String dayOfWeek) async {
+    final workouts = <String>{};
+    await _addUniWorkouts(workouts, 'assets/UNI_7DAYs.csv');
+    if (dayOfWeek != 'Saturday' && dayOfWeek != 'Sunday') {
+      await _addUniWorkouts(workouts, 'assets/UNI_M-F.csv');
+    }
+    return workouts;
+  }
+
+  Future<void> _addUniWorkouts(Set<String> workouts, String asset) async {
+    try {
+      final csv = await _bundle.loadString(asset);
+      for (final line in csv.split('\n').skip(1)) {
+        final trimmed = line.trim();
+        if (trimmed.isEmpty) continue;
+        final parts = trimmed.split(',');
+        if (parts.isEmpty || parts[0].trim().isEmpty) continue;
+        final startBreak = parts.length > 5 ? parts[5] : '';
+        if (isWorkoutBreak(startBreak)) {
+          workouts.add(parts[0].trim());
+        }
+      }
+    } catch (_) {
+      // A missing uni file leaves the duties that were already found.
     }
   }
 

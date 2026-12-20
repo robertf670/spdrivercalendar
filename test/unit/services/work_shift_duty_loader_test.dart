@@ -129,6 +129,24 @@ void main() {
     expect(shifts, ['13/01', '13/34']);
   });
 
+  test('a universal workout cannot be a half', () async {
+    final loader = WorkShiftDutyLoader(
+      bundle: _FakeBundle({
+        'assets/UNI_7DAYs.csv':
+            'shift,duty,report,depart,location,startbreak\n807/06,007506,08:27:00,08:35:00,Garage,WORKOUT\n',
+        'assets/UNI_M-F.csv':
+            'shift,duty,report,depart,location,startbreak\n307/01,007509,06:37:00,06:45:00,Garage,10:35:00\n',
+      }),
+    );
+
+    final workouts = await loader.loadWorkoutShifts(
+      selectedZone: 'Uni/Euro',
+      shiftDate: DateTime(2026, 8, 4),
+    );
+
+    expect(workouts, {'807/06'});
+  });
+
   test('Jamestown Road lists 811s before 311s', () async {
     final loader = WorkShiftDutyLoader(
       bundle: _FakeBundle({

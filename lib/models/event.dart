@@ -453,6 +453,7 @@ class Event {
     String? startBreakLocation,
     String? finishBreakLocation,
     String? dutyStartTime,
+    bool clearBreaks = false,
   }) {
     return Event(
       id: id ?? this.id,
@@ -462,13 +463,16 @@ class Event {
       endDate: endDate ?? this.endDate,
       endTime: endTime ?? this.endTime,
       workTime: workTime ?? this.workTime,
-      breakStartTime: breakStartTime ?? this.breakStartTime,
-      breakEndTime: breakEndTime ?? this.breakEndTime,
+      breakStartTime: clearBreaks ? null : (breakStartTime ?? this.breakStartTime),
+      breakEndTime: clearBreaks ? null : (breakEndTime ?? this.breakEndTime),
       routes: routes ?? this.routes,
       startLocation: startLocation ?? this.startLocation,
       finishLocation: finishLocation ?? this.finishLocation,
-      startBreakLocation: startBreakLocation ?? this.startBreakLocation,
-      finishBreakLocation: finishBreakLocation ?? this.finishBreakLocation,
+      startBreakLocation:
+          clearBreaks ? null : (startBreakLocation ?? this.startBreakLocation),
+      finishBreakLocation: clearBreaks
+          ? null
+          : (finishBreakLocation ?? this.finishBreakLocation),
       dutyStartTime: dutyStartTime ?? this.dutyStartTime,
       assignedDuties: assignedDuties ?? this.assignedDuties,
       enhancedAssignedDuties: enhancedAssignedDuties ?? this.enhancedAssignedDuties,

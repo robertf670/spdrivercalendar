@@ -5,6 +5,7 @@ import 'package:spdrivercalendar/features/calendar/services/event_service.dart';
 import 'package:spdrivercalendar/features/calendar/services/roster_service.dart';
 import 'package:spdrivercalendar/features/calendar/services/shift_service.dart';
 import 'package:spdrivercalendar/features/calendar/services/zone2_duties.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_half_timing.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_meal.dart';
 import 'package:spdrivercalendar/features/calendar/utils/work_shift_duty_repeat.dart';
 import 'package:spdrivercalendar/features/calendar/utils/work_shift_title.dart';
@@ -88,19 +89,24 @@ class WorkShiftEventPersister {
   }) async {
     final selectedZone = selection.selectedZone;
     final selectedShiftNumber = selection.selectedShiftNumber;
-    final title = buildWorkShiftTitle(
+    final dutyHalf = selection.dutyHalf;
+    final isHalfDuty = dutyHalf == 'A' || dutyHalf == 'B';
+    var title = buildWorkShiftTitle(
       selectedZone: selectedZone,
       selectedShiftNumber: selectedShiftNumber,
     );
+    if (isHalfDuty && title.contains('/')) {
+      title = '$title$dutyHalf';
+    }
 
-    final shiftTimes = await _resolveShiftTimes(
+    final resolvedTimes = await _resolveShiftTimes(
       selectedZone: selectedZone,
       selectedShiftNumber: selectedShiftNumber,
       shiftDate: shiftDate,
       customTrainingData: selection.customTrainingData,
     );
 
-    if (shiftTimes == null) {
+    if (resolvedTimes == null) {
       if (selectedZone == 'Training' &&
           selectedShiftNumber == TrainingConstants.customTrainingShiftOption &&
           selection.customTrainingData == null) {
@@ -113,17 +119,49 @@ class WorkShiftEventPersister {
       );
     }
 
-    final willFillZone1Roster = zone1RosterEnabled &&
+    final shiftTimes = Map<String, dynamic>.from(resolvedTimes);
+    final canSplit = shiftTimes['breakStartTime'] != null &&
+        shiftTimes['breakEndTime'] != null;
+    if (isHalfDuty && !canSplit) {
+      title = buildWorkShiftTitle(
+        selectedZone: selectedZone,
+        selectedShiftNumber: selectedShiftNumber,
+      );
+    }
+    if (isHalfDuty && canSplit && title.endsWith(dutyHalf!)) {
+      final adjusted = adjustOvertimeHalfTimes(
+        startTime: shiftTimes['startTime'] as TimeOfDay,
+        endTime: shiftTimes['endTime'] as TimeOfDay,
+        overtimeHalfType: dutyHalf,
+        breakStartTime: shiftTimes['breakStartTime'] as TimeOfDay?,
+        breakEndTime: shiftTimes['breakEndTime'] as TimeOfDay?,
+      );
+      shiftTimes['startTime'] = adjusted.startTime;
+      shiftTimes['endTime'] = adjusted.endTime;
+      shiftTimes['breakStartTime'] = null;
+      shiftTimes['breakEndTime'] = null;
+      shiftTimes['workTime'] = _clockDuration(
+        adjusted.startTime,
+        adjusted.endTime,
+      );
+      shiftTimes['isNextDay'] =
+          _minutes(adjusted.endTime) < _minutes(adjusted.startTime);
+    }
+
+    final willFillZone1Roster = !isHalfDuty &&
+        zone1RosterEnabled &&
         selection.fillNextZone1Weeks &&
         isShiftMarkedIn &&
         markedInZone == 'Zone 1' &&
         selectedZone == 'Zone 1';
-    final willFillZone2Roster = zone2RosterEnabled &&
+    final willFillZone2Roster = !isHalfDuty &&
+        zone2RosterEnabled &&
         selection.fillNext35Weeks &&
         isShiftMarkedIn &&
         Zone2Duties.isZone(markedInZone) &&
         Zone2Duties.isZone(selectedZone);
-    final willFillZone4Roster = zone4RosterEnabled &&
+    final willFillZone4Roster = !isHalfDuty &&
+        zone4RosterEnabled &&
         selection.fillNextZone4Weeks &&
         isShiftMarkedIn &&
         markedInZone == 'Zone 4' &&
@@ -156,7 +194,7 @@ class WorkShiftEventPersister {
 
     await _addEvent(event);
 
-    if (selection.repeatUniEuroThisWeek &&
+    if (!isHalfDuty && selection.repeatUniEuroThisWeek &&
         isMFMarkedIn &&
         selectedZone == 'Uni/Euro') {
       await _repeatUniEuroThisWeek(
@@ -178,7 +216,8 @@ class WorkShiftEventPersister {
         (isMFMarkedIn &&
             JamestownFeatureService.isZone(selectedZone) &&
             jamestownEnabled);
-    if (selection.repeatDutyThisWeek &&
+    if (!isHalfDuty &&
+        selection.repeatDutyThisWeek &&
         (isShiftMarkedIn || isMFMarkedIn || isNightsRoster) &&
         isRepeatableDutyZone &&
         zoneMatchesMarkedIn) {
@@ -193,7 +232,8 @@ class WorkShiftEventPersister {
       );
     }
 
-    if (selection.fillNext12Weeks &&
+    if (!isHalfDuty &&
+        selection.fillNext12Weeks &&
         isMFMarkedIn &&
         selectedZone == 'Zone 1') {
       await _fillZone1MfRoster(
@@ -212,7 +252,8 @@ class WorkShiftEventPersister {
       );
     }
 
-    if (selection.fillNext10Weeks &&
+    if (!isHalfDuty &&
+        selection.fillNext10Weeks &&
         isShiftMarkedIn &&
         selectedZone == 'Zone 3') {
       await _fillZone3ShiftRoster(
@@ -638,6 +679,14 @@ class WorkShiftEventPersister {
   }
 
   /// Calendar days, not 24-hour steps, so DST fallback does not shift the date.
+  int _minutes(TimeOfDay time) => time.hour * 60 + time.minute;
+
+  Duration _clockDuration(TimeOfDay start, TimeOfDay end) {
+    var minutes = _minutes(end) - _minutes(start);
+    if (minutes < 0) minutes += 24 * 60;
+    return Duration(minutes: minutes);
+  }
+
   DateTime _addCalendarDays(DateTime date, int days) {
     return DateTime(date.year, date.month, date.day + days);
   }

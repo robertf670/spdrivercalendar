@@ -35,6 +35,7 @@ import 'package:spdrivercalendar/features/calendar/utils/jamestown_road.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_meal.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_duty_bill.dart';
 import 'package:spdrivercalendar/features/calendar/utils/spare_time_options.dart';
+import 'package:spdrivercalendar/features/calendar/utils/workout_break.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/dialog_action_layout.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/spare_meal_controls.dart';
 import 'package:spdrivercalendar/features/bills/utils/duty_compare_launch.dart';
@@ -469,7 +470,7 @@ class _EventCardState extends State<EventCard> {
       
       // Special handling for UNI/Euro shifts (not Route 13)
       if (Zone2Duties.isUniEuroCode(shiftCode)) {
-        await _loadUniShiftData(shiftCode);
+        await _loadUniShiftData(AssignedDutyBoardLookup.lookupCode(shiftCode));
         return;
       }
       
@@ -675,9 +676,9 @@ class _EventCardState extends State<EventCard> {
       final isBankHoliday = bankHoliday != null;
       
       // Check if this is a half overtime shift
-      final bool isOvertimeShift = widget.event.title.contains('(OT)');
-      final bool isFirstHalf = widget.event.title.contains('A (OT)');
-      final bool isSecondHalf = widget.event.title.contains('B (OT)');
+      final halfSection = overtimeBoardSection(widget.event.title);
+      final bool isFirstHalf = halfSection == 'firstHalf';
+      final bool isSecondHalf = halfSection == 'secondHalf';
       
       // First check UNI_7DAYs.csv for all days
       String? startTime;
@@ -727,8 +728,8 @@ class _EventCardState extends State<EventCard> {
           breakStartTime = _formatTimeWithoutSeconds(startBreak);
           breakEndTime = _formatTimeWithoutSeconds(finishBreak);
           
-          // For overtime half shifts, calculate work time based on half duration
-          if (isOvertimeShift) {
+          // A half duty ends at the meal, or starts again after it.
+          if (isFirstHalf || isSecondHalf) {
             if (isFirstHalf && breakStartTime.toLowerCase() != "nan") {
               // For first half, use start time to break start time
               final start = DateFormat('HH:mm').parse(startTime);
@@ -829,8 +830,8 @@ class _EventCardState extends State<EventCard> {
             breakStartTime = _formatTimeWithoutSeconds(startBreak);
             breakEndTime = _formatTimeWithoutSeconds(finishBreak);
             
-            // For overtime half shifts, calculate work time based on half duration
-            if (isOvertimeShift) {
+            // A half duty ends at the meal, or starts again after it.
+            if (isFirstHalf || isSecondHalf) {
               if (isFirstHalf && breakStartTime.toLowerCase() != "nan") {
                 // For first half, use start time to break start time
                 final start = DateFormat('HH:mm').parse(startTime);
@@ -2871,8 +2872,9 @@ class _EventCardState extends State<EventCard> {
                     final breakEndStr = parts.length > 8 ? parts[8].trim().toLowerCase() : 'nan';
                     
                     // Skip duties without break times for half duties
-                    if (halfIndicator != null && (breakStartStr == 'nan' || breakStartStr == 'workout' || breakEndStr == 'nan' || breakEndStr == 'workout')) {
-                      continue; // Skip duties without breaks for half duties
+                    if (halfIndicator != null &&
+                        (isWorkoutBreak(breakStartStr) || isWorkoutBreak(breakEndStr))) {
+                      continue;
                     }
                     
                     if (dutyCode.isNotEmpty && seenDuties.add(dutyCode)) {
@@ -2904,8 +2906,9 @@ class _EventCardState extends State<EventCard> {
                       final breakEndStr = parts.length > 8 ? parts[8].trim().toLowerCase() : 'nan';
                       
                       // Skip duties without break times for half duties
-                      if (halfIndicator != null && (breakStartStr == 'nan' || breakStartStr == 'workout' || breakEndStr == 'nan' || breakEndStr == 'workout')) {
-                        continue; // Skip duties without breaks for half duties
+                      if (halfIndicator != null &&
+                          (isWorkoutBreak(breakStartStr) || isWorkoutBreak(breakEndStr))) {
+                        continue;
                       }
                       
                       if (dutyCode.isNotEmpty && seenDuties.add(dutyCode)) {
@@ -2941,12 +2944,9 @@ class _EventCardState extends State<EventCard> {
                   if (parts.length < 8) continue; // Need at least 8 parts for break times
 
                   // Check if this is a workout duty (marked as "WORKOUT" or "nan" in startbreak column)
-                  final startBreak = parts[5].trim();
                   // Skip workouts for half duty assignments (when halfIndicator is not null)
-                  if (halfIndicator != null && (startBreak.toUpperCase() == 'WORKOUT' || 
-                      startBreak.toLowerCase() == 'workout' ||
-                      startBreak.toLowerCase() == 'nan')) {
-                    continue; // Skip workout duties for half duties
+                  if (halfIndicator != null && isWorkoutBreak(parts[5])) {
+                    continue;
                   }
 
                   final dutyCode = parts[0].trim();

@@ -56,6 +56,7 @@ import 'package:spdrivercalendar/features/calendar/dialogs/work_shift_dialog.dar
 import 'package:spdrivercalendar/features/calendar/utils/edit_event_display_title.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/edit_event_bus_assignment_section.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/edit_event_dialog.dart';
+import 'package:spdrivercalendar/features/calendar/utils/drop_second_half.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/swap_duty_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/utils/duty_swap.dart';
 import 'package:spdrivercalendar/features/calendar/utils/holiday_dates.dart';
@@ -894,6 +895,10 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
           shiftDate: shiftDate,
           donnybrook1Enabled: donnybrook1Enabled,
         ),
+        loadWorkoutShifts: (selectedZone) => shiftLoader.loadWorkoutShifts(
+          selectedZone: selectedZone,
+          shiftDate: shiftDate,
+        ),
         dayHasBlockingEvent: (date) =>
             EventService.getEventsForDay(date).any((e) => !e.isHoliday),
         onAddShift: (selection) => _addWorkShiftFromSelection(
@@ -1443,6 +1448,12 @@ class CalendarScreenState extends State<CalendarScreen> with TickerProviderState
         onSwapDuty: dutySwapZoneLabel(event.title) == null
             ? null
             : () => _showSwapDutyDialog(event),
+        onDropSecondHalf: () async {
+          final updated = dropSecondHalf(event);
+          if (updated == null) return;
+          await EventService.updateEvent(event, updated);
+          if (mounted) setState(() {});
+        },
         onBankHolidayRedundantChanged: (value) async {
           final oldEvent = event.copyWith();
           event.bankHolidayRedundant = value;

@@ -13,6 +13,15 @@ void main() {
 
   test('a full duty does not jump', () {
     expect(overtimeBoardSection('13/7X'), isNull);
+    expect(overtimeBoardSection('PZ1/2X'), isNull);
     expect(overtimeBoardSection('EA Type Training (OT)'), isNull);
+  });
+
+  test('a half duty opens on that half', () {
+    expect(overtimeBoardSection('PZ1/14A'), 'firstHalf');
+    expect(overtimeBoardSection('13/06B'), 'secondHalf');
+    expect(overtimeBoardSection('307/01A'), 'firstHalf');
+    expect(overtimeBoardSection('807/06B (OT)'), 'secondHalf');
+    expect(overtimeBoardSection('307/01'), isNull);
   });
 }

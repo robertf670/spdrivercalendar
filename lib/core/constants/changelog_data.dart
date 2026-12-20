@@ -1,4 +1,26 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.6.0': [
+    {
+      'title': 'Service Distance',
+      'description':
+          'Shift Summary shows an estimate of kilometres driven in service. A half duty counts only that half, and specials are not included.',
+    },
+    {
+      'title': 'Half Duty',
+      'description':
+          'A work shift, including a universal, can be the first or second half of a duty.',
+    },
+    {
+      'title': 'Drop Second Half',
+      'description':
+          'A saved duty can be cut to the first half when the second half is covered.',
+    },
+    {
+      'title': 'Rough Route Distances',
+      'description':
+          'Shift Summary can show the rough distance of each route, taken from the NTA GTFS feed.',
+    },
+  ],
   '4.5.1': [
     {
       'title': 'Board Timetable',

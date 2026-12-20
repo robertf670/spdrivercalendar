@@ -42,6 +42,7 @@ void main() {
     expect(dialogRect.left, greaterThanOrEqualTo(0));
     expect(dialogRect.right, lessThanOrEqualTo(320));
     expect(find.textContaining('Add Work Shift'), findsOneWidget);
+    expect(find.text('First half'), findsNothing);
     expect(loadedZones, ['Zone 1']);
 
     await tester.tap(find.text('Add Shift'));
@@ -50,6 +51,155 @@ void main() {
     expect(saved, isNotNull);
     expect(saved!.selectedZone, 'Zone 1');
     expect(saved!.selectedShiftNumber, 'PZ1/01');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a work shift can be one half of the duty', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    WorkShiftDialogSelection? saved;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: WorkShiftDialog(
+            shiftDate: DateTime(2026, 8, 4),
+            isMFMarkedIn: true,
+            isShiftMarkedIn: false,
+            markedInZone: 'Zone 1',
+            jamestownEnabled: false,
+            donnybrook1Enabled: false,
+            loadShiftNumbers: (_) async => const ['PZ1/14', 'PZ1/15'],
+            dayHasBlockingEvent: (_) => false,
+            onAddShift: (selection) async {
+              saved = selection;
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('First/Second Half'), findsOneWidget);
+    expect(find.text('First half'), findsNothing);
+
+    await tester.ensureVisible(find.text('First/Second Half'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('First/Second Half'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Second half'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Second half'));
+    await tester.pumpAndSettle();
+    expect(find.text('Would you like to repeat this duty this week?'), findsNothing);
+
+    await tester.ensureVisible(find.text('Add Shift'));
+    await tester.tap(find.text('Add Shift'));
+    await tester.pumpAndSettle();
+
+    expect(saved?.dutyHalf, 'B');
+    expect(saved?.selectedShiftNumber, 'PZ1/14');
+    expect(saved?.repeatDutyThisWeek, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a universal can be one half unless it is a workout', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: WorkShiftDialog(
+            shiftDate: DateTime(2026, 8, 4),
+            isMFMarkedIn: false,
+            isShiftMarkedIn: false,
+            markedInZone: 'Uni/Euro',
+            jamestownEnabled: false,
+            donnybrook1Enabled: false,
+            loadShiftNumbers: (_) async => const ['807/06', '307/01'],
+            loadWorkoutShifts: (_) async => const {'807/06'},
+            dayHasBlockingEvent: (_) => false,
+            onAddShift: (_) async {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('First/Second Half'), findsOneWidget);
+    expect(find.text('807/06 is a workout.'), findsOneWidget);
+    expect(
+      tester.widget<CheckboxListTile>(
+        find.widgetWithText(CheckboxListTile, 'First/Second Half'),
+      ).onChanged,
+      isNull,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a half duty drops workouts from the list', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: WorkShiftDialog(
+            shiftDate: DateTime(2026, 12, 25),
+            isMFMarkedIn: false,
+            isShiftMarkedIn: false,
+            markedInZone: 'Zone 1',
+            jamestownEnabled: false,
+            donnybrook1Enabled: false,
+            loadShiftNumbers: (_) async => const ['PZ1/14', 'PZ1/15'],
+            loadWorkoutShifts: (_) async => const {'PZ1/14'},
+            dayHasBlockingEvent: (_) => false,
+            onAddShift: (_) async {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('PZ1/14'), findsOneWidget);
+    expect(
+      tester.widget<CheckboxListTile>(
+        find.widgetWithText(CheckboxListTile, 'First/Second Half'),
+      ).onChanged,
+      isNull,
+    );
+    expect(
+      find.text('PZ1/14 is a workout.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(DropdownButton<String>).at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PZ1/15').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('PZ1/14 is a workout.'),
+      findsNothing,
+    );
+    expect(
+      tester.widget<CheckboxListTile>(
+        find.widgetWithText(CheckboxListTile, 'First/Second Half'),
+      ).onChanged,
+      isNotNull,
+    );
+
+    await tester.ensureVisible(find.text('First/Second Half'));
+    await tester.tap(find.text('First/Second Half'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('PZ1/14'), findsNothing);
+    expect(find.text('PZ1/15'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

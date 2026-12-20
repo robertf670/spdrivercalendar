@@ -1,0 +1,45 @@
+route,direction_headsign,leg_type,from_stop,to_stop,distance_km
+23,Charlestown,full,Merrion Square South,Lanesborough Park,12.4
+23,Charlestown,handover,Merrion Square South,Constitution Hill,4.1
+23,Merrion Square,full,Charlestown Shopping Centre,Merrion Square South,11.3
+23,Merrion Square,handover,Charlestown Shopping Centre,Broadstone,7.7
+24,Dublin Airport,full,Merrion Square South,Dublin Airport Zone 11,20.4
+24,Dublin Airport,handover,Merrion Square South,Constitution Hill,4.1
+24,Merrion Square,full,Dublin Airport Zone 11,Merrion Square South,20.4
+24,Merrion Square,handover,Dublin Airport Zone 11,Broadstone,16.8
+37,Blanchardstown SC,full,Baggot Street Lower,Blanchardstown Centre,20.7
+37,Wilton Terrace,full,Blanchardstown SC,Wilton Terrace,19.6
+38,Damastown,full,Mespil Hotel,Damastown IBM,25.6
+38,Burlington Road,full,Damastown IBM,Burlington Road,21.5
+39,Ongar,full,Mespil Hotel,Hansfield Road,28.3
+39,Ongar,handover,Mespil Hotel,Aston Quay,4.2
+39,Burlington Road,full,Delhurst,Burlington Road,26.7
+39,Burlington Road,handover,Ongar Square,Bachelors Walk,22.7
+39A,Ongar,full,UCD,Hansfield Road,29.0
+39A,Ongar,handover,UCD,Aston Quay,8.1
+39A,UCD,full,Delhurst,UCD,27.8
+39A,UCD,handover,Ongar Square,Bachelors Walk,20.1
+99,Visitor Centre,full,Visitor Centre,Visitor Centre,13.7
+C1,Adamstown Station,full,St John's Church,Adamstown Station,24.2
+C1,Adamstown Station,handover,Sandymount,Aston Quay,4.0
+C1,Sandymount,full,Adamstown Station,St. John's Church,24.7
+C1,Sandymount,handover,Adamstown Station,Bachelors Walk,19.6
+C2,Adamstown Station,full,St John's Church,Adamstown Station,25.0
+C2,Adamstown Station,handover,Sandymount,Aston Quay,4.0
+C2,Sandymount,full,Adamstown Station,St. John's Church,25.5
+C2,Sandymount,handover,Adamstown Station,Bachelors Walk,20.4
+C3,Maynooth,full,Ringsend Road,Hayfield,28.0
+C3,Ringsend Road,full,Hayfield,Ringsend Road,27.4
+13,Grange Castle,full,Mountjoy Square South,Takeda,23.5
+13,Mountjoy Square,full,Takeda,Mountjoy Square South,23.6
+L58,Hazelhatch Station,full,River Forest,Hazelhatch Station,9.0
+L58,River Forest,full,Hazelhatch Station,River Forest,9.1
+L59,Hazelhatch Station,full,River Forest,Hazelhatch Station,13.0
+L59,River Forest,full,Hazelhatch Station,River Forest,13.1
+X25,Maynooth,full,UCD Glenomena,Kingsbury,34.2
+X25,UCD Belfield,full,Kingsbry,UCD Glenomena,34.1
+X26,UCD Belfield,full,Kingsbry,UCD Glenomena,33.0
+X28,Salesian College,full,UCD Glenomena,Salesian College,30.4
+X28,UCD Belfield,full,Salesian College,UCD Glenomena,30.8
+X32,Hewlett Packard,full,UCD Glenomena,Hewlett Packard,27.0
+X32,UCD Belfield,full,Hewlett Packard,UCD Glenomena,26.6
