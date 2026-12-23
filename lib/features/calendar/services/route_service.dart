@@ -421,6 +421,19 @@ class RouteInfo {
     this.fixedDisplayLabel,
   });
 
+  /// One half of the duty. Combined labels such as `23/24` stay as they are.
+  String formatForHalf(String halfSection) {
+    final fixed = fixedDisplayLabel?.trim();
+    if (fixed != null && fixed.isNotEmpty) return fixed;
+    final route = halfSection == 'secondHalf' ? secondRoute : firstRoute;
+    if (route == null || route.trim().isEmpty) return formatForDisplay();
+    return RouteInfo(
+      firstRoute: route,
+      secondRoute: null,
+      isWorkout: true,
+    ).formatForDisplay();
+  }
+
   /// Format route information for display
   String formatForDisplay() {
     final fixed = fixedDisplayLabel?.trim();

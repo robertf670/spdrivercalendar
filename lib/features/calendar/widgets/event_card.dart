@@ -41,6 +41,7 @@ import 'package:spdrivercalendar/features/calendar/widgets/spare_meal_controls.d
 import 'package:spdrivercalendar/features/bills/utils/duty_compare_launch.dart';
 import 'package:spdrivercalendar/features/calendar/dialogs/universal_board_dialog.dart';
 import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
+import 'package:spdrivercalendar/features/calendar/utils/half_duty_card.dart';
 import 'package:spdrivercalendar/features/calendar/utils/assigned_duty_board_lookup.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/assigned_duty_board_button.dart';
 import 'package:spdrivercalendar/models/universal_board.dart';
@@ -433,7 +434,7 @@ class _EventCardState extends State<EventCard> {
           }
         }
       } else {
-        shiftCode = widget.event.title.replaceAll('Shift: ', '').trim();
+        shiftCode = dutyBillCode(widget.event.title);
         // For Jamestown Road shifts, remove the "- Jamestown" suffix
         if (shiftCode.contains('- Jamestown')) {
           shiftCode = shiftCode.replaceAll(' - Jamestown', '').trim();
@@ -559,42 +560,73 @@ class _EventCardState extends State<EventCard> {
           final signOffFormatted = _formatTimeWithoutSeconds(
             parts.length > 12 ? parts[12].trim() : '',
           );
+          final breakStartFormatted = _formatTimeWithoutSeconds(
+            parts.length > 5 ? parts[5].trim() : '',
+          );
+          final breakEndFormatted = _formatTimeWithoutSeconds(
+            parts.length > 8 ? parts[8].trim() : '',
+          );
+
+          final halfSection = overtimeBoardSection(widget.event.title);
+          final halfCard = halfSection == null
+              ? null
+              : halfDutyCardDetails(
+                  halfSection: halfSection,
+                  depart: departFormatted,
+                  finish: finishFormatted,
+                  report: reportFormatted,
+                  signOff: signOffFormatted,
+                  breakStart: breakStartFormatted,
+                  breakEnd: breakEndFormatted,
+                  startLocation: mappedStartLocation,
+                  finishLocation: mappedFinishLocation,
+                  breakStartLocation: mappedStartBreakLocation,
+                  breakFinishLocation: mappedFinishBreakLocation,
+                  savedWork: widget.event.workTime,
+                );
+          final cardStart = halfCard?.startLocation ?? mappedStartLocation;
+          final cardFinish = halfCard?.finishLocation ?? mappedFinishLocation;
+          final cardDepart = halfCard?.depart ?? departFormatted;
+          final cardFinishTime = halfCard?.finish ?? finishFormatted;
+          final cardReport = halfCard?.report ?? reportFormatted;
+          final cardSignOff = halfCard?.signOff ?? signOffFormatted;
           
           // Format break locations only if not a workout
           String? breakStart;
           String? breakEnd;
-          if (!isWorkout) {
+          if (!isWorkout && halfCard == null) {
             breakStart = mappedStartBreakLocation;
             breakEnd = mappedFinishBreakLocation;
           }
           
           if (mounted) {
             setState(() {
-              if (!hadLocationData) {
-                startLocation = mappedStartLocation;
-                finishLocation = mappedFinishLocation;
+              if (!hadLocationData || halfCard != null) {
+                startLocation = cardStart;
+                finishLocation = cardFinish;
                 startBreakLocation = breakStart;
                 finishBreakLocation = breakEnd;
               }
-              workTime = work.isNotEmpty ? _formatWorkDurationForDisplay(work) : null;
-              _departTimeStr = departFormatted;
-              _finishTimeStr = finishFormatted;
-              _billReportStr = reportFormatted.isEmpty ? null : reportFormatted;
-              _billSignOffStr = signOffFormatted.isEmpty ? null : signOffFormatted;
+              workTime = halfCard?.workTime ??
+                  (work.isNotEmpty ? _formatWorkDurationForDisplay(work) : null);
+              _departTimeStr = cardDepart;
+              _finishTimeStr = cardFinishTime;
+              _billReportStr = cardReport.isEmpty ? null : cardReport;
+              _billSignOffStr = cardSignOff.isEmpty ? null : cardSignOff;
             });
           }
           
           // Save location data directly to Event (same as routes) - skip if we already had it
-          if (!hadLocationData &&
-              (mappedStartLocation != null || mappedFinishLocation != null || 
+          if ((!hadLocationData || halfCard != null) &&
+              (cardStart != null || cardFinish != null || 
               mappedStartBreakLocation != null || mappedFinishBreakLocation != null)) {
             try {
               final updatedEvent = widget.event.copyWith(
-                startLocation: mappedStartLocation,
-                finishLocation: mappedFinishLocation,
-                startBreakLocation: mappedStartBreakLocation,
-                finishBreakLocation: mappedFinishBreakLocation,
-                dutyStartTime: departFormatted.isNotEmpty ? departFormatted : null,
+                startLocation: cardStart,
+                finishLocation: cardFinish,
+                startBreakLocation: halfCard == null ? mappedStartBreakLocation : null,
+                finishBreakLocation: halfCard == null ? mappedFinishBreakLocation : null,
+                dutyStartTime: cardDepart.isNotEmpty ? cardDepart : null,
               );
               
               await EventService.updateEvent(widget.event, updatedEvent);
@@ -647,12 +679,15 @@ class _EventCardState extends State<EventCard> {
     }
 
     try {
-      final shiftCode = widget.event.title.replaceAll('Shift: ', '').trim();
+      final shiftCode = dutyBillCode(widget.event.title);
       final routeData = await RouteService.getRouteInfo(shiftCode, widget.event.startDate);
+      final halfSection = overtimeBoardSection(widget.event.title);
       
       if (mounted) {
         setState(() {
-          dutyRouteInfo = routeData?.formatForDisplay();
+          dutyRouteInfo = halfSection == null
+              ? routeData?.formatForDisplay()
+              : routeData?.formatForHalf(halfSection);
         });
       }
     } catch (e) {
@@ -892,11 +927,17 @@ class _EventCardState extends State<EventCard> {
             ? mapLocationName(breakStartLoc) : null;
         final mappedFinishBreakLocation = breakFinishLoc != null && breakFinishLoc.isNotEmpty && breakFinishLoc.toLowerCase() != 'nan'
             ? mapLocationName(breakFinishLoc) : null;
+        final cardStartLocation = isSecondHalf
+            ? (mappedFinishBreakLocation ?? mappedStartLocation)
+            : mappedStartLocation;
+        final cardFinishLocation = isFirstHalf
+            ? (mappedStartBreakLocation ?? mappedFinishLocation)
+            : mappedFinishLocation;
         
         setState(() {
           // Set locations from CSV data (now available in 17-column format)
-          startLocation = mappedStartLocation;
-          finishLocation = mappedFinishLocation;
+          startLocation = cardStartLocation;
+          finishLocation = cardFinishLocation;
           startBreakLocation = mappedStartBreakLocation;
           finishBreakLocation = mappedFinishBreakLocation;
           workTime = _formatWorkDurationForDisplay(workTimeStr) ?? workTimeStr;
@@ -2373,7 +2414,7 @@ class _EventCardState extends State<EventCard> {
                 ),
               ],
               // MODIFIED: Break times row (if available AND NOT BusCheck AND is work shift AND NOT training shift AND NOT spare shift)
-              if (breakTime != null && !isBusCheckShift && !widget.event.title.contains('(OT)') && widget.event.isWorkShift && widget.event.title != 'CPC' && widget.event.title != 'Union' && widget.event.title != 'Mentor' && !widget.event.isCustomTraining && !widget.event.title.startsWith('SP') && widget.event.title != '22B/01') ...[
+              if (breakTime != null && overtimeBoardSection(widget.event.title) == null && !isBusCheckShift && !widget.event.title.contains('(OT)') && widget.event.isWorkShift && widget.event.title != 'CPC' && widget.event.title != 'Union' && widget.event.title != 'Mentor' && !widget.event.isCustomTraining && !widget.event.title.startsWith('SP') && widget.event.title != '22B/01') ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: 2.0), // Match report line padding
                   child: Row(
@@ -2531,8 +2572,8 @@ class _EventCardState extends State<EventCard> {
                         future: ShiftService.getBreakTime(widget.event),
                         builder: (context, snapshot) {
                           final isWorkout = snapshot.data?.toLowerCase().contains('workout') ?? false;
-                          final isOvertimeShift = widget.event.title.contains('(OT)');
-                          final isWorkoutOrOvertime = isWorkout || isOvertimeShift;
+                          final isWorkoutOrOvertime =
+                              isWorkout || titleUsesSingleBus(widget.event.title);
                           final firstBus = widget.event.firstHalfBus;
                           final secondBus = widget.event.secondHalfBus;
 

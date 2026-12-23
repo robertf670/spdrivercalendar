@@ -1,5 +1,6 @@
 import 'package:spdrivercalendar/core/constants/app_constants.dart';
 import 'package:spdrivercalendar/core/services/storage_service.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 import 'package:spdrivercalendar/features/calendar/utils/sick_day_display.dart';
 import 'package:spdrivercalendar/models/event.dart';
 import 'package:spdrivercalendar/services/bus_tracking_service.dart';
@@ -82,8 +83,10 @@ class GoogleCalendarEventDescriptionBuilder {
       return '$label: $busNumber';
     }
 
-    if (event.title.toLowerCase().contains('workout')) {
+    if (event.title.toLowerCase().contains('workout') ||
+        titleUsesSingleBus(event.title)) {
       final workoutBus = event.firstHalfBus ??
+          event.secondHalfBus ??
           (event.busAssignments?.values.isNotEmpty == true
               ? event.busAssignments!.values.first
               : null);

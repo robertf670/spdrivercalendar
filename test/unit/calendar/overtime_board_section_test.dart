@@ -24,4 +24,13 @@ void main() {
     expect(overtimeBoardSection('807/06B (OT)'), 'secondHalf');
     expect(overtimeBoardSection('307/01'), isNull);
   });
+
+  test('a half duty takes one bus', () {
+    expect(titleUsesSingleBus('PZ1/14A'), isTrue);
+    expect(titleUsesSingleBus('13/06B'), isTrue);
+    expect(titleUsesSingleBus('307/01A'), isTrue);
+    expect(titleUsesSingleBus('PZ1/14A (OT)'), isTrue);
+    expect(titleUsesSingleBus('PZ1/14'), isFalse);
+    expect(titleUsesSingleBus('PZ1/2X'), isFalse);
+  });
 }

@@ -76,4 +76,14 @@ void main() {
 
     expect(line, 'Bus: 9999');
   });
+
+  test('a half duty writes one bus line', () async {
+    final line = await GoogleCalendarEventDescriptionBuilder.formatBusAssignment(
+      event: _event(title: 'PZ1/14A', firstHalfBus: 'PA155'),
+      busUrlLookup: (_) async => null,
+      readBool: (key, {required defaultValue}) async => false,
+    );
+
+    expect(line, 'Bus: PA155');
+  });
 }

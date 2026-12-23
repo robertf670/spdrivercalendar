@@ -12,3 +12,19 @@ String? overtimeBoardSection(String title) {
   if (half == null) return null;
   return half.group(1) == 'B' ? 'secondHalf' : 'firstHalf';
 }
+
+/// Overtime and one half of a duty take a single bus.
+bool titleUsesSingleBus(String title) {
+  if (title.contains('(OT)')) return true;
+  return overtimeBoardSection(title) != null;
+}
+
+/// Bill and route code for a saved title.
+///
+/// `PZ1/14A` and `307/01B (OT)` read `PZ1/14` and `307/01`. `PZ1/2X` stays as it is.
+String dutyBillCode(String title) {
+  var code = title.replaceAll(RegExp(r'\s*\(OT\)\s*$'), '').trim();
+  if (code.startsWith('Shift: ')) code = code.substring(7).trim();
+  if (overtimeBoardSection(code) == null) return code;
+  return code.substring(0, code.length - 1);
+}

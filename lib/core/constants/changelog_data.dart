@@ -1,4 +1,16 @@
  final Map<String, List<Map<String, String>>> changelogData = {
+  '4.6.1': [
+    {
+      'title': 'Half Duty Cards',
+      'description':
+          'Tidied up the half duty event card.',
+    },
+    {
+      'title': 'Half Duty Bus',
+      'description':
+          'A first or second half takes one bus.',
+    },
+  ],
   '4.6.0': [
     {
       'title': 'Service Distance',

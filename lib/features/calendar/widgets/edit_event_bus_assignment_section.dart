@@ -6,6 +6,7 @@ import 'package:spdrivercalendar/theme/app_theme.dart';
 import 'package:spdrivercalendar/features/bus_reports/bus_report_key.dart';
 import 'package:spdrivercalendar/features/bus_reports/bus_report_row_actions.dart';
 import 'package:spdrivercalendar/features/calendar/widgets/bus_icon_action.dart';
+import 'package:spdrivercalendar/features/calendar/utils/overtime_board_section.dart';
 
 /// Bus assignment controls for the Edit Event dialog.
 ///
@@ -73,7 +74,9 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     if (event.firstHalfBus != null || event.secondHalfBus != null) ...[
-                      if (event.firstHalfBus != null)
+                      if (event.firstHalfBus != null ||
+                          (titleUsesSingleBus(event.title) &&
+                              event.secondHalfBus != null))
                         FutureBuilder<String?>(
                           future: ShiftService.getBreakTime(event),
                           builder: (context, snapshot) {
@@ -82,6 +85,8 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                             final textFontSize = isSmallScreen ? 12.0 : 14.0;
                             final containerPadding = isSmallScreen ? 6.0 : 8.0;
                             final checkIconSize = isSmallScreen ? 14.0 : 16.0;
+                            final shownBus =
+                                event.firstHalfBus ?? event.secondHalfBus;
                             
                             return Container(
                               padding: EdgeInsets.symmetric(horizontal: containerPadding, vertical: containerPadding * 0.75),
@@ -106,7 +111,9 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                       SizedBox(width: isSmallScreen ? 4 : 8),
                                       Expanded(
                                         child: Text(
-                                          event.title.contains('(OT)') ? 'Assigned Bus: ${event.firstHalfBus}' : '1: ${event.firstHalfBus}',
+                                          titleUsesSingleBus(event.title)
+                                              ? 'Assigned Bus: ${event.firstHalfBus ?? event.secondHalfBus}'
+                                              : '1: ${event.firstHalfBus}',
                                           style: TextStyle(
                                             fontSize: textFontSize,
                                             color: Theme.of(context).textTheme.bodyMedium?.color,
@@ -120,10 +127,10 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                     children: [
                                       Expanded(
                                         child: BusIconAction(
-                                          tooltip: 'Track ${event.firstHalfBus}',
+                                          tooltip: 'Track $shownBus',
                                           icon: Icons.near_me,
-                                          loading: isTrackingBus(event.firstHalfBus),
-                                          onPressed: () => onTrackBus(event.firstHalfBus!),
+                                          loading: isTrackingBus(shownBus),
+                                          onPressed: () => onTrackBus(shownBus!),
                                         ),
                                       ),
                                       Expanded(
@@ -133,12 +140,15 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                           color: Colors.orange,
                                           onPressed: () async {
                                           // Show the bus assignment dialog
-                                          final hasCurrentBus = event.firstHalfBus != null && event.firstHalfBus!.isNotEmpty;
-                                      final TextEditingController controller = TextEditingController(text: event.firstHalfBus ?? '');
+                                          final singleBus = titleUsesSingleBus(event.title);
+                                          final hasCurrentBus = shownBus != null && shownBus.isNotEmpty;
+                                      final TextEditingController controller = TextEditingController(text: shownBus ?? '');
                                       final result = await showDialog<String>(
                                         context: context,
                                         builder: (context) => AlertDialog(
-                                          title: Text(hasCurrentBus ? 'Change First Half Bus' : 'Add First Half Bus'),
+                                          title: Text(singleBus
+                                              ? (hasCurrentBus ? 'Change Bus' : 'Add Bus')
+                                              : (hasCurrentBus ? 'Change First Half Bus' : 'Add First Half Bus')),
                                           content: Column(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
@@ -146,7 +156,7 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                                 Padding(
                                                   padding: const EdgeInsets.only(bottom: 8.0),
                                                   child: Text(
-                                                    'Current: ${event.firstHalfBus}',
+                                                    'Current: $shownBus',
                                                     style: TextStyle(
                                                       fontWeight: FontWeight.w500,
                                                       color: Colors.grey[700],
@@ -185,8 +195,12 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                       
                                       if (result != null) {
                                         final oldEvent = event.detachedCopy();
-                                        final updatedEvent = event.detachedCopy()
-                                          ..changeBusForFirstHalf(result);
+                                        final updatedEvent = event.detachedCopy();
+                                        if (titleUsesSingleBus(event.title)) {
+                                          updatedEvent.changeBusForSingleShift(result);
+                                        } else {
+                                          updatedEvent.changeBusForFirstHalf(result);
+                                        }
                                         
                                         // Save the updated event
                                         await onBusAssignmentChanged(oldEvent, updatedEvent);
@@ -201,8 +215,12 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                         color: Colors.red,
                                         onPressed: () async {
                                           final oldEvent = event.detachedCopy();
-                                          final updatedEvent = event.detachedCopy()
-                                            ..removeBusForFirstHalf();
+                                          final updatedEvent = event.detachedCopy();
+                                          if (titleUsesSingleBus(event.title)) {
+                                            updatedEvent.removeBusForSingleShift();
+                                          } else {
+                                            updatedEvent.removeBusForFirstHalf();
+                                          }
                                           
                                           // Save the updated event
                                           await onBusAssignmentChanged(oldEvent, updatedEvent);
@@ -216,16 +234,24 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                             );
                           },
                         ),
-                      if (event.firstHalfBus != null &&
-                          event.firstHalfBus!.isNotEmpty)
+                      if (titleUsesSingleBus(event.title)
+                          ? ((event.firstHalfBus ?? event.secondHalfBus) != null &&
+                              (event.firstHalfBus ?? event.secondHalfBus)!.isNotEmpty)
+                          : (event.firstHalfBus != null &&
+                              event.firstHalfBus!.isNotEmpty))
                         BusReportRowActions(
-                          busNumber: event.firstHalfBus!,
+                          busNumber: titleUsesSingleBus(event.title)
+                              ? (event.firstHalfBus ?? event.secondHalfBus)!
+                              : event.firstHalfBus!,
                           date: event.startDate,
-                          slot: BusReportSlot.first,
+                          slot: titleUsesSingleBus(event.title)
+                              ? BusReportSlot.full
+                              : BusReportSlot.first,
                         ),
                       if (event.firstHalfBus != null && event.secondHalfBus != null)
                         const SizedBox(height: 4),
-                      if (event.secondHalfBus != null)
+                      if (event.secondHalfBus != null &&
+                          !titleUsesSingleBus(event.title))
                         FutureBuilder<String?>(
                           future: ShiftService.getBreakTime(event),
                           builder: (context, snapshot) {
@@ -381,8 +407,8 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                       future: ShiftService.getBreakTime(event),
                       builder: (context, snapshot) {
                         final isWorkout = snapshot.data?.toLowerCase().contains('workout') ?? false;
-                        final isOvertimeShift = event.title.contains('(OT)');
-                        final isWorkoutOrOvertime = isWorkout || isOvertimeShift;
+                        final isWorkoutOrOvertime =
+                            isWorkout || titleUsesSingleBus(event.title);
                         // Removed unused variable isSpareWithFullDuties
                         
                         if (isWorkoutOrOvertime) {
@@ -390,8 +416,10 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                           return ElevatedButton(
                             onPressed: () async {
                               // Show the bus assignment dialog
-                              final TextEditingController controller = TextEditingController(text: event.firstHalfBus ?? '');
-                              final hasCurrentBus = event.firstHalfBus != null && event.firstHalfBus!.isNotEmpty;
+                              final currentBus =
+                                  event.firstHalfBus ?? event.secondHalfBus;
+                              final TextEditingController controller = TextEditingController(text: currentBus ?? '');
+                              final hasCurrentBus = currentBus != null && currentBus.isNotEmpty;
                               final result = await showDialog<String>(
                                 context: context,
                                 builder: (context) => AlertDialog(
@@ -403,7 +431,7 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                         Padding(
                                           padding: const EdgeInsets.only(bottom: 8.0),
                                           child: Text(
-                                            'Current: ${event.firstHalfBus}',
+                                            'Current: $currentBus',
                                             style: TextStyle(
                                               fontWeight: FontWeight.w500,
                                               color: Colors.grey[700],
@@ -451,7 +479,7 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                             },
                             style: ElevatedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              backgroundColor: event.firstHalfBus == null ? AppTheme.primaryColor : Colors.orange,
+                              backgroundColor: (event.firstHalfBus ?? event.secondHalfBus) == null ? AppTheme.primaryColor : Colors.orange,
                               foregroundColor: Colors.white,
                               elevation: 2,
                               shape: RoundedRectangleBorder(
@@ -468,7 +496,11 @@ class EditEventBusAssignmentSection extends StatelessWidget {
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   const Icon(Icons.directions_bus, size: 18),
-                                  Text(event.firstHalfBus == null ? 'Add Bus' : 'Change Bus'),
+                                  Text(
+                                    (event.firstHalfBus ?? event.secondHalfBus) == null
+                                        ? 'Add Bus'
+                                        : 'Change Bus',
+                                  ),
                                 ],
                               ),
                             ),
